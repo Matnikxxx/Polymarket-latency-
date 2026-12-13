@@ -39,9 +39,12 @@ class CoinbaseFeed(WSFeed):
     def parse(self, raw, recv_ts):
         m = json.loads(raw)
         ch = m.get("channel")
+        gaps = self.status.seq_gaps
+        self.check_seq("conn", m.get("sequence_num"))      # per connection, across ALL channels
+        if self.status.seq_gaps > gaps:
+            self.request_reconnect()                         # missed messages: resync the L2 book
         if ch not in ("l2_data", "market_trades"):
             return []
-        self.check_seq("conn", m.get("sequence_num"))
         out: list[Tick] = []
         if ch == "l2_data":
             last_et = None

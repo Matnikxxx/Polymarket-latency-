@@ -35,6 +35,9 @@ class MarketChannelFeed(WSFeed):
             self.assets = assets
             self.request_reconnect()
 
+    def ready(self) -> bool:
+        return bool(self.assets)          # the server closes (1008) a connection with no assets
+
     def subscribe_messages(self):
         return [{"assets_ids": self.assets, "type": "market"}] if self.assets else []
 

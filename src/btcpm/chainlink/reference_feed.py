@@ -31,10 +31,11 @@ class RTDSFeed(WSFeed):
         self.binance_symbol = binance_symbol
 
     def subscribe_messages(self):
+        # one message per topic: a rejected topic must not block the other
         return [{"action": "subscribe", "subscriptions": [
-            {"topic": "crypto_prices_chainlink", "type": "*", "filters": json.dumps({"symbol": self.symbol})},
-            {"topic": "crypto_prices", "type": "update", "filters": self.binance_symbol},
-        ]}]
+                    {"topic": "crypto_prices_chainlink", "type": "*", "filters": json.dumps({"symbol": self.symbol})}]},
+                {"action": "subscribe", "subscriptions": [
+                    {"topic": "crypto_prices", "type": "update", "filters": self.binance_symbol}]}]
 
     def app_ping(self):
         return "ping"

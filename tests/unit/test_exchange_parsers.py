@@ -75,3 +75,15 @@ def test_binance_aggtrades_zip_microseconds():
     df = parse_aggtrades_zip(buf.getvalue())
     assert list(df.side) == ["sell", "buy"]
     assert df.exch_ts.iloc[1] == 1800000000.5
+
+
+def test_coinbase_heartbeats_are_not_sequence_gaps():
+    import json
+    from btcpm.exchanges.coinbase import CoinbaseFeed
+    f = CoinbaseFeed(["wss://x"], lambda e: None)
+    f.parse(M.coinbase_l2(1, kind="snapshot"), 1.0)
+    f.parse(json.dumps({"channel": "heartbeats", "sequence_num": 2, "events": []}), 1.1)
+    f.parse(M.coinbase_trade(3, tid="hb"), 1.2)
+    assert f.status.seq_gaps == 0
+    f.parse(M.coinbase_trade(5, tid="hb2"), 1.3)
+    assert f.status.seq_gaps == 1 and f._resubscribe      # gap -> resync requested

@@ -37,6 +37,7 @@ class FeedStatus:
         self.last_msg_ts: float | None = None
         self.last_error: str | None = None
         self.connected_since: float | None = None
+        self.samples: list[str] = []        # first raw messages that produced no events (diagnostics)
 
     def is_stale(self, now: float, stale_after: float) -> bool:
         return (not self.connected) or self.last_msg_ts is None or now - self.last_msg_ts > stale_after
@@ -122,9 +123,19 @@ class WSFeed:
             if p is not None:
                 await self._send(ws, p)
 
+    def ready(self) -> bool:
+        """False -> do not connect yet (e.g. nothing to subscribe to)."""
+        return True
+
     async def run(self, stop: asyncio.Event) -> None:
         attempt = 0
         while not stop.is_set():
+            if not self.ready():
+                try:
+                    await asyncio.wait_for(stop.wait(), timeout=1.0)
+                except asyncio.TimeoutError:
+                    pass
+                continue
             url = self.urls[attempt % len(self.urls)]
             try:
                 async with connect(url, open_timeout=10, ping_interval=20, ping_timeout=20,
@@ -189,6 +200,8 @@ class WSFeed:
             self.status.parse_errors += 1
             self.status.last_error = f"parse: {e}"[:300]
             return
+        if not events and len(self.status.samples) < 5 and raw not in ("pong", "PONG"):
+            self.status.samples.append(str(raw)[:300])
         for ev in events:
             self.status.events += 1
             r = self.on_event(ev)
