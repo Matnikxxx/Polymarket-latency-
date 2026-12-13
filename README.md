@@ -102,6 +102,10 @@ The code never logs secret values.
 - No public historical Polymarket order-book depth exists. Backtests on collected
   history are labelled **APPROXIMATE**. Full-fidelity backtests use this system's own
   live recordings.
+- Polymarket moved its public Chainlink price stream to PolyBolt, which requires
+  trading-account API credentials. This system does not use them. The Chainlink
+  reference is reconstructed from each market's official price-to-beat (see
+  docs/API_DOCUMENTATION.md).
 - No public historical Chainlink Data Streams values exist. Chainlink history comes
   only from live recordings.
 - Binance and Bybit may block US-located runners (HTTP 451/403). The system marks such

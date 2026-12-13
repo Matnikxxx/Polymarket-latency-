@@ -56,7 +56,7 @@ cross-correlation of 100 ms returns (`lead_lag_matrix`, `research/statistical_an
 |---|---|
 | Which exchange moves first most often? | `leader_counts` in the latency report |
 | How long until other venues follow? | `exchange_reaction_recv`, `exchange_reaction_exch` |
-| How long is Chainlink behind exchanges? | `chainlink_first_update`, `chainlink_same_dir` |
+| How long is Chainlink behind exchanges? | `chainlink_first_update`, `chainlink_same_dir` (empty while no Chainlink stream is available; see API_DOCUMENTATION.md) |
 | How long is Polymarket behind exchanges? | `polymarket_first_reaction`, `polymarket_reprice80` |
 | Is the window longer than our order latency? | `opportunity_window` vs `paper.order_latency_ms` |
 | Does it depend on market duration, hour, volatility? | `pm_reaction_by_*` |

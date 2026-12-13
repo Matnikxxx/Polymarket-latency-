@@ -26,7 +26,7 @@ actually confirmed against live servers.
 |---|---|---|---|---|
 | Binance spot | `wss://stream.binance.com:9443/stream?streams=btcusdt@trade/btcusdt@bookTicker` (fallback `wss://data-stream.binance.vision`) | trade, bookTicker | trade `T`, event `E`; bookTicker has none | trade id `t` consecutive; bookTicker `u` |
 | Coinbase Advanced Trade | `wss://advanced-trade-ws.coinbase.com` | `level2` (arrives as `l2_data`), `market_trades`, `heartbeats` — one subscribe message per channel, no auth | `event_time`, trade `time` (ISO, ns) | `sequence_num` per connection; trade id |
-| OKX v5 public | `wss://ws.okx.com:8443/ws/v5/public` | `trades`, `bbo-tbt` | `ts` ms | `seqId`; trade id; text `ping` keepalive |
+| OKX v5 public | `wss://ws.okx.com:443/ws/v5/public` (8443 fallback; server notice says 8443 is being retired) | `trades`, `bbo-tbt` | `ts` ms | `seqId`; trade id; text `ping` keepalive |
 | Bybit v5 spot | `wss://stream.bybit.com/v5/public/spot` | `publicTrade.BTCUSDT`, `orderbook.1.BTCUSDT` | `T`, `ts` ms | orderbook `u`; trade id `i`; `{"op":"ping"}` |
 | Kraken v2 | `wss://ws.kraken.com/v2` | `trade`, `ticker` with `event_trigger: "bbo"` | `timestamp` ISO | trade id; `{"method":"ping"}` |
 
@@ -56,7 +56,7 @@ unhealthy, and the session continues on the rest (`risk.min_healthy_exchanges`, 
 | Fee rate | CLOB `GET /fee-rate?token_id=` (`base_fee`) |
 | Price history (approximate backtests) | CLOB `GET /prices-history?market=<token>&startTs&endTs&fidelity=1` |
 | Live book updates | `wss://ws-subscriptions-clob.polymarket.com/ws/market`, subscribe `{"assets_ids":[...],"type":"market"}`, keepalive text `PING` |
-| Chainlink BTC/USD (settlement source) | RTDS `wss://ws-live-data.polymarket.com`, topic `crypto_prices_chainlink`, filter `{"symbol":"btc/usd"}`, keepalive text `ping` |
+| Chainlink BTC/USD (settlement source) | **Not available without credentials** (see "Platform changes"). Legacy RTDS client kept, disabled by default (`chainlink.rtds_enabled`). |
 
 Market-channel events handled: `book`, `price_change` (current `price_changes[]` and
 legacy `changes[]`), `last_trade_price`, `tick_size_change`.
@@ -85,16 +85,38 @@ build time; `0.07` for hourly as a conservative placeholder). The live session r
 `/fee-rate` per token and logs it next to the configured rate so differences are
 visible. Fee schedules change: re-check `docs.polymarket.com/trading/fees`.
 
-### Platform changes
+### Platform changes (verified live, 2026-12-13)
 
-Polymarket announced a new trading API ("PolyBolt"/CLOB v2) that requires API
-credentials for some data. This system uses only the public endpoints above. If they
-are retired, the connectors fail visibly (feed health turns red) rather than silently.
+The legacy RTDS socket `wss://ws-live-data.polymarket.com` now answers every price
+subscription with:
+
+    {"body":{"message":"Price topics moved to PolyBolt (wss://ws-live-v2.polymarket.com/ws), ..."},"statusCode":400}
+
+PolyBolt protocol, read from Polymarket's official `@polymarket/client` (0.23.0) and
+`@polymarket/bindings` (0.21.0) npm packages: URL `wss://ws-live-v2.polymarket.com/ws`;
+channels `price.crypto`, `price.crypto.twap` (60 s window), `price.equity`,
+`price.equity.twap`; a connection must first send
+`{"op":"auth","auth":{"apiKey","secret","passphrase"}}` with **Polymarket CLOB API
+credentials**, optionally plus `chainlink_api_key` (error code `chainlink_key_required`
+exists). Price subscriptions are exposed only on the SDK's *secure* (authenticated) client.
+
+CLOB API credentials belong to a Polymarket trading account and are derived by signing
+with the account's wallet key. This system is paper-only and must not request trading
+permissions, so **PolyBolt is not used.**
+
+Consequence and replacement: the official Chainlink stream is not observed live. The
+Chainlink-vs-exchange basis is instead anchored on each 5 m/15 m market's official
+`priceToBeat` (a Chainlink value at window start, from Gamma) against the exchange
+composite observed at that moment (`chainlink.anchor_basis_from_price_to_beat`). The
+settlement reference is then `composite × e^basis`, labelled **reconstructed**. Trading
+on it is allowed while the latest anchor is younger than `chainlink.max_anchor_age_s`.
+Chainlink-lag latency statistics are empty in this mode (no stream to time).
 
 ## Chainlink
 
-- Settlement reference: Chainlink Data Streams BTC/USD as relayed by Polymarket RTDS
-  (labelled `official`).
+- Settlement reference: Chainlink Data Streams BTC/USD. Previously relayed by RTDS
+  (labelled `official`); now behind PolyBolt credentials, so reconstructed from
+  price-to-beat anchors (see above).
 - Optional cross-check (`chainlink.onchain_check: true`): the on-chain BTC/USD price-feed
   aggregator on Ethereum via a public RPC (`BTCPM_ETH_RPC_URL`). This is a different
   product (heartbeat/deviation updates) and is labelled `onchain_feed`, never used as

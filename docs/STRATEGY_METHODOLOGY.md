@@ -24,8 +24,12 @@ the market rules). The current reference value is the **nowcast**:
 
     S_t = composite_t × exp(basis_t)
 
-`composite_t` is the median of basis-adjusted venue mids. `basis_t` is an EWMA
-(`engine.basis_halflife_s`) of log(Chainlink / composite). The nowcast lets a faster
+`composite_t` is the median of basis-adjusted venue mids. `basis_t` is an EWMA of
+log(Chainlink / composite) over Chainlink observations. When no Chainlink stream is
+available (current state, see API_DOCUMENTATION.md), each market's official
+price-to-beat is a Chainlink value at window start, so
+`basis ← basis + 0.5 × (log(priceToBeat / composite_start) − basis)`; the reference is
+then labelled `reconstructed`. The nowcast lets a faster
 exchange move predict the next Chainlink value before Chainlink publishes it.
 
 Settlement value A at expiry T, with τ = T − t, volatility σ (USD/√s, EWMA, floored),
