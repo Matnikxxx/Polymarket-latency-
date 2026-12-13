@@ -1,0 +1,62 @@
+# Verification status
+
+What was verified against **real live servers** (GitHub Actions, ubuntu-latest runners,
+2026-12-13) and what was only tested with deterministic local mocks. Numbers below come
+from `paper-state` (`data/state/sessions.jsonl`, `site-data/snapshot.json`,
+`data/research/latest_backtest.json`).
+
+## Live runs
+
+| Run | Action | Result |
+|---|---|---|
+| 12 min session | START | Feeds connected; found RTDS moved, Coinbase gap bug, Polymarket empty-subscription close |
+| 4 min session | START | Diagnostics confirmed the causes; fixes verified (0 Coinbase gaps, 0 Polymarket failures) |
+| 25 min session | START | Full pipeline: basis anchors, predictions, 7 paper trades, latency stats |
+| 30 min session + STOP | START, then STOP | Session stopped gracefully (`stop_requested`) 80 s after start; run concluded `success` |
+| recorded backtest | BACKTEST | Replayed 4 recorded sessions, 4.09 M events, 25 s |
+
+## Connections
+
+| Component | Status | Evidence |
+|---|---|---|
+| Binance WS | **verified live**, via fallback | `stream.binance.com` → HTTP 451 (US geoblock); `data-stream.binance.vision` streamed 183 k messages, 0 parse errors |
+| Binance REST | verified live | server time OK (fallback host) |
+| Coinbase Advanced Trade WS | **verified live** | 30.9 k messages; heartbeat seq bug found and fixed (0 gaps after fix) |
+| OKX WS | **verified live** | port 443 (server notice: 8443 being retired) |
+| Bybit WS | **verified live** | 14.4 k messages |
+| Bybit REST | **blocked** | `403` from the runner (geoblock); not needed for live trading |
+| Kraken WS v2 | **verified live** | 11 k messages |
+| Polymarket Gamma discovery | **verified live** | 5 m and 15 m markets found by slug; official `priceToBeat` read |
+| Polymarket market WS | **verified live** | 1.25 M messages / 2.48 M book events in 25 min, 0 failures after fix |
+| Polymarket REST book / fee-rate | verified live | snapshots used at discovery |
+| Chainlink via RTDS | **not available** | server reply: "Price topics moved to PolyBolt"; PolyBolt needs CLOB API credentials (not used, paper-only rule) |
+| Chainlink reference (reconstructed) | **verified live** | basis anchored on official price-to-beat: 3 anchors, basis −7.2 bps |
+| Hourly market (Binance-candle) predictions | partially | needs the session to see the hour's first Binance trade; short sessions started mid-hour had no hourly threshold |
+| GitHub Pages deploy | **not available** | repository is private on the free plan; deploy step skipped, artifact produced |
+
+## Measured (small samples — not conclusions)
+
+25-minute live session: 4 BTC moves ≥ 6 bps; Polymarket first reaction n = 7, median
+383 ms, P90 898 ms; 80 % reprice n = 3, median 1.56 s. Across the 4 recorded sessions
+(replay): 11 moves, Polymarket first reaction n = 17, median 693 ms; 80 % reprice n = 8,
+median 2.05 s; edge window n = 4, median 2.3 s. Network delivery (recv − exchange
+timestamp) medians 66–88 ms per venue from the runner.
+
+Paper results (live): `pure_latency` 4 trades, −2.82 USD; `latency_momentum` 3 trades,
++0.34 USD. Recorded-replay backtest: `pure_latency` 10 trades, −2.21 USD;
+`latency_momentum` 9 trades, −0.04 USD. These samples are far too small for any claim;
+no walk-forward out-of-sample verdict exists yet. **Neither strategy is shown to be
+profitable.**
+
+## Mock-only (deterministic tests, no network)
+
+WebSocket reconnect after server drop, stale-feed timeout, URL failover, graceful stop
+(local mock server); all parsers with sample messages; broker partial fills, latency,
+fees, limit expiry, settlement; risk limits and kill switch; backtest ordering and
+determinism; walk-forward splitting; dashboard data build; workflow structure.
+`pytest`: 52 passed locally and in the `Tests` workflow.
+
+## Not yet run live
+
+`RESEARCH` (walk-forward) needs many more recorded hours to be meaningful. Run
+`PAPER_TRADING` sessions over several days first.
