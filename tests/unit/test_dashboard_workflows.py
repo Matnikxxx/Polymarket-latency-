@@ -57,8 +57,7 @@ def test_workflows_manual_only_with_concurrency():
     assert list(on) == ["workflow_dispatch"]
     opts = on["workflow_dispatch"]["inputs"]["action"]["options"]
     assert set(opts) == {"START", "STOP", "PAPER_TRADING", "RESEARCH", "BACKTEST", "DATA_COLLECTION"}
-    sess = yaml.safe_load((WF / "session.yml").read_text())
-    job = sess["jobs"]["run"]
+    job = main["jobs"]["session"]
     assert job["concurrency"]["group"] == "btcpm-session" and job["timeout-minutes"] < 360
     for f in WF.glob("*.yml"):
         d = yaml.safe_load(f.read_text())
