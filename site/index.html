@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC × Polymarket Latency Lab — Paper Trading</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/plotly.min.js" charset="utf-8"></script>
+<script src="data/snapshot.js" onerror="window.SNAPSHOT=null"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">◆</span>
+    <div>
+      <div class="title">BTC × Polymarket Latency Lab</div>
+      <div class="subtitle" id="subtitle">loading…</div>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge paper" title="This system never places real orders">PAPER ONLY</span>
+    <span class="badge" id="status-badge">—</span>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Dashboard pages">
+  <a href="#overview">Overview</a>
+  <a href="#feeds">Live Feeds</a>
+  <a href="#latency">Latency</a>
+  <a href="#strategies">Strategies</a>
+  <a href="#paper">Paper Trading</a>
+  <a href="#research">Research Lab</a>
+  <a href="#risk">Risk</a>
+  <a href="#analytics">Trade Analytics</a>
+</nav>
+<main id="main"></main>
+<footer class="foot">
+  Published snapshot from GitHub Actions runs — not a live backend. Data types are labelled:
+  <b>official</b> (source value), <b>reconstructed</b>, <b>estimated</b>, <b>missing</b>.
+  Never real orders. <span id="published"></span>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

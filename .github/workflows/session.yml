@@ -1,0 +1,147 @@
+# Reusable session runner. Called by main.yml / research.yml / backtest.yml.
+# PAPER ONLY: no step has credentials for, or code capable of, placing real orders.
+name: session (reusable)
+on:
+  workflow_call:
+    inputs:
+      action: {type: string, required: true}            # START | PAPER_TRADING | RESEARCH | BACKTEST | DATA_COLLECTION
+      duration_minutes: {type: number, default: 60}
+      strategies: {type: string, default: "pure_latency,latency_momentum"}
+      source: {type: string, default: recorded}
+      start_date: {type: string, default: ""}
+      end_date: {type: string, default: ""}
+      market_duration: {type: string, default: "15m"}
+      folds: {type: number, default: 4}
+      samples: {type: number, default: 30}
+      publish_every_minutes: {type: number, default: 10}
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355            # GitHub-hosted job limit is 360 min: leave time to persist
+    concurrency:
+      group: btcpm-session          # one session at a time (no duplicate scanning)
+      cancel-in-progress: false
+    env:
+      BTCPM_DATA_DIR: data
+      BTCPM_REMOTE_CONTROL: "1"
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: Install
+        run: pip install -e . && pip install pytest pytest-asyncio
+      - name: Validate inputs
+        env:
+          ACTION: ${{ inputs.action }}
+          DUR: ${{ inputs.duration_minutes }}
+        run: |
+          case "$ACTION" in START|PAPER_TRADING|RESEARCH|BACKTEST|DATA_COLLECTION) ;; *) echo "bad action $ACTION"; exit 1;; esac
+          python -c "import sys; d=float('$DUR'); sys.exit(0 if 1 <= d <= 340 else 'duration_minutes must be 1..340 (Actions 6h limit)')"
+      - name: Restore persisted state (paper-state branch)
+        run: bash scripts/restore_state.sh
+      - name: Restore recordings cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data/recordings
+          key: btcpm-rec-${{ github.run_id }}
+          restore-keys: btcpm-rec-
+      - name: Restore historical-data cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data/historical
+          key: btcpm-hist-${{ github.run_id }}
+          restore-keys: btcpm-hist-
+
+      - name: Paper-trading session (START / PAPER_TRADING)
+        if: inputs.action == 'START' || inputs.action == 'PAPER_TRADING'
+        env:
+          DUR: ${{ inputs.duration_minutes }}
+          STRATS: ${{ inputs.strategies }}
+          PUB: ${{ inputs.publish_every_minutes }}
+        run: |
+          btcpm live --duration-min "$DUR" --strategies "$STRATS" --checkpoint-s 60 > session.log 2>&1 &
+          PID=$!
+          trap 'kill -INT $PID 2>/dev/null; wait $PID' INT TERM
+          last=$(date +%s)
+          while kill -0 $PID 2>/dev/null; do
+            sleep 20
+            tail -n 3 session.log || true
+            if [ $(( $(date +%s) - last )) -ge $(( PUB * 60 )) ]; then
+              last=$(date +%s)
+              btcpm report --out site/data >/dev/null && bash scripts/persist_state.sh "checkpoint" || true
+              gh workflow run dashboard.yml --ref "${GITHUB_REF_NAME}" >/dev/null 2>&1 || true
+            fi
+          done
+          rc=0; wait $PID || rc=$?
+          tail -n 120 session.log
+          exit $rc
+      - name: Historical data collection
+        if: inputs.action == 'DATA_COLLECTION'
+        env: {S: "${{ inputs.start_date }}", E: "${{ inputs.end_date }}", D: "${{ inputs.market_duration }}"}
+        run: |
+          S=${S:-$(date -u -d '2 days ago' +%F)}; E=${E:-$(date -u -d 'yesterday' +%F)}
+          btcpm collect --start "$S" --end "$E" --durations "$D"
+      - name: Backtest
+        if: inputs.action == 'BACKTEST'
+        env: {SRC: "${{ inputs.source }}", S: "${{ inputs.start_date }}", E: "${{ inputs.end_date }}", D: "${{ inputs.market_duration }}", STRATS: "${{ inputs.strategies }}"}
+        run: |
+          if [ "$SRC" = approximate ]; then
+            S=${S:-$(date -u -d '2 days ago' +%F)}; E=${E:-$(date -u -d 'yesterday' +%F)}
+            btcpm collect --start "$S" --end "$E" --durations "$D" --no-coinbase-ticks
+            btcpm backtest --source approximate --start "$S" --end "$E" --duration "$D" --strategies "$STRATS"
+          else
+            btcpm backtest --source recorded --strategies "$STRATS"
+          fi
+      - name: Research (walk-forward optimisation + statistical analysis)
+        if: inputs.action == 'RESEARCH'
+        env: {SRC: "${{ inputs.source }}", S: "${{ inputs.start_date }}", E: "${{ inputs.end_date }}", D: "${{ inputs.market_duration }}", F: "${{ inputs.folds }}", N: "${{ inputs.samples }}", STRATS: "${{ inputs.strategies }}"}
+        run: |
+          if [ "$SRC" = approximate ]; then
+            S=${S:-$(date -u -d '3 days ago' +%F)}; E=${E:-$(date -u -d 'yesterday' +%F)}
+            btcpm collect --start "$S" --end "$E" --durations "$D" --no-coinbase-ticks
+            btcpm research --source approximate --start "$S" --end "$E" --duration "$D" --folds "$F" --samples "$N" --strategies "$STRATS"
+          else
+            btcpm research --source recorded --folds "$F" --samples "$N" --strategies "$STRATS"
+          fi
+
+      - name: Build dashboard data
+        if: always()
+        run: btcpm report --out site/data
+      - name: Persist state to paper-state branch
+        if: always()
+        run: bash scripts/persist_state.sh "${{ inputs.action }} run ${{ github.run_id }}"
+      - name: Prune recordings to cache budget
+        if: always()
+        run: python scripts/prune_recordings.py data/recordings 3.0
+      - name: Save recordings cache
+        if: always()
+        uses: actions/cache/save@v4
+        with: {path: data/recordings, key: "btcpm-rec-${{ github.run_id }}"}
+      - name: Save historical-data cache
+        if: always()
+        uses: actions/cache/save@v4
+        with: {path: data/historical, key: "btcpm-hist-${{ github.run_id }}"}
+      - name: Upload dashboard artifact (open site/index.html locally)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "dashboard-${{ github.run_id }}", path: site/, retention-days: 30}
+      - name: Upload session log + newest recording
+        if: always() && (inputs.action == 'START' || inputs.action == 'PAPER_TRADING')
+        uses: actions/upload-artifact@v4
+        with:
+          name: "session-${{ github.run_id }}"
+          path: |
+            session.log
+            data/state/live_snapshot.json
+          retention-days: 30
+      - name: Trigger dashboard deployment
+        if: always()
+        run: gh workflow run dashboard.yml --ref "${GITHUB_REF_NAME}" || echo "dashboard dispatch failed (non-fatal)"

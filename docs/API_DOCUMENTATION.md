@@ -1,0 +1,102 @@
+# API documentation and integration decisions
+
+All endpoints are **public, read-only market data.** No authenticated endpoint, no
+order endpoint and no signing code exist in this repository (a test enforces this).
+
+## How formats were verified
+
+The build container could not reach exchange or Polymarket documentation hosts
+(blocked by its network proxy). Message formats were therefore taken from:
+
+- the exchanges' official API documentation (URLs below and in each connector's
+  docstring), as known at build time;
+- Polymarket's **official** client libraries from PyPI/npm, read as source:
+  `py-clob-client` (REST paths `/book`, `/fee-rate`, `/prices-history`, `/time`) and
+  `@polymarket/real-time-data-client` (RTDS host, `"ping"` keepalive, subscribe format);
+- Polymarket help-centre and docs pages found by web search (market rules, fees).
+
+Parsers are written defensively (unknown fields ignored, alternative field names
+accepted, parse errors counted not fatal). **Live verification happens in GitHub
+Actions runs** — see [VERIFICATION_STATUS.md](VERIFICATION_STATUS.md) for what was
+actually confirmed against live servers.
+
+## Exchanges
+
+| Venue | WebSocket | Channels | Timestamps | Sequence / dedup |
+|---|---|---|---|---|
+| Binance spot | `wss://stream.binance.com:9443/stream?streams=btcusdt@trade/btcusdt@bookTicker` (fallback `wss://data-stream.binance.vision`) | trade, bookTicker | trade `T`, event `E`; bookTicker has none | trade id `t` consecutive; bookTicker `u` |
+| Coinbase Advanced Trade | `wss://advanced-trade-ws.coinbase.com` | `level2` (arrives as `l2_data`), `market_trades`, `heartbeats` — one subscribe message per channel, no auth | `event_time`, trade `time` (ISO, ns) | `sequence_num` per connection; trade id |
+| OKX v5 public | `wss://ws.okx.com:8443/ws/v5/public` | `trades`, `bbo-tbt` | `ts` ms | `seqId`; trade id; text `ping` keepalive |
+| Bybit v5 spot | `wss://stream.bybit.com/v5/public/spot` | `publicTrade.BTCUSDT`, `orderbook.1.BTCUSDT` | `T`, `ts` ms | orderbook `u`; trade id `i`; `{"op":"ping"}` |
+| Kraken v2 | `wss://ws.kraken.com/v2` | `trade`, `ticker` with `event_trigger: "bbo"` | `timestamp` ISO | trade id; `{"method":"ping"}` |
+
+REST (server time, candles): Binance `/api/v3/time`, `/api/v3/klines` (fallback
+`data-api.binance.vision`); Coinbase Exchange `/time`, `/products/BTC-USD/candles`;
+OKX `/api/v5/public/time`, `/api/v5/market/history-candles`; Bybit `/v5/market/time`,
+`/v5/market/kline`; Kraken `/0/public/Time`, `/0/public/OHLC`. Bulk Binance history:
+`https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/...zip`.
+
+Docs: developers.binance.com/docs/binance-spot-api-docs, docs.cdp.coinbase.com/advanced-trade,
+okx.com/docs-v5, bybit-exchange.github.io/docs/v5, docs.kraken.com/api.
+
+### Geoblocking
+
+Binance (`stream.binance.com`, `api.binance.com`) returns HTTP 451 to US IPs; Bybit
+may return 403. GitHub-hosted runners are often in the US. Decisions: Binance falls
+back to its market-data-only hosts (`data-stream.binance.vision`,
+`data-api.binance.vision`); any venue still blocked is reported as failed, marked
+unhealthy, and the session continues on the rest (`risk.min_healthy_exchanges`, default 3).
+
+## Polymarket
+
+| Use | Endpoint |
+|---|---|
+| Market discovery | Gamma `GET https://gamma-api.polymarket.com/events?slug=<slug>` (fallback `/markets?slug=`) |
+| Order book snapshot | CLOB `GET https://clob.polymarket.com/book?token_id=` |
+| Fee rate | CLOB `GET /fee-rate?token_id=` (`base_fee`) |
+| Price history (approximate backtests) | CLOB `GET /prices-history?market=<token>&startTs&endTs&fidelity=1` |
+| Live book updates | `wss://ws-subscriptions-clob.polymarket.com/ws/market`, subscribe `{"assets_ids":[...],"type":"market"}`, keepalive text `PING` |
+| Chainlink BTC/USD (settlement source) | RTDS `wss://ws-live-data.polymarket.com`, topic `crypto_prices_chainlink`, filter `{"symbol":"btc/usd"}`, keepalive text `ping` |
+
+Market-channel events handled: `book`, `price_change` (current `price_changes[]` and
+legacy `changes[]`), `last_trade_price`, `tick_size_change`.
+
+### Market discovery (no hardcoded ids)
+
+Slugs are derived from the clock: `btc-updown-5m-<unix start>`,
+`btc-updown-15m-<unix start>`, `bitcoin-up-or-down-<month>-<day>-<h><am|pm>-et`
+(hourly, New York time). The current and next windows are queried every 20 s. Token
+ids, threshold ("price to beat"), rules and status come from the Gamma response.
+
+### Resolution rules (parsed per market)
+
+From market descriptions at build time: 5 m and 15 m markets resolve Up if the
+Chainlink BTC/USD data-stream price at the end is ≥ the price at the start (ties Up).
+Hourly markets resolve on the Binance BTCUSDT 1 h candle (close ≥ open). Some sources
+mention time-averaging; if a description names an averaging window it is parsed and
+used (`chainlink.default_twap_seconds` otherwise, default 0). The parsed rule is stored
+with each market and shown on the dashboard.
+
+### Fees
+
+Taker fee = `shares × rate × (p(1−p))^exponent`, makers pay none. Rates in
+`config/settings.yaml` (`0.05` for 5 m/15 m crypto markets per the docs fee table at
+build time; `0.07` for hourly as a conservative placeholder). The live session reads
+`/fee-rate` per token and logs it next to the configured rate so differences are
+visible. Fee schedules change: re-check `docs.polymarket.com/trading/fees`.
+
+### Platform changes
+
+Polymarket announced a new trading API ("PolyBolt"/CLOB v2) that requires API
+credentials for some data. This system uses only the public endpoints above. If they
+are retired, the connectors fail visibly (feed health turns red) rather than silently.
+
+## Chainlink
+
+- Settlement reference: Chainlink Data Streams BTC/USD as relayed by Polymarket RTDS
+  (labelled `official`).
+- Optional cross-check (`chainlink.onchain_check: true`): the on-chain BTC/USD price-feed
+  aggregator on Ethereum via a public RPC (`BTCPM_ETH_RPC_URL`). This is a different
+  product (heartbeat/deviation updates) and is labelled `onchain_feed`, never used as
+  the settlement value.
+- No public history of Data Streams values exists; history comes from recordings.

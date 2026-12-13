@@ -1,0 +1,14 @@
+# Conservative defaults. Enforced by RiskManager independently of strategy logic.
+initial_capital: 1000.0
+max_risk_per_trade_pct: 1.0        # % of equity that may be lost on one trade (worst case)
+max_position_usd: 50.0             # notional cap per position
+max_simultaneous_positions: 2
+max_exposure_per_market_usd: 75.0
+max_daily_loss_pct: 3.0
+max_drawdown_pct: 10.0
+max_spread: 0.04                   # max Polymarket bid/ask spread (price units, 0-1)
+min_book_liquidity_usd: 25.0       # executable depth on our side within slippage band
+min_expected_net_edge: 0.02        # min (fair prob - all-in cost) per share
+max_holding_s: 240
+max_feed_staleness_s: 5.0
+min_healthy_exchanges: 3

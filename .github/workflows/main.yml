@@ -1,0 +1,67 @@
+name: BTC paper system
+# Manual control only (workflow_dispatch). No schedule: the system never runs 24/7.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "START / STOP / PAPER_TRADING / RESEARCH / BACKTEST / DATA_COLLECTION"
+        type: choice
+        options: [START, STOP, PAPER_TRADING, RESEARCH, BACKTEST, DATA_COLLECTION]
+        default: START
+      duration_minutes: {description: "Session length (1-340 min; START/PAPER_TRADING)", type: number, default: 60}
+      strategies: {description: "Strategies", type: string, default: "pure_latency,latency_momentum"}
+      source: {description: "Research/backtest data: recorded | approximate", type: choice, options: [recorded, approximate], default: recorded}
+      start_date: {description: "YYYY-MM-DD (collection / approximate)", type: string, default: ""}
+      end_date: {description: "YYYY-MM-DD (collection / approximate)", type: string, default: ""}
+      market_duration: {description: "5m | 15m | 1h", type: choice, options: ["5m", "15m", "1h"], default: "15m"}
+      folds: {description: "Walk-forward folds", type: number, default: 4}
+      samples: {description: "Parameter samples per strategy", type: number, default: 30}
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  stop:
+    if: inputs.action == 'STOP'
+    runs-on: ubuntu-latest
+    concurrency: {group: btcpm-control, cancel-in-progress: false}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write stop flag to paper-state (graceful stop at next checkpoint)
+        run: |
+          git config user.name btcpm-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tmp=$(mktemp -d)
+          if git ls-remote --exit-code --heads origin paper-state >/dev/null; then
+            git fetch -q origin paper-state && git worktree add -q -B paper-state "$tmp" FETCH_HEAD
+          else
+            git worktree add -q --detach "$tmp" && (cd "$tmp" && git checkout -q --orphan paper-state && git rm -rqf . && rm -rf ./*)
+          fi
+          mkdir -p "$tmp/data/state"
+          python3 -c "import json,time;json.dump({'stop_requested':True,'updated_at':time.time(),'by':'STOP workflow'},open('$tmp/data/state/control.json','w'))"
+          cd "$tmp" && git add -A && git commit -qm "control: stop requested" && git push -q origin HEAD:paper-state
+      - name: Wait for graceful shutdown, then cancel any remaining session runs
+        run: |
+          sleep 120
+          for wf in main.yml research.yml backtest.yml; do
+            for id in $(gh run list --workflow "$wf" --status in_progress --json databaseId -q '.[].databaseId'); do
+              [ "$id" = "${{ github.run_id }}" ] && continue
+              echo "cancelling run $id ($wf) - its always() steps still persist state"; gh run cancel "$id" || true
+            done
+          done
+
+  session:
+    if: inputs.action != 'STOP'
+    uses: ./.github/workflows/session.yml
+    with:
+      action: ${{ inputs.action }}
+      duration_minutes: ${{ inputs.duration_minutes }}
+      strategies: ${{ inputs.strategies }}
+      source: ${{ inputs.source }}
+      start_date: ${{ inputs.start_date }}
+      end_date: ${{ inputs.end_date }}
+      market_duration: ${{ inputs.market_duration }}
+      folds: ${{ inputs.folds }}
+      samples: ${{ inputs.samples }}
+    secrets: inherit

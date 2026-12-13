@@ -1,0 +1,44 @@
+name: Dashboard (GitHub Pages)
+# Publishes the static dashboard with the latest snapshot from the paper-state branch.
+# GitHub Pages must be enabled with source "GitHub Actions" (Settings -> Pages). On the
+# free plan Pages requires a PUBLIC repository; otherwise use the "dashboard" artifact
+# or the Streamlit app (see docs/DASHBOARD_GUIDE.md).
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [paper-state]
+    paths: ["site/**", ".github/workflows/dashboard.yml"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: {group: pages, cancel-in-progress: true}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add latest published snapshot
+        run: |
+          mkdir -p site/data
+          if git ls-remote --exit-code --heads origin paper-state >/dev/null; then
+            git fetch -q --depth 1 origin paper-state
+            git archive FETCH_HEAD site-data | tar -x -C /tmp && cp -r /tmp/site-data/. site/data/ || echo "no snapshot yet"
+          fi
+          ls -la site/data
+      - uses: actions/upload-artifact@v4
+        with: {name: dashboard-site, path: site/, retention-days: 14}
+      - uses: actions/configure-pages@v5
+        id: pages
+        continue-on-error: true
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outcome == 'success'
+        with: {path: site/}
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    environment: {name: github-pages, url: "${{ steps.deployment.outputs.page_url }}"}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
