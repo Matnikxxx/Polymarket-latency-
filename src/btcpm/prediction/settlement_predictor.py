@@ -68,12 +68,12 @@ class SettlementPredictor:
             obs = 0.0
             window = 0.0
         else:
-            if ref is None or ref.last() is None:
+            if ref is None or (ref.last() is None and ref.basis_n == 0):
                 return None
-            last_ts, last_v, _ = ref.last()
+            last_ts, last_v, _ = ref.last() or (-1e18, None, None)
             nc = ref.nowcast(composite)
             if nc is not None:
-                spot, rtype = nc, "estimated"
+                spot, rtype = nc, ("estimated" if ref.last() else "reconstructed")
             elif now - last_ts <= self.fresh:
                 spot, rtype = last_v, "official"
             else:

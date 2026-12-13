@@ -69,6 +69,13 @@ class ChainlinkCfg(BaseModel):
     rtds_symbol: str = "btc/usd"
     default_twap_seconds: dict[str, float] = {"5m": 0, "15m": 0, "1h": 0}
     onchain_check: bool = False
+    # When no official Chainlink stream is available, estimate the Chainlink-vs-exchange
+    # basis from each market's official price-to-beat (a Chainlink value at window start).
+    # Legacy RTDS price topics were moved to PolyBolt, which needs Polymarket CLOB API
+    # credentials (trading-account keys): not used by this paper-only system.
+    rtds_enabled: bool = False
+    anchor_basis_from_price_to_beat: bool = True
+    max_anchor_age_s: float = 960
 
 
 class EngineCfg(BaseModel):

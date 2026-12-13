@@ -24,6 +24,14 @@ chainlink:
   # describe a time-weighted price. Parsed from the market description when possible.
   default_twap_seconds: {5m: 0, 15m: 0, 1h: 0}
   onchain_check: false               # optional Ethereum aggregator cross-check
+  # Polymarket moved the RTDS price topics (incl. Chainlink BTC/USD) to PolyBolt
+  # (wss://ws-live-v2.polymarket.com/ws), which requires CLOB API credentials. Those are
+  # trading-account keys, so this paper-only system does not use them. Without the
+  # stream, the Chainlink-vs-exchange basis is anchored on each market's official
+  # price-to-beat (reference labelled "reconstructed").
+  rtds_enabled: false
+  anchor_basis_from_price_to_beat: true
+  max_anchor_age_s: 960
 
 engine:
   eval_interval_ms: 100

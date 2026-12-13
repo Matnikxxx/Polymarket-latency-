@@ -211,9 +211,11 @@ class LiveSession:
         async with httpx.AsyncClient(headers={"User-Agent": "btcpm-paper/1.0"}) as client:
             await self._clock_probes(client)
             tasks = [asyncio.create_task(f.run(self.stop)) for f in self.feeds]
-            tasks += [asyncio.create_task(self.pm_feed.run(self.stop)), asyncio.create_task(self.rtds.run(self.stop)),
+            tasks += [asyncio.create_task(self.pm_feed.run(self.stop)),
                       asyncio.create_task(self._discovery_loop(client)), asyncio.create_task(self._timer_loop()),
                       asyncio.create_task(self._checkpoint_loop()), asyncio.create_task(self._deadline())]
+            if self.s.chainlink.rtds_enabled:
+                tasks.append(asyncio.create_task(self.rtds.run(self.stop)))
             await self.stop.wait()
             await asyncio.wait(tasks, timeout=10)
             for t in tasks:
@@ -240,4 +242,4 @@ class LiveSession:
         return summary
 
     def all_feeds(self) -> list:
-        return [*self.feeds, self.pm_feed, self.rtds]
+        return [*self.feeds, self.pm_feed] + ([self.rtds] if self.s.chainlink.rtds_enabled else [])

@@ -44,6 +44,7 @@ class ReferenceState:
         self.max_age = max_age
         self.basis = 0.0            # EWMA log(ref) - log(composite at ref receipt)
         self.basis_n = 0
+        self.anchor_ts: float | None = None   # last basis anchor (see add_anchor)
 
     def add(self, r: RefTick, composite_at_recv: float | None = None, halflife_updates: float = 20) -> None:
         if self.ts and r.ref_ts <= self.ts[-1]:
@@ -61,6 +62,15 @@ class ReferenceState:
         if len(self.ts) > 20000:
             cut = bisect.bisect_left(self.ts, self.ts[-1] - self.max_age)
             del self.ts[:cut]; del self.vs[:cut]; del self.recv[:cut]
+
+    def add_anchor(self, ref_value: float, composite_at: float, now: float, weight: float = 0.5) -> None:
+        """Basis from a known official reference value at a past time (e.g. a market's
+        price-to-beat) vs the composite at that time. Updates the basis only, not the
+        observation series. Label: reconstructed."""
+        b = math.log(ref_value / composite_at)
+        self.basis = b if self.basis_n == 0 else self.basis + weight * (b - self.basis)
+        self.basis_n += 1
+        self.anchor_ts = now
 
     def last(self) -> tuple[float, float, float] | None:
         return (self.ts[-1], self.vs[-1], self.recv[-1]) if self.ts else None

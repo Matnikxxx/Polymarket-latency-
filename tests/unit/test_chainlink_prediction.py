@@ -56,3 +56,23 @@ def test_onchain_decode():
     words = [1, 9_876_543_210_000, 0, 1_800_000_000, 1]
     hexdata = "0x" + "".join(f"{w:064x}" for w in words)
     assert decode_latest_round(hexdata) == (98765.4321, 1_800_000_000.0)
+
+
+def test_basis_anchor_from_price_to_beat_without_chainlink_stream():
+    from btcpm.config import load_settings
+    from btcpm.engine import Engine
+    from btcpm.events import MarketEvent, Tick
+    from tests.fixtures.synthetic import make_market
+    eng = Engine(load_settings("config"))
+    t0 = 1_800_000_000.0
+    for k, v in enumerate(("binance", "coinbase", "okx")):
+        eng.process(Tick(v, "bbo", t0 - 1 + k * 0.01, None, bid=99_999.5, ask=100_000.5, bid_qty=1, ask_qty=1))
+    m = make_market(t0, ptb=100_050.0)                     # official Chainlink at start = composite + 5 bps
+    for k, v in enumerate(("binance", "coinbase", "okx")):
+        eng.process(Tick(v, "bbo", t0 + 30 + k * 0.01, None, bid=99_999.5, ask=100_000.5, bid_qty=1, ask_qty=1))
+    eng.process(MarketEvent(m, t0 + 31))                    # price-to-beat published after start
+    assert eng.chainlink.last() is None and eng.chainlink.basis_n == 1
+    assert abs(eng.chainlink.nowcast(100_000.0) - 100_050.0) < 1e-6
+    assert eng.chainlink_age() == 0.0
+    p = eng.predict(eng.markets[m.slug])
+    assert p is not None and p.reference_type == "reconstructed" and abs(p.reference_now - 100_050) < 1e-6

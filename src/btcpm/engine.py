@@ -94,6 +94,7 @@ class Engine:
         self.brokers: dict[str, PaperBroker] = {}
         self.latency_s = settings.paper.order_latency_ms / 1000 if latency_s is None else latency_s
         self._last_eval = 0.0
+        self._anchored: set[float] = set()
         self.event_counts = {"Tick": 0, "RefTick": 0, "BookEvent": 0, "MarketEvent": 0}
         self.settlement_log: list[dict] = []
         if strategies:
@@ -121,8 +122,15 @@ class Engine:
         return [n for n, v in self.venues.items() if v.mid.last() and now - v.last_update <= lim]
 
     def chainlink_age(self) -> float | None:
+        """Age of the official Chainlink stream; if absent, 0 while a price-to-beat basis
+        anchor is recent enough (reference then reconstructed), else None."""
         last = self.chainlink.last()
-        return None if last is None else self.now - last[2]
+        if last is not None:
+            return self.now - last[2]
+        a, c = self.chainlink.anchor_ts, self.s.chainlink
+        if c.anchor_basis_from_price_to_beat and a is not None and self.now - a <= c.max_anchor_age_s:
+            return 0.0
+        return None
 
     def active_markets(self) -> list[Market]:
         return [m for m in self.markets.values() if m.found and m.start_ts <= self.now < m.end_ts and not m.closed]
@@ -223,12 +231,23 @@ class Engine:
                                      self.now)
         return changed
 
+    def _anchor_basis(self, m: Market) -> None:
+        if (not self.s.chainlink.anchor_basis_from_price_to_beat or m.resolution_source != "chainlink"
+                or m.price_to_beat_type != "official" or not m.price_to_beat or m.start_ts in self._anchored
+                or self.now < m.start_ts):
+            return
+        ts, vs = self.composite.series.window(m.start_ts - 2.0, m.start_ts)
+        if vs:                                    # we observed the composite at window start
+            self._anchored.add(m.start_ts)
+            self.chainlink.add_anchor(m.price_to_beat, vs[-1], self.now)
+
     def _on_market(self, m: Market) -> None:
         m = Market.from_dict(m.to_dict())          # never mutate the caller's (replayed) object
         old = self.markets.get(m.slug)
         if old and old.price_to_beat is not None and m.price_to_beat is None:
             m.price_to_beat, m.price_to_beat_type = old.price_to_beat, old.price_to_beat_type
         self.markets[m.slug] = m
+        self._anchor_basis(m)
         if m.up_token:
             self.token_market[m.up_token] = (m.slug, "Up")
             self.token_market[m.down_token] = (m.slug, "Down")
