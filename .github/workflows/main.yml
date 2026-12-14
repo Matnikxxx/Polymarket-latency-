@@ -16,6 +16,7 @@ on:
       market_duration: {description: "5m | 15m | 1h", type: choice, options: ["5m", "15m", "1h"], default: "15m"}
       folds: {description: "Walk-forward folds", type: number, default: 4}
       samples: {description: "Parameter samples per strategy", type: number, default: 30}
+      reset_accounts: {description: "Reset paper accounts to starting balance (old state archived)", type: boolean, default: false}
 
 permissions:
   contents: write
@@ -79,6 +80,15 @@ jobs:
           python -c "import sys; d=float('$DUR'); sys.exit(0 if 1 <= d <= 340 else 'duration_minutes must be 1..340 (Actions 6h limit)')"
       - name: Restore persisted state (paper-state branch)
         run: bash scripts/restore_state.sh
+      - name: Reset paper accounts (archive old state)
+        if: inputs.reset_accounts
+        run: |
+          a="data/state/archive/$(date -u +%Y%m%dT%H%M%SZ)"; mkdir -p "$a"
+          for f in data/state/*.json data/state/signals_*.jsonl; do
+            case "$f" in */control.json) continue;; esac
+            [ -f "$f" ] && mv "$f" "$a/"
+          done
+          echo "archived to $a: $(ls "$a" | tr '\n' ' ')"
       - name: Restore recordings cache
         uses: actions/cache/restore@v4
         with:
