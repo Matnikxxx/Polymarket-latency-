@@ -114,6 +114,13 @@ every 20 s). Resolved markets add `event.eventMetadata.finalPrice`, about 90–1
 window ends. `finalPrice` of each 5 m window equals the next window's `priceToBeat` exactly
 (5 of 5 checked), so it is the same Chainlink boundary value, not an extra anchor.
 
+The engine uses it to fill a missing `priceToBeat` early (`Engine._fill_open`, labelled
+`price_to_beat_source: previous_final_price`). Live (25 min): 4 fills. The 15 m window
+1797250500 got its open 98 s after start, against 364 s for Gamma's own field (266 s
+earlier). Two 5 m fills came 372–400 s after start, after those windows had ended, because
+`finalPrice` itself was late. Gamma's `priceToBeat` for 5 m windows was seen 231–284 s
+after start, so most of a 5 m window still runs without an official open.
+
 Live result (12 min session): credentials derived, `authed`, `subscribed`. The request
 pinned `provider: chainlink`, but the server confirmed `provider: pyth` (the SDK says a pin
 "may fall back or be ignored") and sent an empty `btc/usd` snapshot and no updates. So
