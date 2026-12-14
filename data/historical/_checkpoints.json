@@ -1,0 +1,246 @@
+{
+ "ticks/binance/2026-12-11": {
+  "status": "done",
+  "at": 1797203295.0222335,
+  "rows": 1532421,
+  "non_monotonic": 0,
+  "max_gap_s": 7.612921953201294,
+  "bad_price": 0,
+  "duplicates": 0
+ },
+ "klines/binance/60/2026-12-11": {
+  "status": "done",
+  "at": 1797203296.2256603,
+  "rows": 1440,
+  "expected": 1440,
+  "missing": 0
+ },
+ "klines/binance/300/2026-12-11": {
+  "status": "done",
+  "at": 1797203296.3970718,
+  "rows": 288,
+  "expected": 288,
+  "missing": 0
+ },
+ "klines/binance/900/2026-12-11": {
+  "status": "done",
+  "at": 1797203296.5638938,
+  "rows": 96,
+  "expected": 96,
+  "missing": 0
+ },
+ "klines/binance/3600/2026-12-11": {
+  "status": "done",
+  "at": 1797203296.729031,
+  "rows": 24,
+  "expected": 24,
+  "missing": 0
+ },
+ "klines/coinbase/60/2026-12-11": {
+  "status": "done",
+  "at": 1797203297.0338593,
+  "rows": 1441,
+  "expected": 1440,
+  "missing": 0
+ },
+ "klines/coinbase/300/2026-12-11": {
+  "status": "done",
+  "at": 1797203297.1151576,
+  "rows": 289,
+  "expected": 288,
+  "missing": 0
+ },
+ "klines/coinbase/900/2026-12-11": {
+  "status": "done",
+  "at": 1797203297.1529005,
+  "rows": 97,
+  "expected": 96,
+  "missing": 0
+ },
+ "klines/coinbase/3600/2026-12-11": {
+  "status": "done",
+  "at": 1797203297.1891484,
+  "rows": 25,
+  "expected": 24,
+  "missing": 0
+ },
+ "klines/okx/60/2026-12-11": {
+  "status": "done",
+  "at": 1797203300.3428802,
+  "rows": 1440,
+  "expected": 1440,
+  "missing": 0
+ },
+ "klines/okx/300/2026-12-11": {
+  "status": "done",
+  "at": 1797203300.8815784,
+  "rows": 288,
+  "expected": 288,
+  "missing": 0
+ },
+ "klines/okx/900/2026-12-11": {
+  "status": "done",
+  "at": 1797203301.0673532,
+  "rows": 96,
+  "expected": 96,
+  "missing": 0
+ },
+ "klines/okx/3600/2026-12-11": {
+  "status": "done",
+  "at": 1797203301.257418,
+  "rows": 24,
+  "expected": 24,
+  "missing": 0
+ },
+ "klines/kraken/300/2026-12-11": {
+  "status": "done",
+  "at": 1797203362.1144862,
+  "rows": 155,
+  "expected": 288,
+  "missing": 133
+ },
+ "klines/kraken/900/2026-12-11": {
+  "status": "done",
+  "at": 1797203362.2313435,
+  "rows": 96,
+  "expected": 96,
+  "missing": 0
+ },
+ "klines/kraken/3600/2026-12-11": {
+  "status": "done",
+  "at": 1797203362.3402646,
+  "rows": 24,
+  "expected": 24,
+  "missing": 0
+ },
+ "polymarket/15m/2026-12-11": {
+  "status": "done",
+  "at": 1797206270.9317203,
+  "markets": 96,
+  "resolved": 96,
+  "price_points": 0,
+  "median_points_per_token": 0
+ },
+ "ticks/binance/2026-12-12": {
+  "status": "done",
+  "at": 1797206272.3959537,
+  "rows": 837221,
+  "non_monotonic": 0,
+  "max_gap_s": 10.334053993225098,
+  "bad_price": 0,
+  "duplicates": 0
+ },
+ "klines/binance/60/2026-12-12": {
+  "status": "done",
+  "at": 1797206273.9634054,
+  "rows": 1440,
+  "expected": 1440,
+  "missing": 0
+ },
+ "klines/binance/300/2026-12-12": {
+  "status": "done",
+  "at": 1797206274.1356134,
+  "rows": 288,
+  "expected": 288,
+  "missing": 0
+ },
+ "klines/binance/900/2026-12-12": {
+  "status": "done",
+  "at": 1797206274.3041492,
+  "rows": 96,
+  "expected": 96,
+  "missing": 0
+ },
+ "klines/binance/3600/2026-12-12": {
+  "status": "done",
+  "at": 1797206274.4708338,
+  "rows": 24,
+  "expected": 24,
+  "missing": 0
+ },
+ "klines/coinbase/60/2026-12-12": {
+  "status": "done",
+  "at": 1797206274.8954818,
+  "rows": 1441,
+  "expected": 1440,
+  "missing": 0
+ },
+ "klines/coinbase/300/2026-12-12": {
+  "status": "done",
+  "at": 1797206274.9962614,
+  "rows": 289,
+  "expected": 288,
+  "missing": 0
+ },
+ "klines/coinbase/900/2026-12-12": {
+  "status": "done",
+  "at": 1797206275.0648835,
+  "rows": 97,
+  "expected": 96,
+  "missing": 0
+ },
+ "klines/coinbase/3600/2026-12-12": {
+  "status": "done",
+  "at": 1797206275.108677,
+  "rows": 25,
+  "expected": 24,
+  "missing": 0
+ },
+ "klines/okx/60/2026-12-12": {
+  "status": "done",
+  "at": 1797206278.0125422,
+  "rows": 1440,
+  "expected": 1440,
+  "missing": 0
+ },
+ "klines/okx/300/2026-12-12": {
+  "status": "done",
+  "at": 1797206278.5506127,
+  "rows": 288,
+  "expected": 288,
+  "missing": 0
+ },
+ "klines/okx/900/2026-12-12": {
+  "status": "done",
+  "at": 1797206278.733895,
+  "rows": 96,
+  "expected": 96,
+  "missing": 0
+ },
+ "klines/okx/3600/2026-12-12": {
+  "status": "done",
+  "at": 1797206278.917265,
+  "rows": 24,
+  "expected": 24,
+  "missing": 0
+ },
+ "klines/kraken/300/2026-12-12": {
+  "status": "done",
+  "at": 1797206339.7893703,
+  "rows": 288,
+  "expected": 288,
+  "missing": 0
+ },
+ "klines/kraken/900/2026-12-12": {
+  "status": "done",
+  "at": 1797206339.9030092,
+  "rows": 96,
+  "expected": 96,
+  "missing": 0
+ },
+ "klines/kraken/3600/2026-12-12": {
+  "status": "done",
+  "at": 1797206340.011061,
+  "rows": 24,
+  "expected": 24,
+  "missing": 0
+ },
+ "polymarket/15m/2026-12-12": {
+  "status": "done",
+  "at": 1797209249.0675328,
+  "markets": 96,
+  "resolved": 96,
+  "price_points": 0,
+  "median_points_per_token": 0
+ }
+}

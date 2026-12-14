@@ -1,0 +1,968 @@
+{
+ "generated_at": 1797209249.0758753,
+ "coverage": [
+  {
+   "dataset": "ticks/binance",
+   "files": 2,
+   "rows": 2369642,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "bars/binance/15s",
+   "files": 2,
+   "rows": 11520,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "bars/binance/1s",
+   "files": 2,
+   "rows": 148936,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "bars/binance/30s",
+   "files": 2,
+   "rows": 5760,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "bars/binance/5s",
+   "files": 2,
+   "rows": 34513,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/binance/300s",
+   "files": 2,
+   "rows": 576,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/binance/3600s",
+   "files": 2,
+   "rows": 48,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/binance/60s",
+   "files": 2,
+   "rows": 2880,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/binance/900s",
+   "files": 2,
+   "rows": 192,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/coinbase/300s",
+   "files": 2,
+   "rows": 578,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/coinbase/3600s",
+   "files": 2,
+   "rows": 50,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/coinbase/60s",
+   "files": 2,
+   "rows": 2882,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/coinbase/900s",
+   "files": 2,
+   "rows": 194,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/kraken/300s",
+   "files": 2,
+   "rows": 443,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/kraken/3600s",
+   "files": 2,
+   "rows": 48,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/kraken/900s",
+   "files": 2,
+   "rows": 192,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/okx/300s",
+   "files": 2,
+   "rows": 576,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/okx/3600s",
+   "files": 2,
+   "rows": 48,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/okx/60s",
+   "files": 2,
+   "rows": 2880,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "klines/okx/900s",
+   "files": 2,
+   "rows": 192,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "polymarket/markets/15m",
+   "files": 2,
+   "rows": 192,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  },
+  {
+   "dataset": "polymarket/prices/15m",
+   "files": 2,
+   "rows": 0,
+   "first": "2026-12-11",
+   "last": "2026-12-12"
+  }
+ ],
+ "errors": [
+  {
+   "key": "btc-updown-15m-1797031800/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=468680482366327754648895027719973357024595526329313773111603419968645890049&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797032700/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=807038441986476785129132703267358823789992535594458852131242904075812995072&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797032700/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=807038441986476785129132703267358823789992535594458852131242904075812995073&startTs=17970"
+  },
+  {
+   "key": "klines/bybit/60/2026-12-12",
+   "error": "GET /v5/market/kline failed: 403 blocked https://api.bybit.com/v5/market/kline"
+  },
+  {
+   "key": "klines/bybit/300/2026-12-12",
+   "error": "GET /v5/market/kline failed: 403 blocked https://api.bybit.com/v5/market/kline"
+  },
+  {
+   "key": "klines/bybit/900/2026-12-12",
+   "error": "GET /v5/market/kline failed: 403 blocked https://api.bybit.com/v5/market/kline"
+  },
+  {
+   "key": "klines/bybit/3600/2026-12-12",
+   "error": "GET /v5/market/kline failed: 403 blocked https://api.bybit.com/v5/market/kline"
+  },
+  {
+   "key": "klines/kraken/60/2026-12-12",
+   "error": "empty"
+  },
+  {
+   "key": "btc-updown-15m-1797033600/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=764186384588341054645532218973990769719790309312894520816950875591454752768&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797033600/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=764186384588341054645532218973990769719790309312894520816950875591454752769&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797034500/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=705490140899003258561896862102092342373281330651687746206399392097075462144&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797034500/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=705490140899003258561896862102092342373281330651687746206399392097075462145&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797035400/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=540987508986401793794019909412792015569177929734541024548709896410277871616&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797035400/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=540987508986401793794019909412792015569177929734541024548709896410277871617&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797036300/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=825347199103994438840037271027437910897342370906241969327904582850779807744&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797036300/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=825347199103994438840037271027437910897342370906241969327904582850779807745&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797037200/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=848614958401623072945884201201110762522363957622914959971928282978429435904&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797037200/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=848614958401623072945884201201110762522363957622914959971928282978429435905&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797038100/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=499532332397915432131618676996890194533416894938580138263610463830983835648&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797038100/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=499532332397915432131618676996890194533416894938580138263610463830983835649&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797039000/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=590742297941828928181728086060174168018669004758088465626918002418687934464&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797039000/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=590742297941828928181728086060174168018669004758088465626918002418687934465&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797039900/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=642723864305056385995716144636565795508098150305153259510063820040740798464&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797039900/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=642723864305056385995716144636565795508098150305153259510063820040740798465&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797040800/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=502810774849929290986291098181255522116784090065315420336360358873845989376&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797040800/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=502810774849929290986291098181255522116784090065315420336360358873845989377&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797041700/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=594905862942464300768658089508334685534574206892080828523725090220670976000&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797041700/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=594905862942464300768658089508334685534574206892080828523725090220670976001&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797042600/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=551398138117784737236952096232549558552861671084700541068915792305566253056&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797042600/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=551398138117784737236952096232549558552861671084700541068915792305566253057&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797043500/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=745562242556355609566732635737251231964553331944683805771934280228790075392&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797043500/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=745562242556355609566732635737251231964553331944683805771934280228790075393&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797044400/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=797787605727975216537115290951705722078094532058609808215642324961373192192&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797044400/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=797787605727975216537115290951705722078094532058609808215642324961373192193&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797045300/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=807866030518849482612375433020993371332085631461286225734283550717202399232&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797045300/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=807866030518849482612375433020993371332085631461286225734283550717202399233&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797046200/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=772782755548968118554408515758577463902005926874474572630686789541363187712&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797046200/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=772782755548968118554408515758577463902005926874474572630686789541363187713&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797047100/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=623860009997971258496079580480361430728561292015114812141491848317641949184&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797047100/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=623860009997971258496079580480361430728561292015114812141491848317641949185&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797048000/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=561305022471277402045079102695934649165173292796852425662081448447014076416&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797048000/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=561305022471277402045079102695934649165173292796852425662081448447014076417&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797048900/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=752132034412698797343210241246357730927816034765318684511188056733365829632&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797048900/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=752132034412698797343210241246357730927816034765318684511188056733365829633&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797049800/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=811713835657161275314524874010285077774338066406033275474445772919310123008&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797049800/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=811713835657161275314524874010285077774338066406033275474445772919310123009&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797050700/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=843485162910360473282037849698926220438081035929404084306536222733285457920&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797050700/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=843485162910360473282037849698926220438081035929404084306536222733285457921&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797051600/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=843088971216124016130983275462147311317176335661744853950883735122292506624&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797051600/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=843088971216124016130983275462147311317176335661744853950883735122292506625&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797052500/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=506922939308369030027861937088141262552117122731814708277535888959135023104&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797052500/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=506922939308369030027861937088141262552117122731814708277535888959135023105&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797053400/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=830181516214149252864441282575466857211337978124108782767501695940028268544&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797053400/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=830181516214149252864441282575466857211337978124108782767501695940028268545&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797054300/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=821594497900665683498574613461481664365009704689567834885348499801338019840&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797054300/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=821594497900665683498574613461481664365009704689567834885348499801338019841&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797055200/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=757097298733099745660450782894702931175519590593459501576104200511290343424&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797055200/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=757097298733099745660450782894702931175519590593459501576104200511290343425&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797056100/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=546893223784202995153509419138589713961772454635648644250150392377232064512&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797056100/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=546893223784202995153509419138589713961772454635648644250150392377232064513&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797057000/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=671351845043408866256173212357194701861102312061827690017097658397093789696&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797057000/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=671351845043408866256173212357194701861102312061827690017097658397093789697&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797057900/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=731050162408306075889212276660825175311228899555889549901112153104982212608&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797057900/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=731050162408306075889212276660825175311228899555889549901112153104982212609&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797058800/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=555829522605952330281644459253912844434285263526993870553725475007244533760&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797058800/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=555829522605952330281644459253912844434285263526993870553725475007244533761&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797059700/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=461452398131231457861641385976425304420836492862185688468826509359460646912&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797059700/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=461452398131231457861641385976425304420836492862185688468826509359460646913&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797060600/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=659968445443064975655054875376178451648807918115126599070376694931492175872&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797060600/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=659968445443064975655054875376178451648807918115126599070376694931492175873&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797061500/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=727839028419811472432533512543383449245668027882992225860194926150423674880&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797061500/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=727839028419811472432533512543383449245668027882992225860194926150423674881&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797062400/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=680716606554226863988933904640568588681704646848783502545011624898730131456&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797062400/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=680716606554226863988933904640568588681704646848783502545011624898730131457&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797063300/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=761708376976565729315862875675619334467305758848379797700276727813102370816&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797063300/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=761708376976565729315862875675619334467305758848379797700276727813102370817&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797064200/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=675998115417358102265132666116455804770870185191163886901044824617382838272&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797064200/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=675998115417358102265132666116455804770870185191163886901044824617382838273&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797065100/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=505541733223233394992114665957342599534667418161181014779402346232232804352&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797065100/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=505541733223233394992114665957342599534667418161181014779402346232232804353&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797066000/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=843208887483016566046622576195932129089269187002229002535156846741843607552&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797066000/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=843208887483016566046622576195932129089269187002229002535156846741843607553&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797066900/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=768408621848786677982174789463751824283428272673892344054523626816190545920&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797066900/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=768408621848786677982174789463751824283428272673892344054523626816190545921&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797067800/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=832904134775231627428454664755219409057318273446903282362519496586986258432&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797067800/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=832904134775231627428454664755219409057318273446903282362519496586986258433&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797068700/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=886054245077597701396703036975985091369790102805336332148699014913211760640&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797068700/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=886054245077597701396703036975985091369790102805336332148699014913211760641&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797069600/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=677110810005805931038463848098784484285218404780810364558425997659716190208&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797069600/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=677110810005805931038463848098784484285218404780810364558425997659716190209&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797070500/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=852333132662131495066350706771809912675757850415999961736551609728650706944&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797070500/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=852333132662131495066350706771809912675757850415999961736551609728650706945&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797071400/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=485824492668390033612336510697299333875117961187471830993672830536923480064&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797071400/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=485824492668390033612336510697299333875117961187471830993672830536923480065&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797072300/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=676322193338750714871096323908573443055342771693666958779555528228021993472&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797072300/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=676322193338750714871096323908573443055342771693666958779555528228021993473&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797073200/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=584554083603994331687249446205640406273366461478551328165712287065421381632&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797073200/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=584554083603994331687249446205640406273366461478551328165712287065421381633&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797074100/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=520563670256125389210311295057531583324534402603297136289706014519517511680&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797074100/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=520563670256125389210311295057531583324534402603297136289706014519517511681&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797075000/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=620987193939822708984388778459728415494425410829069947291161397749969059840&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797075000/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=620987193939822708984388778459728415494425410829069947291161397749969059841&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797075900/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=759575580264307769344919968147940216514010483529661900080710446492631957504&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797075900/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=759575580264307769344919968147940216514010483529661900080710446492631957505&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797076800/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=616003333488917555069379604708267348719082588972906997507954199259674312704&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797076800/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=616003333488917555069379604708267348719082588972906997507954199259674312705&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797077700/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=597998916272421363389903278795902430242090255627501139373729145100976521216&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797077700/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=597998916272421363389903278795902430242090255627501139373729145100976521217&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797078600/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=512841128201844101101546032170607269977949666954973780147475584694714630144&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797078600/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=512841128201844101101546032170607269977949666954973780147475584694714630145&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797079500/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=766596045509296130091892912087979876268948825490978558399255711896578293760&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797079500/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=766596045509296130091892912087979876268948825490978558399255711896578293761&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797080400/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=863417933882307984692106375410152190928764915910465379281472211243627446272&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797080400/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=863417933882307984692106375410152190928764915910465379281472211243627446273&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797081300/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=672690765636646228877876637246270354833954631993422527730827525094216040448&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797081300/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=672690765636646228877876637246270354833954631993422527730827525094216040449&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797082200/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=560922606531071185119152492552629993277934550234034754143173545879601676288&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797082200/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=560922606531071185119152492552629993277934550234034754143173545879601676289&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797083100/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=663500887184775104615073330133429789751315176076788147485411574357570879488&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797083100/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=663500887184775104615073330133429789751315176076788147485411574357570879489&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797084000/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=678774175141248457210523399932894187604595020604638711557496859245225705472&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797084000/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=678774175141248457210523399932894187604595020604638711557496859245225705473&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797084900/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=455604585074948188292699286115174418796435581616182156360367775545521340416&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797084900/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=455604585074948188292699286115174418796435581616182156360367775545521340417&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797085800/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=843392771471102952081738287767935114814307934115477528475904254754601041920&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797085800/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=843392771471102952081738287767935114814307934115477528475904254754601041921&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797086700/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=583296441094264068176398011441824480930607121119648111444685278595738763264&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797086700/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=583296441094264068176398011441824480930607121119648111444685278595738763265&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797087600/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=493325462421335544633628599263364532753251257406113402822357853551263219712&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797087600/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=493325462421335544633628599263364532753251257406113402822357853551263219713&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797088500/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=635138474852600287753130152681590737790753697033113971753343674611503464448&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797088500/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=635138474852600287753130152681590737790753697033113971753343674611503464449&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797089400/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=526157753547752424960563763032093105979527573018904977628878039348431290368&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797089400/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=526157753547752424960563763032093105979527573018904977628878039348431290369&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797090300/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=847925663323995243396846714270452602312820027336030900208443330094321106944&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797090300/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=847925663323995243396846714270452602312820027336030900208443330094321106945&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797091200/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=571242337913056733753844504070313293394761026630192828732068720100052566016&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797091200/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=571242337913056733753844504070313293394761026630192828732068720100052566017&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797092100/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=647354463265393855000849560619346301810383714756221237253671646396717989888&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797092100/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=647354463265393855000849560619346301810383714756221237253671646396717989889&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797093000/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=491276233423621409373617785530920737300770083421445719995036226155026841600&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797093000/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=491276233423621409373617785530920737300770083421445719995036226155026841601&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797093900/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=626580099190702751966175594355681110164356716170662343307692289000499838976&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797093900/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=626580099190702751966175594355681110164356716170662343307692289000499838977&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797094800/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=720825402306109697792980848457559056260833170268532118661935022481604608000&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797094800/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=720825402306109697792980848457559056260833170268532118661935022481604608001&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797095700/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=828688460816031346469155648690758098425518701697823068974321034204635201536&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797095700/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=828688460816031346469155648690758098425518701697823068974321034204635201537&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797096600/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=638429086486490473846811984403260266563651702972637475573902904905349201920&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797096600/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=638429086486490473846811984403260266563651702972637475573902904905349201921&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797097500/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=473100818205819681654639579982987332766145666115907417707117451270644826112&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797097500/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=473100818205819681654639579982987332766145666115907417707117451270644826113&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797098400/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=889245656829577672590240997728132606135629096963584100368537192134378258432&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797098400/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=889245656829577672590240997728132606135629096963584100368537192134378258433&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797099300/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=483140838772985227580502056252321040024241293334603991465845722894934474752&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797099300/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=483140838772985227580502056252321040024241293334603991465845722894934474753&startTs=17970"
+  },
+  {
+   "key": "btc-updown-15m-1797100200/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=586693241538995545237219757425567235522933676741507385015487943301685837824&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797100200/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=586693241538995545237219757425567235522933676741507385015487943301685837825&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797101100/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=455034223033709272497811121720756015155915503437883809216828211884409749504&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797101100/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=455034223033709272497811121720756015155915503437883809216828211884409749505&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797102000/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=741420464293239148114115324716383986786997581713131493566327560789219606528&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797102000/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=741420464293239148114115324716383986786997581713131493566327560789219606529&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797102900/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=759886089641355052532376368787176018874458941025943282603715982204491268096&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797102900/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=759886089641355052532376368787176018874458941025943282603715982204491268097&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797103800/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=736604457402448130609826086013705106107680394417397540105900585165128728576&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797103800/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=736604457402448130609826086013705106107680394417397540105900585165128728577&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797104700/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=541293449247221370517437673592851717028027911567675336509669478039631691776&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797104700/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=541293449247221370517437673592851717028027911567675336509669478039631691777&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797105600/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=502745523151803873189466315320667884315442764531735342741979526337365278720&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797105600/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=502745523151803873189466315320667884315442764531735342741979526337365278721&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797106500/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=660073278471450029620278302502518689050687502821462283997859188742348079104&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797106500/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=660073278471450029620278302502518689050687502821462283997859188742348079105&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797107400/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=672239994851381146003324774336778490655375465890104271247879533258132684800&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797107400/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=672239994851381146003324774336778490655375465890104271247879533258132684801&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797108300/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=545360280060912425435247058272120995625240296041384290804503718864491642880&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797108300/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=545360280060912425435247058272120995625240296041384290804503718864491642881&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797109200/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=667382208319275380747484018523542404861548368338078492525865996817813995520&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797109200/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=667382208319275380747484018523542404861548368338078492525865996817813995521&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797110100/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=773139856723544174398226076757248723406341482087550237169278626958778826752&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797110100/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=773139856723544174398226076757248723406341482087550237169278626958778826753&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797111000/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=488951663642704982420157452249444615554210273128535789892862427216388030464&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797111000/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=488951663642704982420157452249444615554210273128535789892862427216388030465&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797111900/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=704211745292790009144469332863072391712089383578365409185374366981402132480&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797111900/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=704211745292790009144469332863072391712089383578365409185374366981402132481&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797112800/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=568864638383737787122052689295683708886250505925252905361140548303306358784&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797112800/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=568864638383737787122052689295683708886250505925252905361140548303306358785&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797113700/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=597731002654566640054919408380116642427588968072883259538661339839093276672&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797113700/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=597731002654566640054919408380116642427588968072883259538661339839093276673&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797114600/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=769426757314283021299612378761811095168478398891960456333696854973407559680&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797114600/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=769426757314283021299612378761811095168478398891960456333696854973407559681&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797115500/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=480508347829277311362691117005452958876754096484686431615296082328011407360&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797115500/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=480508347829277311362691117005452958876754096484686431615296082328011407361&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797116400/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=630681308554518761630830776207472271376403259122973910606238364689816879104&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797116400/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=630681308554518761630830776207472271376403259122973910606238364689816879105&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797117300/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=459679776391604462240238654292009457607737873148965178119412676281000525824&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797117300/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=459679776391604462240238654292009457607737873148965178119412676281000525825&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797118200/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=880882815224092752374279809959947010707888754126874122587618826793892446208&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797118200/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=880882815224092752374279809959947010707888754126874122587618826793892446209&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797119100/Up",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=750917047801692080766674034586671745114105367453037606647431366880339689472&startTs=17971"
+  },
+  {
+   "key": "btc-updown-15m-1797119100/Down",
+   "error": "GET /prices-history failed: Client error '410 Gone' for url 'https://clob.polymarket.com/prices-history?market=750917047801692080766674034586671745114105367453037606647431366880339689473&startTs=17971"
+  }
+ ],
+ "tasks_this_run": 34,
+ "limitations": [
+  "No public historical Polymarket order-book depth: backtests on collected history are APPROXIMATE (synthetic book = disclosed assumption).",
+  "No public historical Chainlink Data Streams values: Chainlink history comes only from this system's live RTDS recordings.",
+  "Kraken OHLC REST returns only the most recent 720 candles; OKX candle history depth is limited.",
+  "Polymarket /prices-history granularity is whatever the API returns for the requested fidelity (1 minute requested)."
+ ]
+}
