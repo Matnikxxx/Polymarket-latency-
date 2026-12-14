@@ -43,6 +43,10 @@ def _events(settings, args) -> tuple[list, str, bool, str]:
     trades, prices, markets = load_history(settings.data_path / "historical", args.start, args.end, args.duration)
     if trades.empty or not markets:
         raise SystemExit("no historical data for that range (run `btcpm collect` first)")
+    if prices.empty:
+        # without real Polymarket prices there is no book to trade against: refuse a meaningless 0-trade result
+        raise SystemExit("no Polymarket price history for that range (see coverage_report.json errors); "
+                         "approximate backtest impossible, use --source recorded")
     b = settings.backtest
     ev = list(approximate_events(trades, prices, markets, b.approx_half_spread, b.approx_max_fill_shares))
     return ev, "approximate", True, f"{args.start}..{args.end}:{args.duration}"

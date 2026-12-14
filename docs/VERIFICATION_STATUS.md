@@ -14,6 +14,7 @@ from `paper-state` (`data/state/sessions.jsonl`, `site-data/snapshot.json`,
 | 25 min session | START | Full pipeline: basis anchors, predictions, 7 paper trades, latency stats |
 | 30 min session + STOP | START, then STOP | Session stopped gracefully (`stop_requested`) 80 s after start; run concluded `success` |
 | recorded backtest | BACKTEST | Replayed 4 recorded sessions, 4.09 M events, 25 s |
+| approximate backtest 2026-12-11..12, 15m | BACKTEST (`source=approximate`) | Run succeeded (collection 1 h 43 min, replay 237 s, 2.49 M events) but produced **0 trades**: see below |
 
 ## Connections
 
@@ -55,6 +56,17 @@ WebSocket reconnect after server drop, stale-feed timeout, URL failover, gracefu
 fees, limit expiry, settlement; risk limits and kill switch; backtest ordering and
 determinism; walk-forward splitting; dashboard data build; workflow structure.
 `pytest`: 52 passed locally and in the `Tests` workflow.
+
+## Approximate (historical) backtest: blocked by Polymarket price history
+
+Collection got 2.37 M Binance trades and klines for Binance, Coinbase, OKX and Kraken.
+It also discovered 192 historical 15m markets. However, every CLOB `GET /prices-history`
+request for those markets' outcome tokens returned `410 Gone` (384 errors in
+`data/historical/coverage_report.json`). With no real Polymarket prices there is nothing
+to build the synthetic book from, so every signal ended as `no_book` and neither strategy
+traded. The CLI now refuses this case with an explicit error instead of reporting an empty
+result. Until Polymarket price history is available again, the only valid backtest is
+`source=recorded` (the live recorder captures the real order book).
 
 ## Not yet run live
 
