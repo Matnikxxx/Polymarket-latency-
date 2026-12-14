@@ -83,6 +83,7 @@ def live_snapshot(session, final: bool = False) -> dict:
                       "last_anchor_ts": e.chainlink.anchor_ts,
                       "update_interval": _stats(e.chainlink.update_intervals())},
         "rtds_binance": {"value": rb[1] if rb else None, "ref_ts": rb[0] if rb else None},
+        "polybolt": getattr(getattr(session, "polybolt", None), "state", None),   # acks/sources only, no credentials
         "price_history": hist,
         "markets": e.market_view(),
         "latency": e.latency.report(),

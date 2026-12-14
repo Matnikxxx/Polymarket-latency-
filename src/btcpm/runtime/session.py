@@ -18,6 +18,7 @@ from pathlib import Path
 import httpx
 
 from ..chainlink.client import onchain_btc_usd
+from ..chainlink.polybolt import PolyBoltFeed, derive_api_creds
 from ..chainlink.reference_feed import RTDSFeed
 from ..config import Settings
 from ..engine import Engine
@@ -71,7 +72,25 @@ class LiveSession:
         self.rest = PolymarketREST(pm.clob_url, pm.gamma_url)
         self.pending_resolution: dict[str, Market] = {}
         self.connectivity: dict = {"started_at": self.started}
+        self.polybolt = self._make_polybolt(settings)
         self.fee_rates: dict[str, float | None] = {}
+
+    def _make_polybolt(self, settings) -> PolyBoltFeed | None:
+        c = settings.chainlink
+        key = os.environ.pop(c.polybolt_key_env, "").strip()   # drop from env: child processes never see it
+        if not c.polybolt_enabled or not key:
+            self.connectivity["chainlink_polybolt"] = {"ok": False, "reason": "disabled or no wallet key"}
+            return None
+        try:
+            creds = derive_api_creds(key, settings.polymarket.clob_url)
+        except Exception as e:      # message carries HTTP status only, never the key or headers
+            self.connectivity["chainlink_polybolt"] = {"ok": False, "reason": f"credential derivation failed: {type(e).__name__}: {e}"[:300]}
+            log.warning("PolyBolt credential derivation failed: %s", self.connectivity["chainlink_polybolt"]["reason"])
+            return None
+        finally:
+            del key
+        self.connectivity["chainlink_polybolt"] = {"ok": True, "reason": "credentials derived"}
+        return PolyBoltFeed(c.polybolt_ws_url, self.engine.process, creds, c.polybolt_symbols, c.polybolt_provider)
 
     # ---- loops ----------------------------------------------------------------------
     async def _timer_loop(self) -> None:
@@ -216,6 +235,8 @@ class LiveSession:
                       asyncio.create_task(self._checkpoint_loop()), asyncio.create_task(self._deadline())]
             if self.s.chainlink.rtds_enabled:
                 tasks.append(asyncio.create_task(self.rtds.run(self.stop)))
+            if self.polybolt is not None:
+                tasks.append(asyncio.create_task(self.polybolt.run(self.stop)))
             await self.stop.wait()
             await asyncio.wait(tasks, timeout=10)
             for t in tasks:
@@ -242,4 +263,5 @@ class LiveSession:
         return summary
 
     def all_feeds(self) -> list:
-        return [*self.feeds, self.pm_feed] + ([self.rtds] if self.s.chainlink.rtds_enabled else [])
+        return ([*self.feeds, self.pm_feed] + ([self.rtds] if self.s.chainlink.rtds_enabled else [])
+                + ([self.polybolt] if self.polybolt is not None else []))

@@ -30,6 +30,14 @@ chainlink:
   # stream, the Chainlink-vs-exchange basis is anchored on each market's official
   # price-to-beat (reference labelled "reconstructed").
   rtds_enabled: false
+  # PolyBolt live Chainlink stream. Enabled only if env POLYBOLT_WALLET_KEY is set (GitHub
+  # Secret holding the private key of a dedicated, UNFUNDED wallet). The key is used once
+  # to derive CLOB API credentials that authenticate the read-only price socket.
+  # Nothing here places, signs or cancels orders. Symbols are tried in order on bad_filter.
+  polybolt_enabled: true
+  polybolt_ws_url: wss://ws-live-v2.polymarket.com/ws
+  polybolt_symbols: [btc/usd, btcusd, BTC/USD]
+  polybolt_provider: chainlink
   anchor_basis_from_price_to_beat: true
   max_anchor_age_s: 960
 

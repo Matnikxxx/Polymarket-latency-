@@ -74,6 +74,13 @@ class ChainlinkCfg(BaseModel):
     # Legacy RTDS price topics were moved to PolyBolt, which needs Polymarket CLOB API
     # credentials (trading-account keys): not used by this paper-only system.
     rtds_enabled: bool = False
+    # PolyBolt live Chainlink stream: used only when the wallet-key env var is set
+    # (dedicated unfunded wallet; read-only price socket, never orders).
+    polybolt_enabled: bool = True
+    polybolt_ws_url: str = "wss://ws-live-v2.polymarket.com/ws"
+    polybolt_symbols: list[str] = ["btc/usd", "btcusd", "BTC/USD"]
+    polybolt_provider: str | None = "chainlink"
+    polybolt_key_env: str = "POLYBOLT_WALLET_KEY"
     anchor_basis_from_price_to_beat: bool = True
     max_anchor_age_s: float = 960
 

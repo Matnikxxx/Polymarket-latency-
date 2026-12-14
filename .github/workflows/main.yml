@@ -98,6 +98,8 @@ jobs:
           DUR: ${{ inputs.duration_minutes }}
           STRATS: ${{ inputs.strategies }}
           PUB: "10"                    # minutes between dashboard publishes
+          # unfunded wallet key: only derives read-only PolyBolt price-socket credentials
+          POLYBOLT_WALLET_KEY: ${{ secrets.POLYBOLT_WALLET_KEY }}
         run: |
           btcpm live --duration-min "$DUR" --strategies "$STRATS" --checkpoint-s 60 > session.log 2>&1 &
           PID=$!

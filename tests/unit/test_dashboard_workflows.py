@@ -70,5 +70,11 @@ def test_no_order_placement_code():
     """PAPER ONLY: the source must not contain authenticated/order endpoints or signing."""
     src = "\n".join(p.read_text() for p in (ROOT / "src").rglob("*.py"))
     assert not re.search(r"\.post\([^)]*/order", src)
-    for bad in ("POLY_API_KEY", "private_key", "sign_order", "create_order", "py_clob_client"):
-        assert bad not in src
+    for bad in ("POLY_API_KEY", "private_key", "sign_order", "create_order", "py_clob_client", "/orders",
+                "exchangeAddress"):
+        assert bad not in src, bad
+    # the only signature anywhere is the CLOB L1 "ClobAuth" attestation used to derive price-socket keys
+    signers = [p.relative_to(ROOT).as_posix() for p in (ROOT / "src").rglob("*.py") if "sign_typed_data" in p.read_text()]
+    assert signers == ["src/btcpm/chainlink/polybolt.py"]
+    pb = (ROOT / "src/btcpm/chainlink/polybolt.py").read_text()
+    assert '"primaryType": "ClobAuth"' in pb and pb.count("sign_typed_data") == 1
