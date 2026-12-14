@@ -108,6 +108,12 @@ back to `POST /auth/api-key`) and opens a read-only PolyBolt price socket
 (`src/btcpm/chainlink/polybolt.py`). No order code exists; a test enforces that the
 `ClobAuth` attestation is the only signature in the source.
 
+Gamma price fields (20 min live session, `connectivity.gamma_price_fields`): open markets
+expose `event.eventMetadata.priceToBeat`, first seen 86–250 s after window start (polled
+every 20 s). Resolved markets add `event.eventMetadata.finalPrice`, about 90–150 s after the
+window ends. `finalPrice` of each 5 m window equals the next window's `priceToBeat` exactly
+(5 of 5 checked), so it is the same Chainlink boundary value, not an extra anchor.
+
 Live result (12 min session): credentials derived, `authed`, `subscribed`. The request
 pinned `provider: chainlink`, but the server confirmed `provider: pyth` (the SDK says a pin
 "may fall back or be ignored") and sent an empty `btc/usd` snapshot and no updates. So
