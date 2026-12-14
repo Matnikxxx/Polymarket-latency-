@@ -101,8 +101,18 @@ credentials**, optionally plus `chainlink_api_key` (error code `chainlink_key_re
 exists). Price subscriptions are exposed only on the SDK's *secure* (authenticated) client.
 
 CLOB API credentials belong to a Polymarket trading account and are derived by signing
-with the account's wallet key. This system is paper-only and must not request trading
-permissions, so **PolyBolt is not used.**
+with the account's wallet key. Optional, by the owner's decision: if the GitHub Secret
+`POLYBOLT_WALLET_KEY` holds the key of a dedicated **unfunded** wallet, the live session
+derives credentials (EIP-712 `ClobAuth` attestation, `GET /auth/derive-api-key`, falling
+back to `POST /auth/api-key`) and opens a read-only PolyBolt price socket
+(`src/btcpm/chainlink/polybolt.py`). No order code exists; a test enforces that the
+`ClobAuth` attestation is the only signature in the source.
+
+Live result (12 min session): credentials derived, `authed`, `subscribed`. The request
+pinned `provider: chainlink`, but the server confirmed `provider: pyth` (the SDK says a pin
+"may fall back or be ignored") and sent an empty `btc/usd` snapshot and no updates. So
+**Chainlink is not available through PolyBolt without a Chainlink key**. Only payloads
+with `source == "chainlink"` would count as official; Pyth is never substituted.
 
 Consequence and replacement: the official Chainlink stream is not observed live. The
 Chainlink-vs-exchange basis is instead anchored on each 5 m/15 m market's official

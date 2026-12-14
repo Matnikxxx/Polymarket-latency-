@@ -30,7 +30,8 @@ from `paper-state` (`data/state/sessions.jsonl`, `site-data/snapshot.json`,
 | Polymarket Gamma discovery | **verified live** | 5 m and 15 m markets found by slug; official `priceToBeat` read |
 | Polymarket market WS | **verified live** | 1.25 M messages / 2.48 M book events in 25 min, 0 failures after fix |
 | Polymarket REST book / fee-rate | verified live | snapshots used at discovery |
-| Chainlink via RTDS | **not available** | server reply: "Price topics moved to PolyBolt"; PolyBolt needs CLOB API credentials (not used, paper-only rule) |
+| Chainlink via RTDS | **not available** | server reply: "Price topics moved to PolyBolt" |
+| Chainlink via PolyBolt | **auth works, no Chainlink** | unfunded-wallet credentials derived and accepted; `provider: chainlink` request answered with `provider: pyth`, empty snapshot, no updates in 12 min |
 | Chainlink reference (reconstructed) | **verified live** | basis anchored on official price-to-beat: 3 anchors, basis −7.2 bps |
 | Hourly market (Binance-candle) predictions | partially | needs the session to see the hour's first Binance trade; short sessions started mid-hour had no hourly threshold |
 | GitHub Pages deploy | **not available** | repository is private on the free plan; deploy step skipped, artifact produced |
