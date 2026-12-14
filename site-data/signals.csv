@@ -20,6 +20,11 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797246202.225442,pure_latency,btc-updown-15m-1797246000,1,bybit,9.37,4,no_prediction(reference/threshold missing),,,,,,
 1797246204.2587495,pure_latency,btc-updown-5m-1797246000,1,kraken,9.93,3,no_prediction(reference/threshold missing),,,,,,
 1797246204.2587495,pure_latency,btc-updown-15m-1797246000,1,kraken,9.93,3,no_prediction(reference/threshold missing),,,,,,
+1797247206.9812496,pure_latency,btc-updown-5m-1797247200,-1,binance,-6.07,5,no_prediction(reference/threshold missing),,,,,,
+1797247206.9812496,pure_latency,btc-updown-15m-1797246900,-1,binance,-6.07,5,no_prediction(reference/threshold missing),,,,,,
+1797247672.3185713,pure_latency,btc-updown-15m-1797246900,-1,okx,-6.09,5,edge_below_costs_margin,0.03546840892743386,0.01,0.01,0.018262888882654347,127.68142867088318,
+1797247672.3185713,pure_latency,btc-updown-5m-1797247500,-1,okx,-6.09,5,entered,0.3106577034350382,0.1,0.105,0.1752514786984629,127.68142867088318,
+1797247672.4177616,pure_latency,btc-updown-15m-1797246900,-1,okx,-6.09,5,risk:spread_too_wide,0.04971359015327026,0.01,0.01,0.03185648269790311,127.58223843574524,
 1797200599.4439955,latency_momentum,btc-updown-15m-1797200100,-1,binance,-7.28,3,no_prediction(reference/threshold missing),,,,,,-0.763
 1797200599.4439955,latency_momentum,btc-updown-5m-1797200400,-1,binance,-7.28,3,no_prediction(reference/threshold missing),,,,,,-0.763
 1797201624.9172862,latency_momentum,btc-updown-5m-1797201600,1,binance,6.21,5,no_prediction(reference/threshold missing),,,,,,0.718
@@ -41,3 +46,7 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797246204.2587495,latency_momentum,btc-updown-15m-1797246000,1,kraken,9.93,3,no_prediction(reference/threshold missing),,,,,,0.438
 1797246204.3610675,latency_momentum,btc-updown-5m-1797246000,1,kraken,9.54,2,filter:momentum_too_weak,,,,,,0.249
 1797246204.3610675,latency_momentum,btc-updown-15m-1797246000,1,kraken,9.54,2,filter:momentum_too_weak,,,,,,0.249
+1797247206.9812496,latency_momentum,btc-updown-5m-1797247200,-1,binance,-6.07,5,no_prediction(reference/threshold missing),,,,,,-0.484
+1797247206.9812496,latency_momentum,btc-updown-15m-1797246900,-1,binance,-6.07,5,no_prediction(reference/threshold missing),,,,,,-0.484
+1797247672.3185713,latency_momentum,btc-updown-15m-1797246900,-1,okx,-6.09,5,risk:spread_too_wide,0.10806425498131556,0.01,0.01,0.08774993639248312,127.68142867088318,-0.654
+1797247672.3185713,latency_momentum,btc-updown-5m-1797247500,-1,okx,-6.09,5,entered,0.6280494003975761,0.1,0.105,0.49167048284468506,127.68142867088318,-0.654
