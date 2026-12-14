@@ -131,6 +131,25 @@ def _find_key(obj, key: str, depth: int = 0):
     return None
 
 
+def price_fields(obj, path: str = "", depth: int = 0, out: dict | None = None) -> dict:
+    """Every scalar field whose name mentions price (diagnostic: which reference values Gamma exposes)."""
+    out = {} if out is None else out
+    if depth > 4:
+        return out
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            q = f"{path}.{k}" if path else k
+            if isinstance(v, (dict, list)):
+                if k != "markets" or depth == 0:
+                    price_fields(v, q, depth + 1, out)
+            elif "price" in k.lower() and k not in ("outcomePrices",):
+                out[q] = v
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj[:3]):
+            price_fields(v, f"{path}[{i}]", depth + 1, out)
+    return out
+
+
 def parse_gamma_market(mk: dict, event: dict | None, duration: str, start: float, end: float, slug: str,
                        default_twap: float = 0.0) -> Market:
     outcomes = [str(o).lower() for o in _loads(mk.get("outcomes"), [])]
@@ -166,7 +185,8 @@ def parse_gamma_market(mk: dict, event: dict | None, duration: str, start: float
     prices = [float(p) for p in _loads(mk.get("outcomePrices"), [])]
     if m.closed and len(prices) == 2 and sorted(prices) == [0.0, 1.0] and outcomes:
         m.outcome = outcomes[prices.index(1.0)].capitalize()
-    m.extra = {"uma_status": mk.get("umaResolutionStatus"), "outcome_prices": prices}
+    m.extra = {"uma_status": mk.get("umaResolutionStatus"), "outcome_prices": prices,
+               "price_fields": price_fields({"event": event or {}, "market": mk})}
     return m
 
 

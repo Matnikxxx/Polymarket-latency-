@@ -71,6 +71,7 @@ class LiveSession:
         self.discovery = MarketDiscovery(pm.gamma_url, pm.durations, pm.lookahead_windows, settings.chainlink.default_twap_seconds)
         self.rest = PolymarketREST(pm.clob_url, pm.gamma_url)
         self.pending_resolution: dict[str, Market] = {}
+        self._ptb_noted: set[str] = set()
         self.connectivity: dict = {"started_at": self.started}
         self.polybolt = self._make_polybolt(settings)
         self.fee_rates: dict[str, float | None] = {}
@@ -120,6 +121,9 @@ class LiveSession:
                 self.connectivity["polymarket_gamma"] = {"ok": False, "error": str(e)[:200], "at": now}
             for m in found:
                 known = self.engine.markets.get(m.slug)
+                if m.price_to_beat_type == "official" and m.slug not in self._ptb_noted:
+                    self._ptb_noted.add(m.slug)
+                    self._note_fields("open", m)
                 self.engine.process(MarketEvent(m, time.time()))
                 if known is None:
                     for tok in (m.up_token, m.down_token):
@@ -140,6 +144,13 @@ class LiveSession:
             except asyncio.TimeoutError:
                 pass
 
+    def _note_fields(self, kind: str, m: Market) -> None:
+        """Diagnostic: price fields Gamma returns, and when price-to-beat first appears."""
+        d = self.connectivity.setdefault("gamma_price_fields", {"open": [], "resolved": []})
+        if len(d[kind]) < 6:
+            d[kind].append({"slug": m.slug, "seen_after_start_s": round(time.time() - m.start_ts, 1),
+                            "fields": m.extra.get("price_fields", {})})
+
     async def _poll_resolutions(self, client, now) -> None:
         for slug, m in list(self.pending_resolution.items()):
             if now - m.end_ts > 6 * 3600:
@@ -150,6 +161,7 @@ class LiveSession:
             except Exception:
                 continue
             if r.outcome:
+                self._note_fields("resolved", r)
                 self.engine.process(MarketEvent(r, time.time()))
                 self.pending_resolution.pop(slug)
 

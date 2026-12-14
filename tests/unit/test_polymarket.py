@@ -65,3 +65,12 @@ def test_rtds_parse():
     assert (r.source, r.value, r.ref_ts, r.data_type) == ("chainlink", 100000.5, M.T_MS / 1000, "official")
     assert f.parse(M.rtds_chainlink(100000.5), 5.0) == []     # dup
     assert f.parse("pong", 1.0) == []
+
+
+def test_price_fields_diagnostic_collects_named_price_scalars():
+    from btcpm.polymarket.market_discovery import price_fields
+    ev = {"eventMetadata": {"priceToBeat": 100000.5, "finalPrice": 100010.0}, "title": "x",
+          "markets": [{"bestBid": 0.4, "lastTradePrice": 0.41, "outcomePrices": "[\"0\",\"1\"]"}]}
+    f = price_fields({"event": ev, "market": ev["markets"][0]})
+    assert f == {"event.eventMetadata.priceToBeat": 100000.5, "event.eventMetadata.finalPrice": 100010.0,
+                 "market.lastTradePrice": 0.41}
