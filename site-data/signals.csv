@@ -277,6 +277,11 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797282445.4425697,pure_latency,btc-updown-5m-1797282300,-1,okx,-6.35,4,entered,0.49896820190551905,0.31,0.31,0.1507732551358844,154.55743026733398,
 1797282529.0447936,pure_latency,btc-updown-15m-1797282000,1,bybit,6.19,5,edge_below_costs_margin,0.09289420866491366,0.07,0.07,0.0004259649318419838,370.95520639419556,
 1797282529.0447936,pure_latency,btc-updown-5m-1797282300,1,bybit,6.19,5,no_book,,,,,,
+1797282970.6514716,pure_latency,btc-updown-15m-1797282900,-1,okx,-6.61,5,edge_below_costs_margin,0.47183377202809496,0.48,0.48,-0.04810656115199676,829.3485283851624,
+1797282970.6514716,pure_latency,btc-updown-5m-1797282900,-1,okx,-6.61,5,entered,0.55451869327068,0.45,0.45,0.06479230766647714,229.34852838516235,
+1797283173.8122365,pure_latency,btc-updown-15m-1797282900,-1,okx,-7.62,2,edge_below_costs_margin,0.4490069369104214,0.47,0.47,-0.060818048465415664,626.1877634525299,
+1797283173.8122365,pure_latency,btc-updown-5m-1797282900,-1,okx,-7.62,2,too_close_to_expiry,,,,,,
+1797283173.9123363,pure_latency,btc-updown-15m-1797282900,-1,okx,-8.18,4,entered,0.5959506031014189,0.47,0.47,0.08645592901319527,626.0876636505127,
 1797263284.4909983,latency_momentum,btc-updown-5m-1797263100,-1,bybit,-6.93,5,no_prediction(reference/threshold missing),,,,,,-0.559
 1797263284.4909983,latency_momentum,btc-updown-15m-1797263100,-1,bybit,-6.93,5,no_prediction(reference/threshold missing),,,,,,-0.559
 1797263497.2022784,latency_momentum,btc-updown-5m-1797263400,-1,coinbase,-6.82,5,no_prediction(reference/threshold missing),,,,,,-0.64
