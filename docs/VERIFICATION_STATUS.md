@@ -49,13 +49,27 @@ Paper results (live): `pure_latency` 4 trades, −2.82 USD; `latency_momentum` 3
 no walk-forward out-of-sample verdict exists yet. **Neither strategy is shown to be
 profitable.**
 
+Rule change test (same 4 recorded sessions, 4.09 M events): entry price cap 0.90, edge
+must clear fees + exit spread + slippage by 0.03, no entries in the last 60 s without a
+live Chainlink stream, stop 0.10 with a 5 s grace period.
+
+| Strategy | Before | After |
+|---|---|---|
+| `pure_latency` | 10 trades, −2.21 USD, win 40 %, fees 2.04 | 5 trades, −2.37 USD, win 20 %, fees 1.26 |
+| `latency_momentum` | 9 trades, −0.04 USD, win 56 % | 4 trades, −0.44 USD, win 25 % |
+
+The new rules halved trading and fees but did not improve results. The remaining losses
+come from the model's fair value falling within seconds of entry (`edge_gone`,
+`momentum_deterioration`), not from stops or expensive entries. These rules were chosen
+after looking at this same data, so even a gain here would be in-sample only.
+
 ## Mock-only (deterministic tests, no network)
 
 WebSocket reconnect after server drop, stale-feed timeout, URL failover, graceful stop
 (local mock server); all parsers with sample messages; broker partial fills, latency,
 fees, limit expiry, settlement; risk limits and kill switch; backtest ordering and
 determinism; walk-forward splitting; dashboard data build; workflow structure.
-`pytest`: 52 passed locally and in the `Tests` workflow.
+`pytest`: 56 passed locally and in the `Tests` workflow.
 
 ## Approximate (historical) backtest: blocked by Polymarket price history
 
