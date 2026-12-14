@@ -76,3 +76,36 @@ def test_basis_anchor_from_price_to_beat_without_chainlink_stream():
     assert eng.chainlink_age() == 0.0
     p = eng.predict(eng.markets[m.slug])
     assert p is not None and p.reference_type == "reconstructed" and abs(p.reference_now - 100_050) < 1e-6
+
+
+def test_previous_final_price_fills_missing_price_to_beat_in_either_order():
+    from btcpm.config import load_settings
+    from btcpm.engine import Engine
+    from btcpm.events import MarketEvent, Tick
+    from btcpm.polymarket.market_discovery import Market
+    from tests.fixtures.synthetic import make_market
+    t0 = 1_800_000_000.0
+    T = t0 + 300                                          # boundary: 5m window ends, next ones start
+
+    def no_ptb(start, duration):
+        m = make_market(start, duration)
+        m.price_to_beat, m.price_to_beat_type = None, "missing"
+        return m
+
+    prev = make_market(t0, "5m", ptb=99_000.0)
+    prev.final_price = 100_050.0
+    for close_first in (True, False):
+        eng = Engine(load_settings("config"))
+        for k, v in enumerate(("binance", "coinbase", "okx")):
+            eng.process(Tick(v, "bbo", T - 1 + k * 0.01, None, bid=99_999.5, ask=100_000.5, bid_qty=1, ask_qty=1))
+        nxt5, nxt15 = no_ptb(T, "5m"), no_ptb(T, "15m")
+        order = [prev, nxt5, nxt15] if close_first else [nxt5, nxt15, prev]
+        for k, m in enumerate(order):
+            eng.process(MarketEvent(m, T + 30 + k))
+        for m in (nxt5, nxt15):
+            x = eng.markets[m.slug]
+            assert (x.price_to_beat, x.price_to_beat_type) == (100_050.0, "official"), (close_first, m.duration)
+            assert x.extra["price_to_beat_source"] == "previous_final_price"
+        assert eng.markets[prev.slug].price_to_beat == 99_000.0   # a window's own open is untouched
+        assert eng.chainlink.basis_n == 1                          # one anchor per boundary
+    assert Market.from_dict({**prev.to_dict(), "bogus": 1}).final_price == 100_050.0

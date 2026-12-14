@@ -53,6 +53,7 @@ class Market:
     tick_size: float = 0.01
     min_order_size: float = 5.0
     outcome: str | None = None             # "Up" | "Down" once officially resolved
+    final_price: float | None = None       # official Chainlink close (Gamma eventMetadata.finalPrice)
     found: bool = False
     extra: dict = field(default_factory=dict)
 
@@ -182,6 +183,11 @@ def parse_gamma_market(mk: dict, event: dict | None, duration: str, start: float
             m.price_to_beat, m.price_to_beat_type = float(ptb), "official"
         except (TypeError, ValueError):
             pass
+    fp = _find_key(event or {}, "finalPrice") or _find_key(mk, "finalPrice")
+    try:
+        m.final_price = float(fp) if fp is not None else None
+    except (TypeError, ValueError):
+        pass
     prices = [float(p) for p in _loads(mk.get("outcomePrices"), [])]
     if m.closed and len(prices) == 2 and sorted(prices) == [0.0, 1.0] and outcomes:
         m.outcome = outcomes[prices.index(1.0)].capitalize()

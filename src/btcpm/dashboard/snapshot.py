@@ -80,7 +80,7 @@ def live_snapshot(session, final: bool = False) -> dict:
                       "nowcast": e.chainlink.nowcast(e.composite_px), "nowcast_type": "estimated" if cl else "reconstructed",
                       "basis_bps": 1e4 * e.chainlink.basis, "basis_anchors": e.chainlink.basis_n,
                       "basis_source": "chainlink_stream" if cl else ("price_to_beat_anchors" if e.chainlink.basis_n else "none"),
-                      "last_anchor_ts": e.chainlink.anchor_ts,
+                      "last_anchor_ts": e.chainlink.anchor_ts, "ptb_fills": e.ptb_fills,
                       "update_interval": _stats(e.chainlink.update_intervals())},
         "rtds_binance": {"value": rb[1] if rb else None, "ref_ts": rb[0] if rb else None},
         "polybolt": getattr(getattr(session, "polybolt", None), "state", None),   # acks/sources only, no credentials

@@ -95,6 +95,8 @@ class Engine:
         self.latency_s = settings.paper.order_latency_ms / 1000 if latency_s is None else latency_s
         self._last_eval = 0.0
         self._anchored: set[float] = set()
+        self.boundary_px: dict[int, float] = {}   # window end ts -> official Chainlink close
+        self.ptb_fills: list[dict] = []           # diagnostic: open filled from previous close
         self.event_counts = {"Tick": 0, "RefTick": 0, "BookEvent": 0, "MarketEvent": 0}
         self.settlement_log: list[dict] = []
         if strategies:
@@ -241,12 +243,28 @@ class Engine:
             self._anchored.add(m.start_ts)
             self.chainlink.add_anchor(m.price_to_beat, vs[-1], self.now)
 
+    def _fill_open(self, x: Market) -> None:
+        px = self.boundary_px.get(round(x.start_ts))
+        if px is not None and x.price_to_beat_type != "official":
+            x.price_to_beat, x.price_to_beat_type = px, "official"
+            x.extra["price_to_beat_source"] = "previous_final_price"
+            self.ptb_fills = (self.ptb_fills + [{"slug": x.slug, "after_start_s": round(self.now - x.start_ts, 1)}])[-50:]
+            self._anchor_basis(x)
+
     def _on_market(self, m: Market) -> None:
         m = Market.from_dict(m.to_dict())          # never mutate the caller's (replayed) object
         old = self.markets.get(m.slug)
         if old and old.price_to_beat is not None and m.price_to_beat is None:
             m.price_to_beat, m.price_to_beat_type = old.price_to_beat, old.price_to_beat_type
         self.markets[m.slug] = m
+        if m.final_price:
+            # a window's official close is the next windows' official open (verified live):
+            # fill price-to-beat before Gamma publishes it (1.5-4 min late)
+            self.boundary_px[round(m.end_ts)] = m.final_price
+            for x in list(self.markets.values()):
+                if round(x.start_ts) == round(m.end_ts):
+                    self._fill_open(x)
+        self._fill_open(m)
         self._anchor_basis(m)
         if m.up_token:
             self.token_market[m.up_token] = (m.slug, "Up")
@@ -254,6 +272,8 @@ class Engine:
         if m.outcome:
             self._settle(m, m.outcome, "official_resolution")
         # prune old markets / books
+        for k in [k for k in self.boundary_px if k < self.now - 3 * 3600]:
+            del self.boundary_px[k]
         for slug in [s for s, x in self.markets.items() if x.end_ts < self.now - 3 * 3600]:
             x = self.markets.pop(slug)
             for tok in (x.up_token, x.down_token):

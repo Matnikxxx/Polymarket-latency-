@@ -164,6 +164,9 @@ class LiveSession:
                 self._note_fields("resolved", r)
                 self.engine.process(MarketEvent(r, time.time()))
                 self.pending_resolution.pop(slug)
+            elif r.final_price and not m.final_price:     # close known before the outcome: forward it now
+                self.engine.process(MarketEvent(r, time.time()))
+                self.pending_resolution[slug] = r
 
     async def _clock_probes(self, client) -> None:
         for name, cfg in self.s.exchanges.items():
