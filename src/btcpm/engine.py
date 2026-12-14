@@ -148,8 +148,9 @@ class Engine:
 
     def predict(self, m: Market, drift_ret_per_s: float = 0.0):
         bo = self.binance_hour_open.get(m.start_ts)
+        _, vs = self.composite.series.window(m.start_ts - 2.0, m.start_ts) if m.price_to_beat is None else (None, None)
         return self.predictor.predict(m, self.now, self.chainlink, self.composite_px, self.vol.sigma,
-                                      drift_ret_per_s, self.binance_mid(), bo)
+                                      drift_ret_per_s, self.binance_mid(), bo, vs[-1] if vs else None)
 
     def momentum_features(self):
         return self.momentum.features(self.now, self.composite.series, self.venues, self.fresh_venues())

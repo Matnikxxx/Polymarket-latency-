@@ -39,11 +39,14 @@ class Prediction:
 
 
 class SettlementPredictor:
-    def __init__(self, tail_df: float = 5.0, chainlink_fresh_s: float = 10.0) -> None:
+    def __init__(self, tail_df: float = 5.0, chainlink_fresh_s: float = 10.0, threshold_sd_bps: float = 3.0) -> None:
         self.tail_df = tail_df
         self.fresh = chainlink_fresh_s
+        # error of an estimated open (basis drift between anchors: about 2-3 bps live)
+        self.threshold_sd_bps = threshold_sd_bps
 
-    def resolve_threshold(self, m: Market, ref: ReferenceState | None, binance_open: float | None) -> None:
+    def resolve_threshold(self, m: Market, ref: ReferenceState | None, binance_open: float | None,
+                          composite_open: float | None = None) -> None:
         if m.price_to_beat is not None:
             return
         if m.resolution_source == "binance":
@@ -51,13 +54,16 @@ class SettlementPredictor:
                 m.price_to_beat, m.price_to_beat_type = binance_open, "reconstructed"
         elif ref is not None:
             v = ref.value_at(m.start_ts, tolerance=5.0) or ref.first_at_or_after(m.start_ts, tolerance=2.0)
+            if not v:
+                # Gamma publishes priceToBeat minutes late: estimate it as composite at open x exp(basis)
+                v = ref.nowcast(composite_open)
             if v:
                 m.price_to_beat, m.price_to_beat_type = v, "reconstructed"
 
     def predict(self, m: Market, now: float, ref: ReferenceState | None, composite: float | None,
                 sigma_ret_per_sqrt_s: float, drift_ret_per_s: float = 0.0, binance_mid: float | None = None,
-                binance_open: float | None = None) -> Prediction | None:
-        self.resolve_threshold(m, ref, binance_open)
+                binance_open: float | None = None, composite_open: float | None = None) -> Prediction | None:
+        self.resolve_threshold(m, ref, binance_open, composite_open)
         if m.price_to_beat is None:
             return None
         tau = m.end_ts - now
@@ -86,6 +92,8 @@ class SettlementPredictor:
                 obs += spot * max(0.0, (window - tau) - cov)
         sigma = sigma_ret_per_sqrt_s * spot
         mean, std = settlement_moments(spot, sigma, max(tau, 0.0), window, drift_ret_per_s * spot, obs)
+        if m.price_to_beat_type == "reconstructed" and m.resolution_source != "binance":
+            std = math.hypot(std, 1e-4 * self.threshold_sd_bps * spot)   # threshold itself uncertain
         p_up = prob_at_or_above(mean, std, m.price_to_beat, self.tail_df)   # ties resolve Up
         req = m.price_to_beat - spot
         return Prediction(m.slug, p_up, 1 - p_up, mean, m.price_to_beat, m.price_to_beat_type, spot, rtype,

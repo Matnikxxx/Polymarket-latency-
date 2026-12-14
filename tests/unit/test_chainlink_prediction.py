@@ -109,3 +109,33 @@ def test_previous_final_price_fills_missing_price_to_beat_in_either_order():
         assert eng.markets[prev.slug].price_to_beat == 99_000.0   # a window's own open is untouched
         assert eng.chainlink.basis_n == 1                          # one anchor per boundary
     assert Market.from_dict({**prev.to_dict(), "bogus": 1}).final_price == 100_050.0
+
+
+def test_missing_open_estimated_from_composite_and_basis_then_replaced_by_official():
+    import math
+    from btcpm.config import load_settings
+    from btcpm.engine import Engine
+    from btcpm.events import MarketEvent, Tick
+    from tests.fixtures.synthetic import make_market
+    eng = Engine(load_settings("config"))
+    t0 = 1_800_000_000.0
+
+    def quotes(t, mid):
+        for k, v in enumerate(("binance", "coinbase", "okx")):
+            eng.process(Tick(v, "bbo", t + k * 0.01, None, bid=mid - 0.5, ask=mid + 0.5, bid_qty=1, ask_qty=1))
+
+    quotes(t0 - 1, 100_000.0)
+    eng.process(MarketEvent(make_market(t0 - 300, "5m", ptb=99_950.0), t0 - 0.5))   # an earlier anchor sets the basis
+    eng.chainlink.basis, eng.chainlink.basis_n = math.log(1.0005), 1                # +5 bps, deterministic
+    nxt = make_market(t0, "5m")
+    nxt.price_to_beat, nxt.price_to_beat_type = None, "missing"
+    eng.process(MarketEvent(nxt, t0 + 0.5))
+    quotes(t0 + 60, 100_020.0)
+    p = eng.predict(eng.markets[nxt.slug])
+    assert p is not None and p.threshold_type == "reconstructed"
+    assert abs(p.threshold - 100_000.0 * 1.0005) < 0.05                          # composite at open x exp(basis)
+    sd_est = p.std
+    official = make_market(t0, "5m", ptb=p.threshold)
+    eng.process(MarketEvent(official, t0 + 61))
+    p2 = eng.predict(eng.markets[nxt.slug])
+    assert p2.threshold_type == "official" and p2.std < sd_est                   # threshold error removed
