@@ -100,6 +100,10 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797267228.1696198,pure_latency,btc-updown-5m-1797267000,1,binance,6.27,5,entered,0.955336780477304,0.81,0.81,0.12050835966007573,71.83038020133972,
 1797267401.7862704,pure_latency,btc-updown-15m-1797266700,1,bybit,6.24,5,entered,0.5784509646206921,0.36,0.36,0.17973869231318798,198.21372961997986,
 1797267401.7862704,pure_latency,btc-updown-5m-1797267300,1,bybit,6.24,5,edge_below_costs_margin,0.7146321573986214,0.66,0.66,0.018215505548100693,198.21372961997986,
+1797267525.2751057,pure_latency,btc-updown-15m-1797266700,1,bybit,6.32,5,no_book,,,,,,
+1797267525.2751057,pure_latency,btc-updown-5m-1797267300,1,bybit,6.32,5,no_book,,,,,,
+1797267647.7838073,pure_latency,btc-updown-15m-1797267600,-1,okx,-6.6,4,edge_below_costs_margin,0.5834288364137395,0.57,0.57,-0.02597814504899278,852.2161927223206,
+1797267647.7838073,pure_latency,btc-updown-5m-1797267600,-1,okx,-6.6,4,edge_below_costs_margin,0.6571385783762692,0.61,0.63,-0.010781794983025058,252.21619272232056,
 1797263284.4909983,latency_momentum,btc-updown-5m-1797263100,-1,bybit,-6.93,5,no_prediction(reference/threshold missing),,,,,,-0.559
 1797263284.4909983,latency_momentum,btc-updown-15m-1797263100,-1,bybit,-6.93,5,no_prediction(reference/threshold missing),,,,,,-0.559
 1797263497.2022784,latency_momentum,btc-updown-5m-1797263400,-1,coinbase,-6.82,5,no_prediction(reference/threshold missing),,,,,,-0.64
