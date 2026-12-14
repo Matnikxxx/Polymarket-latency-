@@ -246,7 +246,8 @@ class Engine:
 
     def _fill_open(self, x: Market) -> None:
         px = self.boundary_px.get(round(x.start_ts))
-        if px is not None and x.price_to_beat_type != "official":
+        # only Chainlink-resolved markets: hourly markets resolve on Binance and keep their own open
+        if px is not None and x.resolution_source == "chainlink" and x.price_to_beat_type != "official":
             x.price_to_beat, x.price_to_beat_type = px, "official"
             x.extra["price_to_beat_source"] = "previous_final_price"
             self.ptb_fills = (self.ptb_fills + [{"slug": x.slug, "after_start_s": round(self.now - x.start_ts, 1)}])[-50:]

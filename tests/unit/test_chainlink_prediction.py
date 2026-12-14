@@ -107,6 +107,10 @@ def test_previous_final_price_fills_missing_price_to_beat_in_either_order():
             assert (x.price_to_beat, x.price_to_beat_type) == (100_050.0, "official"), (close_first, m.duration)
             assert x.extra["price_to_beat_source"] == "previous_final_price"
         assert eng.markets[prev.slug].price_to_beat == 99_000.0   # a window's own open is untouched
+        hourly = no_ptb(T, "1h")
+        hourly.resolution_source = "binance"
+        eng.process(MarketEvent(hourly, T + 40))
+        assert eng.markets[hourly.slug].price_to_beat is None    # Binance-resolved: never a Chainlink close
         assert eng.chainlink.basis_n == 1                          # one anchor per boundary
     assert Market.from_dict({**prev.to_dict(), "bogus": 1}).final_price == 100_050.0
 

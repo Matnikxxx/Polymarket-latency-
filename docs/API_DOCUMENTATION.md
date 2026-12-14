@@ -121,6 +121,13 @@ earlier). Two 5 m fills came 372–400 s after start, after those windows had en
 `finalPrice` itself was late. Gamma's `priceToBeat` for 5 m windows was seen 231–284 s
 after start, so most of a 5 m window still runs without an official open.
 
+Until an official open exists, the predictor estimates it as composite-at-open × exp(basis)
+(`threshold_type: reconstructed`, 3 bps of threshold uncertainty added to the predictive
+spread); the official value replaces it when published. Live (25 min): `no_prediction`
+rejections fell from +382 to +110 (`pure_latency`) and to +92 (`latency_momentum`) per
+session. The remainder is mostly windows that opened before the session started (open not
+observed). Hourly markets resolve on Binance and are never given a Chainlink open.
+
 Live result (12 min session): credentials derived, `authed`, `subscribed`. The request
 pinned `provider: chainlink`, but the server confirmed `provider: pyth` (the SDK says a pin
 "may fall back or be ignored") and sent an empty `btc/usd` snapshot and no updates. So
