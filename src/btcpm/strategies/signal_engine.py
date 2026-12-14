@@ -74,6 +74,10 @@ def evaluate_market(engine, m, direction: int, p: StrategyCfg, drift_ret_per_s: 
         return None, "too_close_to_expiry"
     if tau > p.max_time_to_expiry_s:
         return None, "too_far_from_expiry"
+    if tau < p.late_entry_s and m.resolution_source == "chainlink":
+        last = engine.chainlink.last()
+        if last is None or engine.now - last[2] > p.live_ref_max_age_s:
+            return None, "late_without_live_chainlink"
     pred = engine.predict(m, drift_ret_per_s)
     if pred is None:
         return None, "no_prediction(reference/threshold missing)"
@@ -87,9 +91,15 @@ def evaluate_market(engine, m, direction: int, p: StrategyCfg, drift_ret_per_s: 
         return None, "no_liquidity"
     fe = engine.fee(m.duration, vwap)
     fx = engine.fee(m.duration, min(max(fair, 0.01), 0.99))
-    edge = fair - vwap - fe - fx - engine.s.paper.slippage_buffer
+    spread = book.spread() or 0.0
+    # round trip: entry fee, exit fee, exit spread (sell at bid), slippage buffer
+    edge = fair - vwap - fe - fx - spread - engine.s.paper.slippage_buffer
     opp = Opportunity(m.slug, m.duration, outcome, token, direction, fair, best_ask, vwap, filled, book.spread(),
                       book.depth_usd("buy", 0.03), fe, fx, edge, tau, pred.to_dict())
     if fair < p.entry_prob_min:
         return opp, "prob_below_min"
+    if vwap > p.max_entry_price:
+        return opp, "price_above_max"
+    if edge < p.min_net_edge:
+        return opp, "edge_below_costs_margin"
     return opp, "ok"

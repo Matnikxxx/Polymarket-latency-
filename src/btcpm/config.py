@@ -122,6 +122,11 @@ class StrategyCfg(BaseModel):
     trailing_stop: float = 0.03
     partial_exit_fraction: float = Field(0.5, ge=0, le=1)
     hold_to_settlement_prob: float = Field(0.97, ge=0.5, le=1.0)
+    max_entry_price: float = Field(0.90, gt=0, le=0.99)
+    min_net_edge: float = Field(0.03, ge=0, lt=1)   # edge left after fees, exit spread and slippage
+    stop_grace_s: float = Field(5.0, ge=0)          # only a 2x stop can fire during the first seconds
+    late_entry_s: float = Field(60.0, ge=0)         # inside this, enter only with a live Chainlink stream
+    live_ref_max_age_s: float = Field(5.0, gt=0)
 
 
 class Settings(BaseModel):

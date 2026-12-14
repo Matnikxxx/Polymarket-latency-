@@ -155,7 +155,9 @@ class BaseStrategy:
             return "stale_data_exit", 1.0
         if fill_shares < pos.shares * 0.5:
             return "liquidity_exit", 1.0
-        if mark - pos.avg_price <= -p.stop_loss:
+        loss = pos.avg_price - mark
+        in_grace = now - pos.opened_ts < p.stop_grace_s
+        if loss >= (2 * p.stop_loss if in_grace else p.stop_loss):
             return "stop_loss", 1.0
         if now - pos.opened_ts >= self.risk.max_hold_s:
             return "max_hold", 1.0

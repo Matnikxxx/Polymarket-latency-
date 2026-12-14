@@ -63,10 +63,14 @@ strategies:
     entry_prob_min: 0.0
     exit_reprice_buffer: 0.01        # exit when bid >= fair - buffer
     profit_target: 0.04              # per-share
-    stop_loss: 0.06                  # per-share
+    stop_loss: 0.10                  # per-share
     reversal_bps: 4.0
     max_hold_s: 60
     expiry_exit_s: 20
+    max_entry_price: 0.90            # skip expensive outcomes: upside <= 0.10/share
+    min_net_edge: 0.03               # required edge after fees, exit spread, slippage
+    stop_grace_s: 5                  # first seconds: only a 2x stop fires (ignore noise)
+    late_entry_s: 60                 # inside last 60 s enter only with live Chainlink stream
   latency_momentum:
     enabled: true
     capital_fraction: 0.5
@@ -83,9 +87,13 @@ strategies:
     exit_score: 0.0                  # momentum deterioration exit
     reversal_bps: 5.0
     profit_target: 0.10
-    stop_loss: 0.07
+    stop_loss: 0.10
     trailing_stop: 0.03
     partial_exit_fraction: 0.5       # fraction sold at latency capture
     max_hold_s: 180
     expiry_exit_s: 15
     hold_to_settlement_prob: 0.97    # hold through expiry only if fair prob >= this
+    max_entry_price: 0.90            # skip expensive outcomes: upside <= 0.10/share
+    min_net_edge: 0.03               # required edge after fees, exit spread, slippage
+    stop_grace_s: 5                  # first seconds: only a 2x stop fires (ignore noise)
+    late_entry_s: 60                 # inside last 60 s enter only with live Chainlink stream
