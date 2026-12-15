@@ -1,0 +1,98 @@
+{
+ "generated_at": 1797340673.5954711,
+ "strategy": "pure_latency",
+ "sessions": [
+  "20261214T155807Z-e36f1c",
+  "20261214T213958Z-4e0aa9"
+ ],
+ "trades_matched": 306,
+ "trades_total": 306,
+ "book_events_scanned": 100164051,
+ "book_lag_s_all": {
+  "n": 2006278,
+  "median": 0.4920586347579956,
+  "p90": 9.432100868225097,
+  "p99": 20.350976154804222
+ },
+ "book_lag_s_at_entry": {
+  "n": 306,
+  "median": 3.821879267692566,
+  "p90": 16.196537613868713,
+  "p99": 29.91050573587414
+ },
+ "entry_confirmed_2s_pct": 39.54248366013072,
+ "entry_confirmed_5s_pct": 49.673202614379086,
+ "exit_confirmed_2s_pct": 63.39869281045751,
+ "exit_confirmed_5s_pct": 75.81699346405229,
+ "pnl_by_entry_confirmed_5s": {
+  "unconfirmed": {
+   "trades": 154,
+   "pnl": 162.94117572968503,
+   "win_rate": 0.6753246753246753
+  },
+  "confirmed": {
+   "trades": 152,
+   "pnl": 71.80925758304998,
+   "win_rate": 0.618421052631579
+  }
+ },
+ "pnl_by_exit_confirmed_5s": {
+  "unconfirmed": {
+   "trades": 74,
+   "pnl": 8.623972599700004,
+   "win_rate": 0.43243243243243246
+  },
+  "confirmed": {
+   "trades": 232,
+   "pnl": 226.126460713035,
+   "win_rate": 0.7155172413793104
+  }
+ },
+ "pnl_both_legs_confirmed_5s": {
+  "trades": 125,
+  "pnl": 70.04154768304998,
+  "win_rate": 0.664
+ },
+ "pnl_not_both_confirmed_5s": {
+  "trades": 181,
+  "pnl": 164.70888562968503
+ },
+ "by_exit_reason": {
+  "edge_gone": {
+   "trades": 6,
+   "entry_ok_5s_pct": 66.66666666666666,
+   "exit_ok_5s_pct": 66.66666666666666,
+   "pnl": -9.869952499999998
+  },
+  "max_hold": {
+   "trades": 2,
+   "entry_ok_5s_pct": 50.0,
+   "exit_ok_5s_pct": 50.0,
+   "pnl": -0.09769469999999975
+  },
+  "profit_target": {
+   "trades": 170,
+   "entry_ok_5s_pct": 46.470588235294116,
+   "exit_ok_5s_pct": 87.05882352941177,
+   "pnl": 319.987546137735
+  },
+  "repriced": {
+   "trades": 26,
+   "entry_ok_5s_pct": 50.0,
+   "exit_ok_5s_pct": 53.84615384615385,
+   "pnl": -9.787509275
+  },
+  "signal_reversal": {
+   "trades": 96,
+   "entry_ok_5s_pct": 51.041666666666664,
+   "exit_ok_5s_pct": 61.458333333333336,
+   "pnl": -46.727700350000006
+  },
+  "stop_loss": {
+   "trades": 6,
+   "entry_ok_5s_pct": 100.0,
+   "exit_ok_5s_pct": 100.0,
+   "pnl": -18.754256
+  }
+ }
+}
