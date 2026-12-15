@@ -118,8 +118,9 @@ def cmd_stress(settings, args) -> dict:
             acc["win_rate"] = acc["winning_trades"] / acc["total_trades"] if acc["total_trades"] else None
         rows.append(row)
         print(json.dumps(row, default=str), flush=True)
-    out = {"generated_at": time.time(), "sessions": [d.name for d in sessions], "grid": rows}
-    atomic_write_json(settings.data_path / "research" / "stress_test.json", out)
+        out = {"generated_at": time.time(), "sessions": [d.name for d in sessions], "grid": rows,
+               "complete": len(rows) == len(grid)}
+        atomic_write_json(settings.data_path / "research" / "stress_test.json", out)   # partial results survive a timeout
     return out
 
 
