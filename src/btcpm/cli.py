@@ -98,6 +98,8 @@ def cmd_stress(settings, args) -> dict:
     from .backtesting.event_replay import list_sessions, replay_recording
     from .backtesting.portfolio_simulator import run_backtest
     sessions = list_sessions(settings.data_path / "recordings")[-args.last:]
+    if args.pick is not None:                  # one session per job when run as a parallel matrix
+        sessions = sessions[args.pick:args.pick + 1]
     if not sessions:
         raise SystemExit("no recorded sessions found")
     grid = [(float(l), float(s)) for l in args.latencies.split(",") for s in args.slippages.split(",")]
@@ -120,7 +122,7 @@ def cmd_stress(settings, args) -> dict:
         print(json.dumps(row, default=str), flush=True)
         out = {"generated_at": time.time(), "sessions": [d.name for d in sessions], "grid": rows,
                "complete": len(rows) == len(grid)}
-        atomic_write_json(settings.data_path / "research" / "stress_test.json", out)   # partial results survive a timeout
+        atomic_write_json(settings.data_path / "research" / args.out, out)   # partial results survive a timeout
     return out
 
 
@@ -191,6 +193,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--last", type=int, default=2, help="newest N recorded sessions")
     p.add_argument("--latencies", default="300,1000,2000", help="order latency grid, ms")
     p.add_argument("--slippages", default="0,0.01", help="extra per-share taker cost grid")
+    p.add_argument("--pick", type=int, default=None, help="only the k-th of the newest N sessions")
+    p.add_argument("--out", default="stress_test.json", help="file under data/research/")
     p = sub.add_parser("report")
     p.add_argument("--out", default="site/data")
     args = ap.parse_args(argv)

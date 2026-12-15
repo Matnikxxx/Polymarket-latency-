@@ -52,8 +52,38 @@ jobs:
             done
           done
 
+  stress:
+    # one job per (latency, slippage, session): parallel, each well inside the 6 h job limit
+    if: inputs.action == 'STRESS_TEST'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    concurrency: {group: "btcpm-stress-${{ matrix.latency }}-${{ matrix.slippage }}-${{ matrix.session }}", cancel-in-progress: true}
+    strategy:
+      fail-fast: false
+      matrix: {latency: [300, 1000, 2000], slippage: ["0", "0.01"], session: [0, 1]}
+    env: {BTCPM_DATA_DIR: data, PYTHONUNBUFFERED: "1"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: Install
+        run: pip install -e .
+      - name: Restore recordings cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data/recordings
+          key: btcpm-rec-${{ github.run_id }}
+          restore-keys: btcpm-rec-
+      - name: Stress replay
+        env: {L: "${{ matrix.latency }}", S: "${{ matrix.slippage }}", K: "${{ matrix.session }}"}
+        run: btcpm stress --last 2 --pick "$K" --latencies "$L" --slippages "$S" --out "stress/l${L}_s${S}_k${K}.json"
+      - name: Persist result to paper-state branch
+        if: always()
+        run: mkdir -p data/state && bash scripts/persist_state.sh "stress ${{ matrix.latency }}ms ${{ matrix.slippage }} session ${{ matrix.session }}"
+
   session:
-    if: inputs.action != 'STOP'
+    if: inputs.action != 'STOP' && inputs.action != 'STRESS_TEST'
     runs-on: ubuntu-latest
     timeout-minutes: 355            # GitHub-hosted job limit is 360 min: leave time to persist
     concurrency:
@@ -144,9 +174,6 @@ jobs:
           else
             btcpm backtest --source recorded --strategies "$STRATS"
           fi
-      - name: Stress test (slower orders, worse fills) on the newest recordings
-        if: inputs.action == 'STRESS_TEST'
-        run: btcpm stress --last 2 --latencies 300,1000,2000 --slippages 0,0.01
       - name: Research (walk-forward optimisation + statistical analysis)
         if: inputs.action == 'RESEARCH'
         env: {SRC: "${{ inputs.source }}", S: "${{ inputs.start_date }}", E: "${{ inputs.end_date }}", D: "${{ inputs.market_duration }}", F: "${{ inputs.folds }}", N: "${{ inputs.samples }}", STRATS: "${{ inputs.strategies }}"}
