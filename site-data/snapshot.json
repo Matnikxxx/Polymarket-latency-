@@ -88874,7 +88874,7 @@
   "closed_at": 1797304817.9611175,
   "fidelity": "recorded"
  },
- "published_at": 1797304822.299743,
+ "published_at": 1797337187.0301425,
  "sessions": [
   {
    "session_started": 1797199989.9870834,
@@ -91662,7 +91662,8 @@
   "paper": {
    "order_latency_ms": 300.0,
    "slippage_buffer": 0.005,
-   "limit_order_ttl_s": 10.0
+   "limit_order_ttl_s": 10.0,
+   "taker_slippage": 0.0
   },
   "fees": {
    "5m": {
