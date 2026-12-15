@@ -64,6 +64,31 @@ come from the model's fair value falling within seconds of entry (`edge_gone`,
 `momentum_deterioration`), not from stops or expensive entries. These rules were chosen
 after looking at this same data, so even a gain here would be in-sample only.
 
+## Paper sessions 2026-12-14 (11.3 h, accounts reset to 500 USD each)
+
+Live paper: `pure_latency` 306 trades, +234.75 USD, win 65 %, fees 134.50;
+`latency_momentum` 31 trades, −15.36 USD (hit its 3 % daily loss limit).
+
+Stress replay of the same two recordings (`STRESS_TEST`, net USD, both sessions):
+
+| Order latency | Extra cost per fill | `pure_latency` | `latency_momentum` |
+|---|---|---|---|
+| 300 ms | 0 | 305 trades, +227.33 | 177 trades, −31.09 |
+| 1000 ms | 0 | 260 trades, +208.35 | 152 trades, −31.33 |
+| 2000 ms | 0 | 227 trades, +233.54 | 211 trades, −16.94 |
+| 300 ms | 0.01 | 47 trades, −31.72 | 38 trades, −33.73 |
+| 1000 ms | 0.01 | 43 trades, −31.24 | 35 trades, −31.71 |
+| 2000 ms | 0.01 | 123 trades, +25.74 | 37 trades, −30.56 |
+
+The 300 ms replay reproduces the live result, so replay and live agree. The profit
+does not depend on order speed, which a true latency edge would. One tick (0.01) worse on
+every fill turns it into a loss that trips the 3 % daily loss limit early. Without that
+limit, the live trades minus 0.02 per share still net +94 USD (+0.31 per trade).
+
+Interpretation: either Polymarket quotes stay stale for seconds, or the recorded book lags
+the real one, so displayed asks overstate what a real order would get. A paper system
+cannot tell these apart; only real fills could. **Not shown to be a real edge.**
+
 ## Mock-only (deterministic tests, no network)
 
 WebSocket reconnect after server drop, stale-feed timeout, URL failover, graceful stop
