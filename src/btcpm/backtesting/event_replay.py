@@ -50,16 +50,17 @@ def _markets(df: pd.DataFrame):
         yield r.recv_ts, 0, MarketEvent(Market.from_dict(json.loads(r.market)), float(r.recv_ts))
 
 
-def _load(d: Path, kind: str, t0: float | None, t1: float | None) -> pd.DataFrame:
-    files = sorted((d / kind).glob("*.parquet"))
-    if not files:
-        return pd.DataFrame()
-    df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
-    if t0 is not None:
-        df = df[df.recv_ts >= t0]
-    if t1 is not None:
-        df = df[df.recv_ts < t1]
-    return df.sort_values("recv_ts", kind="stable")
+def _stream(d: Path, kind: str, fn, t0: float | None, t1: float | None):
+    """One part file at a time (a full session's books do not fit in memory). Parts are
+    written in receipt order, so per-part sorting keeps the stream chronological."""
+    for f in sorted((d / kind).glob("*.parquet")):
+        df = pd.read_parquet(f)
+        if t0 is not None:
+            df = df[df.recv_ts >= t0]
+        if t1 is not None:
+            df = df[df.recv_ts < t1]
+        if not df.empty:
+            yield from fn(df.sort_values("recv_ts", kind="stable"))
 
 
 def replay_recording(session_dirs: list[Path], t0: float | None = None, t1: float | None = None) -> Iterator[object]:
@@ -69,9 +70,7 @@ def replay_recording(session_dirs: list[Path], t0: float | None = None, t1: floa
     for d in session_dirs:
         d = Path(d)
         for kind, fn in (("markets", _markets), ("ticks", _ticks), ("refs", _refs), ("books", _books)):
-            df = _load(d, kind, t0, t1)
-            if not df.empty:
-                gens.append(fn(df))
+            gens.append(_stream(d, kind, fn, t0, t1))
     for _, _, ev in heapq.merge(*gens, key=lambda x: (x[0], x[1])):
         yield ev
 

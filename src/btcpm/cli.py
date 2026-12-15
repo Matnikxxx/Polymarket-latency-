@@ -37,7 +37,7 @@ def _events(settings, args) -> tuple[list, str, bool, str]:
         sessions = [root / s for s in args.sessions] if args.sessions else list_sessions(root)
         if not sessions:
             raise SystemExit("no recorded sessions found in data/recordings (run `btcpm live` first)")
-        ev = list(replay_recording(sessions))
+        ev = replay_recording(sessions)        # streamed: recordings can exceed memory
         return ev, "recorded", False, ",".join(p.name for p in sessions)
     from .research.historical_collector import load_history
     trades, prices, markets = load_history(settings.data_path / "historical", args.start, args.end, args.duration)
@@ -129,6 +129,8 @@ def cmd_research(settings, args) -> dict:
     from .research.parameter_optimizer import optimize, split_by_time
     from .research import statistical_analysis as sa
     ev, fid, approx, ds = _events(settings, args)
+    # shortcut: walk-forward folds hold every event in memory; stream folds if recordings outgrow the runner
+    ev = list(ev)
     reg = ExperimentRegistry(settings.data_path)
     folds = split_by_time(ev, [1 / args.folds] * args.folds)
     study = f"wf-{int(time.time())}"
