@@ -1,0 +1,26 @@
+from btcpm.events import BookEvent, MarketEvent
+from btcpm.research.fill_reality import analyze
+from btcpm.storage.parquet_store import EventRecorder
+from tests.fixtures.synthetic import make_market
+
+
+def test_entries_and_exits_confirmed_only_by_real_trades_at_our_price(tmp_path):
+    t0 = 1_800_000_000.0
+    m = make_market(t0, "5m")
+    rec = EventRecorder(tmp_path, "s1")
+    rec.add(MarketEvent(m, t0))
+    up = m.up_token
+    rec.add(BookEvent(up, "snapshot", t0 + 9.9, t0 + 9.8, bids=[(0.39, 50)], asks=[(0.40, 50)]))   # 100 ms lag
+    rec.add(BookEvent(up, "trade", t0 + 11.0, t0 + 10.9, trade_price=0.40, trade_size=30, trade_side="BUY"))  # confirms entry A
+    rec.add(BookEvent(up, "trade", t0 + 21.0, t0 + 20.9, trade_price=0.47, trade_size=10, trade_side="SELL"))  # confirms exit A
+    rec.add(BookEvent(up, "trade", t0 + 61.0, t0 + 60.9, trade_price=0.55, trade_size=10, trade_side="BUY"))   # above entry B
+    rec.close()
+    base = {"slug": m.slug, "outcome": "Up", "shares": 25, "exit_reason": "profit_target"}
+    trades = [dict(base, entry_ts=t0 + 10, exit_ts=t0 + 20, entry_price=0.40, exit_price=0.45, pnl=1.0),
+              dict(base, entry_ts=t0 + 60, exit_ts=t0 + 70, entry_price=0.50, exit_price=0.60, pnl=2.0)]
+    r = analyze(trades, [tmp_path / "s1"], lag_sample_every=1)
+    assert r["trades_matched"] == 2
+    assert r["entry_confirmed_5s_pct"] == 50 and r["exit_confirmed_5s_pct"] == 50
+    assert r["pnl_both_legs_confirmed_5s"] == {"trades": 1, "pnl": 1.0, "win_rate": 1.0}
+    assert r["pnl_not_both_confirmed_5s"]["pnl"] == 2.0
+    assert abs(r["book_lag_s_at_entry"]["median"] - 0.1) < 1e-6

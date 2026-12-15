@@ -126,6 +126,18 @@ def cmd_stress(settings, args) -> dict:
     return out
 
 
+def cmd_fill_check(settings, args) -> dict:
+    from .backtesting.event_replay import list_sessions
+    from .research.fill_reality import analyze
+    sessions = list_sessions(settings.data_path / "recordings")[-args.last:]
+    st = json.loads((settings.data_path / "state" / f"{args.strategy}.json").read_text())
+    out = {"generated_at": time.time(), "strategy": args.strategy, "sessions": [d.name for d in sessions],
+           **analyze(st["account"]["trades"], sessions)}
+    atomic_write_json(settings.data_path / "research" / "fill_check.json", out)
+    print(json.dumps(out, indent=1, default=str))
+    return out
+
+
 def cmd_research(settings, args) -> dict:
     from .backtesting.portfolio_simulator import run_backtest
     from .research.experiment_manager import ExperimentRegistry
@@ -195,6 +207,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--slippages", default="0,0.01", help="extra per-share taker cost grid")
     p.add_argument("--pick", type=int, default=None, help="only the k-th of the newest N sessions")
     p.add_argument("--out", default="stress_test.json", help="file under data/research/")
+    p = sub.add_parser("fill-check")
+    p.add_argument("--last", type=int, default=2)
+    p.add_argument("--strategy", default="pure_latency")
     p = sub.add_parser("report")
     p.add_argument("--out", default="site/data")
     args = ap.parse_args(argv)
@@ -228,6 +243,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({k: v for k, v in rep.items() if k != "coverage"}, indent=1, default=str)[:4000])
         for c in rep["coverage"]:
             print(c)
+    elif args.cmd == "fill-check":
+        cmd_fill_check(settings, args)
     elif args.cmd == "stress":
         cmd_stress(settings, args)
     elif args.cmd == "backtest":
