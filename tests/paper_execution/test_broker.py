@@ -108,3 +108,11 @@ def test_state_persistence_roundtrip(tmp_path):
     assert a2.cash == br.account.cash and a2.positions["T"].shares == 100 and a2.equity_curve
     sm.set_control(stop_requested=True)
     assert sm.control()["stop_requested"]
+
+
+def test_stress_taker_slippage_worsens_every_taker_fill():
+    books = mk()
+    br = PaperBroker(Account("s", 1000.0), books, lambda d, p, q: taker_fee(q, p, 0.05), 0.3, 5, taker_slippage=0.01)
+    o = buy(br, 100, 0.53)
+    br.process(0.31)
+    assert o.filled == 100 and o.avg_price == pytest.approx(0.53)          # 0.52 ask + 0.01 penalty

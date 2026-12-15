@@ -111,7 +111,8 @@ class Engine:
     def add_strategy(self, name: str, strategy, account: Account | None = None, cfg=None) -> None:
         cfg = cfg or self.s.strategies[name]
         acct = account or Account(name, self.s.risk.initial_capital * cfg.capital_fraction)
-        broker = PaperBroker(acct, self.books, self.fee, self.latency_s, self.s.polymarket.min_order_shares)
+        broker = PaperBroker(acct, self.books, self.fee, self.latency_s, self.s.polymarket.min_order_shares,
+                             self.s.paper.taker_slippage)
         risk = RiskManager(self.s.risk, acct.initial, cfg.stop_loss, cfg.max_hold_s)
         strategy.bind(self, acct, broker, risk)
         self.strategies[name] = strategy

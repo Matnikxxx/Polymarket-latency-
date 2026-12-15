@@ -83,3 +83,26 @@ def test_walk_forward_no_overlap(tmp_path):
 def test_verdicts():
     assert verdict({"folds_evaluated": 3, "oos_trades": 50, "oos_net_profit": -1, "oos_positive_folds": 1}).startswith("NOT_PROFITABLE")
     assert verdict({"folds_evaluated": 3, "oos_trades": 50, "oos_net_profit": 5, "oos_positive_folds": 1}).startswith("INCONCLUSIVE")
+
+
+def test_stress_command_runs_grid_on_recorded_sessions(tmp_path):
+    import json
+    from btcpm.cli import main
+    from btcpm.config import load_settings
+    from btcpm.storage.parquet_store import EventRecorder
+    from tests.fixtures.synthetic import scenario
+    rec = EventRecorder(tmp_path / "recordings", "s1")
+    for ev in scenario():
+        rec.add(ev)
+    rec.close()
+    import os
+    os.environ["BTCPM_DATA_DIR"] = str(tmp_path)
+    try:
+        assert load_settings("config").data_path == tmp_path
+        main(["stress", "--last", "1", "--latencies", "300,3000", "--slippages", "0,0.05"])
+    finally:
+        del os.environ["BTCPM_DATA_DIR"]
+    out = json.loads((tmp_path / "research" / "stress_test.json").read_text())
+    assert out["sessions"] == ["s1"] and len(out["grid"]) == 4
+    base, worst = out["grid"][0]["strategies"]["pure_latency"], out["grid"][-1]["strategies"]["pure_latency"]
+    assert base["total_trades"] > 0 and worst["net_profit"] < base["net_profit"]

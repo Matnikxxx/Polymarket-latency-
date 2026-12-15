@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "START / STOP / PAPER_TRADING / RESEARCH / BACKTEST / DATA_COLLECTION"
+        description: "START / STOP / PAPER_TRADING / RESEARCH / BACKTEST / DATA_COLLECTION / STRESS_TEST"
         type: choice
-        options: [START, STOP, PAPER_TRADING, RESEARCH, BACKTEST, DATA_COLLECTION]
+        options: [START, STOP, PAPER_TRADING, RESEARCH, BACKTEST, DATA_COLLECTION, STRESS_TEST]
         default: START
       duration_minutes: {description: "Session length (1-340 min; START/PAPER_TRADING)", type: number, default: 60}
       strategies: {description: "Strategies", type: string, default: "pure_latency,latency_momentum"}
@@ -76,7 +76,7 @@ jobs:
           ACTION: ${{ inputs.action }}
           DUR: ${{ inputs.duration_minutes }}
         run: |
-          case "$ACTION" in START|PAPER_TRADING|RESEARCH|BACKTEST|DATA_COLLECTION) ;; *) echo "bad action $ACTION"; exit 1;; esac
+          case "$ACTION" in START|PAPER_TRADING|RESEARCH|BACKTEST|DATA_COLLECTION|STRESS_TEST) ;; *) echo "bad action $ACTION"; exit 1;; esac
           python -c "import sys; d=float('$DUR'); sys.exit(0 if 1 <= d <= 340 else 'duration_minutes must be 1..340 (Actions 6h limit)')"
       - name: Restore persisted state (paper-state branch)
         run: bash scripts/restore_state.sh
@@ -144,6 +144,9 @@ jobs:
           else
             btcpm backtest --source recorded --strategies "$STRATS"
           fi
+      - name: Stress test (slower orders, worse fills) on the newest recordings
+        if: inputs.action == 'STRESS_TEST'
+        run: btcpm stress --last 2 --latencies 300,1000,2000 --slippages 0,0.01
       - name: Research (walk-forward optimisation + statistical analysis)
         if: inputs.action == 'RESEARCH'
         env: {SRC: "${{ inputs.source }}", S: "${{ inputs.start_date }}", E: "${{ inputs.end_date }}", D: "${{ inputs.market_duration }}", F: "${{ inputs.folds }}", N: "${{ inputs.samples }}", STRATS: "${{ inputs.strategies }}"}

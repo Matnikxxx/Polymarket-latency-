@@ -97,6 +97,7 @@ class PaperCfg(BaseModel):
     order_latency_ms: float = Field(300, ge=0)
     slippage_buffer: float = Field(0.005, ge=0)
     limit_order_ttl_s: float = Field(10, gt=0)
+    taker_slippage: float = Field(0.0, ge=0, lt=0.5)   # stress tests: extra per-share cost on every taker fill
 
 
 class BacktestCfg(BaseModel):

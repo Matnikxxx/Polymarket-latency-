@@ -29,12 +29,13 @@ def taker_fee(shares: float, price: float, rate: float, exponent: float = 1.0) -
 
 class PaperBroker:
     def __init__(self, account: Account, books: dict[str, OutcomeBook], fee_fn: Callable[[str, float, float], float],
-                 latency_s: float = 0.3, min_shares: float = 5.0) -> None:
+                 latency_s: float = 0.3, min_shares: float = 5.0, taker_slippage: float = 0.0) -> None:
         self.account = account
         self.books = books
         self.fee_fn = fee_fn            # (duration, price, shares) -> fee
         self.latency_s = latency_s
         self.min_shares = min_shares
+        self.taker_slippage = taker_slippage
         self.om = OrderManager()
         self.pending_pos: dict[int, Position] = {}
         self.fill_log: list[dict] = []
@@ -110,6 +111,8 @@ class PaperBroker:
             if (o.side == "buy" and p > o.limit_price + 1e-12) or (o.side == "sell" and p < o.limit_price - 1e-12):
                 break
             q = min(s, o.remaining)
+            if self.taker_slippage:     # stress: assume worse prices than the displayed book
+                p = min(0.999, p + self.taker_slippage) if o.side == "buy" else max(0.001, p - self.taker_slippage)
             self._fill(o, ts, q, p, self.fee_fn(o.meta.get("duration", "15m"), p, q), "taker")
 
     def _rest(self, o: Order, book: OutcomeBook, now: float) -> None:

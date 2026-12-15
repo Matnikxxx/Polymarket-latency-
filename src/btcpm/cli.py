@@ -93,6 +93,36 @@ def _slim(r: dict) -> dict:
     return out
 
 
+def cmd_stress(settings, args) -> dict:
+    """Replay the newest recorded sessions under slower orders and worse fills (one session at a time)."""
+    from .backtesting.event_replay import list_sessions, replay_recording
+    from .backtesting.portfolio_simulator import run_backtest
+    sessions = list_sessions(settings.data_path / "recordings")[-args.last:]
+    if not sessions:
+        raise SystemExit("no recorded sessions found")
+    grid = [(float(l), float(s)) for l in args.latencies.split(",") for s in args.slippages.split(",")]
+    keys = ("total_trades", "winning_trades", "net_profit", "fees_paid", "gross_profit", "gross_loss")
+    rows = []
+    for lat_ms, slip in grid:
+        s = settings.model_copy(deep=True)
+        s.paper.taker_slippage = slip
+        row = {"latency_ms": lat_ms, "taker_slippage": slip, "strategies": {}}
+        for d in sessions:
+            r = run_backtest(s, replay_recording([d]), "recorded", benchmark=False, latency_s=lat_ms / 1000)
+            for n, x in r["strategies"].items():
+                acc = row["strategies"].setdefault(n, dict.fromkeys(keys, 0.0))
+                for k in keys:
+                    acc[k] += x["metrics"].get(k) or 0.0
+            print(f"latency {lat_ms:.0f} ms, slippage {slip}: {d.name} done", flush=True)
+        for acc in row["strategies"].values():
+            acc["win_rate"] = acc["winning_trades"] / acc["total_trades"] if acc["total_trades"] else None
+        rows.append(row)
+        print(json.dumps(row, default=str), flush=True)
+    out = {"generated_at": time.time(), "sessions": [d.name for d in sessions], "grid": rows}
+    atomic_write_json(settings.data_path / "research" / "stress_test.json", out)
+    return out
+
+
 def cmd_research(settings, args) -> dict:
     from .backtesting.portfolio_simulator import run_backtest
     from .research.experiment_manager import ExperimentRegistry
@@ -154,6 +184,10 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--folds", type=int, default=4)
         p.add_argument("--samples", type=int, default=30)
         p.add_argument("--min-trades", type=int, default=5)
+    p = sub.add_parser("stress")
+    p.add_argument("--last", type=int, default=2, help="newest N recorded sessions")
+    p.add_argument("--latencies", default="300,1000,2000", help="order latency grid, ms")
+    p.add_argument("--slippages", default="0,0.01", help="extra per-share taker cost grid")
     p = sub.add_parser("report")
     p.add_argument("--out", default="site/data")
     args = ap.parse_args(argv)
@@ -187,6 +221,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({k: v for k, v in rep.items() if k != "coverage"}, indent=1, default=str)[:4000])
         for c in rep["coverage"]:
             print(c)
+    elif args.cmd == "stress":
+        cmd_stress(settings, args)
     elif args.cmd == "backtest":
         r = cmd_backtest(settings, args)
         for n, x in r["strategies"].items():
