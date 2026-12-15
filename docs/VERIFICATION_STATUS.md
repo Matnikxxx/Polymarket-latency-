@@ -105,6 +105,31 @@ Conclusion: most of the paper profit came from prices nobody actually traded at,
 through a lagging book. The confirmed subset is still positive, but it assumes we would
 be first in the queue.
 
+### With the stale-book filter (`max_book_lag_s: 1.0`, 2026-12-15)
+
+Entries are now skipped when the last book update lags Polymarket's server time by more
+than 1 s. Replay of the same two recordings (stress run 49558754533, numbers taken from
+the job logs because a parallel job overwrote the persisted files; fixed in
+`persist_state.sh`):
+
+| Order latency | Extra cost per fill | `pure_latency` | `latency_momentum` |
+|---|---|---|---|
+| 300 ms | 0 | 97 trades, +43.94 | 216 trades, +3.82 |
+| 1000 ms | 0 | 61 trades, +17.56 | 102 trades, −27.16 |
+| 2000 ms | 0 | 42 trades, +3.51 | 73 trades, −30.76 |
+| 300 ms | 0.01 | 95 trades, +2.71 | 59 trades, −30.73 |
+| 1000 ms | 0.01 | 61 trades, −7.88 | 42 trades, −32.71 |
+| 2000 ms | 0.01 | 42 trades, −17.48 | 36 trades, −32.89 |
+
+Fill check of the 97 filtered `pure_latency` trades (run 49558779928): book lag at entry
+median 0.41 s (p90 0.93 s); entries confirmed by a real trade within 5 s 48 %, exits 74 %.
+Both legs confirmed: 39 trades, +12.26 USD, win 74 %. Unconfirmed entries: 50 trades,
++33.83 USD.
+
+Now profit falls as order latency rises, which is what a real latency edge looks like.
+But the edge is small (+44 USD over 11.3 h on 500 USD, +12 USD on confirmed fills) and
+one tick of extra cost per fill removes it. **Still not shown to be a real edge.**
+
 ## Mock-only (deterministic tests, no network)
 
 WebSocket reconnect after server drop, stale-feed timeout, URL failover, graceful stop

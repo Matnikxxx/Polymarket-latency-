@@ -18,7 +18,12 @@ else
 fi
 mkdir -p "$tmp/data/state" "$tmp/data/research" "$tmp/data/historical" "$tmp/site-data"
 rsync -a --exclude control.json data/state/ "$tmp/data/state/"
-rsync -a data/research/ "$tmp/data/research/" 2>/dev/null || true
+# only research files written by this job: restored copies are stale if a parallel job updated them since
+if [ -f data/.restored ]; then
+  (cd data/research 2>/dev/null && find . -type f -newer ../.restored) | rsync -a --files-from=- data/research/ "$tmp/data/research/" 2>/dev/null || true
+else
+  rsync -a data/research/ "$tmp/data/research/" 2>/dev/null || true
+fi
 for f in coverage_report.json _checkpoints.json; do [ -f "data/historical/$f" ] && cp "data/historical/$f" "$tmp/data/historical/"; done
 [ -d site/data ] && rsync -a --delete site/data/ "$tmp/site-data/"
 cat > "$tmp/README.md" <<'MD'

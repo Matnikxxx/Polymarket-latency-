@@ -12,6 +12,7 @@ if git ls-remote --exit-code --heads origin "$BR" >/dev/null 2>&1; then
   for f in coverage_report.json _checkpoints.json; do
     [ -f "$tmp/data/historical/$f" ] && cp "$tmp/data/historical/$f" data/historical/ || true
   done
+  touch data/.restored   # persist_state.sh copies back only research files newer than this
   echo "restored state from $BR: $(ls data/state | wc -l) state files"
 else
   echo "no $BR branch yet: starting with fresh paper accounts"
