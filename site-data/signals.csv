@@ -1,9 +1,4 @@
 ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,vwap,net_edge,tau,momentum_score
-1797358065.764081,pure_latency,btc-updown-5m-1797357900,1,kraken,10.05,5,no_book,,,,,,
-1797358067.8322446,pure_latency,btc-updown-15m-1797357600,1,kraken,16.83,5,no_liquidity,,,,,,
-1797358067.8322446,pure_latency,btc-updown-5m-1797357900,1,kraken,16.83,5,no_book,,,,,,
-1797358069.6879601,pure_latency,btc-updown-15m-1797357600,-1,bybit,-6.28,2,edge_below_costs_margin,0.010298429394632103,0.008,0.008,-0.004607989192699692,430.31203985214233,
-1797358069.6879601,pure_latency,btc-updown-5m-1797357900,-1,bybit,-6.28,2,edge_below_costs_margin,0.0023380604655681703,0.01,0.01,-0.01365193953443183,130.31203985214233,
 1797358071.558744,pure_latency,btc-updown-15m-1797357600,1,bybit,6.13,3,no_liquidity,,,,,,
 1797358071.558744,pure_latency,btc-updown-5m-1797357900,1,bybit,6.13,3,no_book,,,,,,
 1797358074.6348941,pure_latency,btc-updown-15m-1797357600,1,bybit,6.46,4,no_liquidity,,,,,,
@@ -299,10 +294,11 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797366352.8726048,pure_latency,btc-updown-5m-1797366300,-1,okx,-14.6,4,book_lagging_server,,,,,,
 1797366354.9189768,pure_latency,btc-updown-15m-1797365700,-1,kraken,-12.02,2,book_lagging_server,,,,,,
 1797366354.9189768,pure_latency,btc-updown-5m-1797366300,-1,kraken,-12.02,2,book_lagging_server,,,,,,
-1797358082.5428853,latency_momentum,btc-updown-5m-1797357900,-1,binance,-12.37,5,edge_below_costs_margin,0.013928045704962533,0.01,0.01,-0.0022536570574276183,117.45711469650269,-0.721
-1797358084.2529867,latency_momentum,btc-updown-5m-1797357900,-1,kraken,-7.48,5,risk:spread_too_wide,0.04954205696473368,0.01,0.01,0.03169267488691184,115.7470133304596,-0.549
-1797358086.143827,latency_momentum,btc-updown-5m-1797357900,-1,kraken,-9.93,5,edge_below_costs_margin,0.04531466825045105,0.01,0.01,0.027656605795860916,113.85617303848267,-0.639
-1797358086.3481178,latency_momentum,btc-updown-5m-1797357900,-1,kraken,-9.68,5,risk:spread_too_wide,0.08939727347209547,0.01,0.01,0.06983200342370294,113.65188217163086,-0.547
+1797366912.6536763,pure_latency,btc-updown-15m-1797366600,1,coinbase,6.48,4,book_lagging_server,,,,,,
+1797366912.6536763,pure_latency,btc-updown-5m-1797366900,1,coinbase,6.48,4,book_lagging_server,,,,,,
+1797367282.910797,pure_latency,btc-updown-15m-1797366600,-1,bybit,-6.7,5,edge_below_costs_margin,0.011462719231476903,0.03,0.03,-0.03555884703348795,217.08920288085938,
+1797367282.910797,pure_latency,btc-updown-5m-1797367200,-1,bybit,-6.7,5,entered,0.6056550089823358,0.32,0.32900000000000007,0.23867520802848857,217.08920288085938,
+1797367283.3629575,pure_latency,btc-updown-15m-1797366600,-1,kraken,-7.59,5,book_lagging_server,,,,,,
 1797358090.3101394,latency_momentum,btc-updown-5m-1797357900,1,okx,6.06,5,no_book,,,,,,0.645
 1797358090.4689703,latency_momentum,btc-updown-15m-1797357600,1,binance,7.09,5,filter:reversal_detected,,,,,,0.319
 1797358090.4689703,latency_momentum,btc-updown-5m-1797357900,1,binance,7.09,5,filter:reversal_detected,,,,,,0.319
@@ -599,3 +595,7 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797366352.8726048,latency_momentum,btc-updown-5m-1797366300,-1,okx,-14.6,4,book_lagging_server,,,,,,-0.529
 1797366354.9189768,latency_momentum,btc-updown-15m-1797365700,-1,kraken,-12.02,2,filter:momentum_too_weak,,,,,,-0.164
 1797366354.9189768,latency_momentum,btc-updown-5m-1797366300,-1,kraken,-12.02,2,filter:momentum_too_weak,,,,,,-0.164
+1797366912.6536763,latency_momentum,btc-updown-15m-1797366600,1,coinbase,6.48,4,book_lagging_server,,,,,,0.664
+1797366912.6536763,latency_momentum,btc-updown-5m-1797366900,1,coinbase,6.48,4,book_lagging_server,,,,,,0.664
+1797367282.910797,latency_momentum,btc-updown-15m-1797366600,-1,bybit,-6.7,5,entered,0.11518375654575974,0.03,0.03,0.0636329336070714,217.08920288085938,-0.466
+1797367282.910797,latency_momentum,btc-updown-5m-1797367200,-1,bybit,-6.7,5,entered,0.9518259783871811,0.32,0.32900000000000007,0.5944953641244577,217.08920288085938,-0.466
