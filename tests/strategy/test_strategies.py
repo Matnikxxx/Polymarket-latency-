@@ -95,3 +95,14 @@ def test_stop_loss_grace_period():
     assert st.common_exits(pos, 0.48, 10, 101) is None                     # -0.12 inside grace: noise
     assert st.common_exits(pos, 0.39, 10, 101) == ("stop_loss", 1.0)       # -0.21 >= 2x stop
     assert st.common_exits(pos, 0.48, 10, 106) == ("stop_loss", 1.0)       # after grace: normal stop
+
+
+def test_entry_blocked_when_book_lags_server():
+    # synthetic books carry ts == recv_ts (0 lag): trades happen; any lag above the limit blocks them
+    r = run_backtest(S, scenario(), "synthetic", ["pure_latency"], {"pure_latency": {"max_book_lag_s": 1.0}},
+                     benchmark=False)["strategies"]["pure_latency"]
+    assert r["trades"]
+    import dataclasses
+    lagged = [dataclasses.replace(e, ts=e.recv_ts - 3.0) if type(e).__name__ == "BookEvent" else e for e in scenario()]
+    r2 = run_backtest(S, lagged, "synthetic", ["pure_latency"], benchmark=False)["strategies"]["pure_latency"]
+    assert not r2["trades"] and "book_lagging_server" in r2["metrics"]["signals_by_outcome"]

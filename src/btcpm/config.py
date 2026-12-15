@@ -135,6 +135,7 @@ class StrategyCfg(BaseModel):
     stop_grace_s: float = Field(5.0, ge=0)          # only a 2x stop can fire during the first seconds
     late_entry_s: float = Field(60.0, ge=0)         # inside this, enter only with a live Chainlink stream
     live_ref_max_age_s: float = Field(5.0, gt=0)
+    max_book_lag_s: float = Field(1.0, gt=0)        # skip entries when our book trails Polymarket's server time
 
 
 class Settings(BaseModel):

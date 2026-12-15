@@ -14,6 +14,7 @@ class OutcomeBook:
         self.bids: dict[float, float] = {}
         self.asks: dict[float, float] = {}
         self.last_update = 0.0       # local recv time
+        self.server_lag: float | None = None
         self.server_ts: float | None = None
         self.last_trade: tuple[float, float, float] | None = None   # (price, size, recv_ts)
         self.tick_size = 0.01
@@ -40,6 +41,7 @@ class OutcomeBook:
         self.last_update = ev.recv_ts
         if ev.ts:
             self.server_ts = ev.ts
+            self.server_lag = ev.recv_ts - ev.ts     # receipt minus server time of the latest timestamped update
         return before != (self.best_bid(), self.best_ask())
 
     def best_bid(self) -> float | None:

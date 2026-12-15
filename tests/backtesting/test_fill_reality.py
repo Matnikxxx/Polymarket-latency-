@@ -24,3 +24,17 @@ def test_entries_and_exits_confirmed_only_by_real_trades_at_our_price(tmp_path):
     assert r["pnl_both_legs_confirmed_5s"] == {"trades": 1, "pnl": 1.0, "win_rate": 1.0}
     assert r["pnl_not_both_confirmed_5s"]["pnl"] == 2.0
     assert abs(r["book_lag_s_at_entry"]["median"] - 0.1) < 1e-6
+
+
+def test_fill_check_cli_grades_replayed_trades(tmp_path, monkeypatch):
+    import json
+    from btcpm.cli import main
+    from tests.fixtures.synthetic import scenario
+    rec = EventRecorder(tmp_path / "recordings", "s1")
+    for ev in scenario():
+        rec.add(ev)
+    rec.close()
+    monkeypatch.setenv("BTCPM_DATA_DIR", str(tmp_path))
+    main(["fill-check", "--last", "1", "--replay"])
+    out = json.loads((tmp_path / "research" / "fill_check_replay.json").read_text())
+    assert out["source"] == "replay" and out["trades_matched"] == out["trades_total"] > 0

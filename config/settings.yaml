@@ -79,6 +79,7 @@ strategies:
     min_net_edge: 0.03               # required edge after fees, exit spread, slippage
     stop_grace_s: 5                  # first seconds: only a 2x stop fires (ignore noise)
     late_entry_s: 60                 # inside last 60 s enter only with live Chainlink stream
+    max_book_lag_s: 1.0              # skip entries when our book trails Polymarket's server time
   latency_momentum:
     enabled: true
     capital_fraction: 0.5
@@ -105,3 +106,4 @@ strategies:
     min_net_edge: 0.03               # required edge after fees, exit spread, slippage
     stop_grace_s: 5                  # first seconds: only a 2x stop fires (ignore noise)
     late_entry_s: 60                 # inside last 60 s enter only with live Chainlink stream
+    max_book_lag_s: 1.0              # skip entries when our book trails Polymarket's server time

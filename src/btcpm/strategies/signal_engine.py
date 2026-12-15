@@ -85,6 +85,9 @@ def evaluate_market(engine, m, direction: int, p: StrategyCfg, drift_ret_per_s: 
     book = engine.books.get(token)
     if book is None or not book.initialized or book.best_ask() is None:
         return None, "no_book"
+    # fill check: most unconfirmed paper fills came from a book seconds behind the server
+    if book.server_lag is not None and book.server_lag > p.max_book_lag_s:
+        return None, "book_lagging_server"
     best_ask = book.best_ask()
     filled, vwap = book.sweep("buy", target_shares, limit=min(0.99, best_ask + 0.03))
     if filled <= 0:

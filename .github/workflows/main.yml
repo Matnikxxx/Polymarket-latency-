@@ -176,7 +176,7 @@ jobs:
           fi
       - name: Fill-reality check (real Polymarket trades vs paper fills)
         if: inputs.action == 'FILL_CHECK'
-        run: btcpm fill-check --last 2
+        run: btcpm fill-check --last 2 --replay
       - name: Research (walk-forward optimisation + statistical analysis)
         if: inputs.action == 'RESEARCH'
         env: {SRC: "${{ inputs.source }}", S: "${{ inputs.start_date }}", E: "${{ inputs.end_date }}", D: "${{ inputs.market_duration }}", F: "${{ inputs.folds }}", N: "${{ inputs.samples }}", STRATS: "${{ inputs.strategies }}"}
