@@ -1,5 +1,5 @@
 {
- "generated_at": 1797344867.171026,
+ "generated_at": 1797337268.4327106,
  "sessions": [
   "20261214T155807Z-e36f1c"
  ],
@@ -9,22 +9,22 @@
    "taker_slippage": 0.01,
    "strategies": {
     "pure_latency": {
-     "total_trades": 13.0,
-     "winning_trades": 3.0,
-     "net_profit": -10.038908500000009,
-     "fees_paid": 5.4023085,
-     "gross_profit": 4.866995349999996,
-     "gross_loss": 14.905903850000005,
-     "win_rate": 0.23076923076923078
+     "total_trades": 59.0,
+     "winning_trades": 36.0,
+     "net_profit": 40.98243399999998,
+     "fees_paid": 26.380966,
+     "gross_profit": 73.86141824999999,
+     "gross_loss": 32.878984250000016,
+     "win_rate": 0.6101694915254238
     },
     "latency_momentum": {
      "total_trades": 19.0,
-     "winning_trades": 0.0,
-     "net_profit": -17.23547445000001,
-     "fees_paid": 6.11967445,
-     "gross_profit": 0.0,
-     "gross_loss": 17.23547445000001,
-     "win_rate": 0.0
+     "winning_trades": 2.0,
+     "net_profit": -15.168152211590005,
+     "fees_paid": 5.88492063159,
+     "gross_profit": 0.2704185999999973,
+     "gross_loss": 15.438570811590003,
+     "win_rate": 0.10526315789473684
     },
     "no_trade_benchmark": {
      "total_trades": 0.0,

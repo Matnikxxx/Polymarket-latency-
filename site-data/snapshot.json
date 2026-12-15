@@ -88874,7 +88874,7 @@
   "closed_at": 1797304817.9611175,
   "fidelity": "recorded"
  },
- "published_at": 1797340706.5406353,
+ "published_at": 1797346932.637117,
  "sessions": [
   {
    "session_started": 1797199989.9870834,
@@ -91627,7 +91627,8 @@
     "min_net_edge": 0.03,
     "stop_grace_s": 5.0,
     "late_entry_s": 60.0,
-    "live_ref_max_age_s": 5.0
+    "live_ref_max_age_s": 5.0,
+    "max_book_lag_s": 1.0
    },
    "latency_momentum": {
     "enabled": true,
@@ -91656,7 +91657,8 @@
     "min_net_edge": 0.03,
     "stop_grace_s": 5.0,
     "late_entry_s": 60.0,
-    "live_ref_max_age_s": 5.0
+    "live_ref_max_age_s": 5.0,
+    "max_book_lag_s": 1.0
    }
   },
   "paper": {
