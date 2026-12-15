@@ -89,6 +89,22 @@ Interpretation: either Polymarket quotes stay stale for seconds, or the recorded
 the real one, so displayed asks overstate what a real order would get. A paper system
 cannot tell these apart; only real fills could. **Not shown to be a real edge.**
 
+Fill-reality check (`FILL_CHECK`, the same 306 `pure_latency` paper trades against real
+Polymarket trades in the recordings):
+
+* Only 50 % of entries saw any real trade at or below our entry price within 5 s (40 %
+  within 2 s); 76 % of exits saw a real trade at or above our exit price within 5 s.
+* Unconfirmed entries produced +162.94 USD of the +234.75. Trades with both legs confirmed:
+  125 trades, +70.04 USD, win 66 %.
+* Our book's lag behind Polymarket's server timestamp: median 0.49 s over all updates, but
+  a median of 3.8 s (p90 16 s) for the last update before each entry. Entries happen mostly
+  when our view of the book is stale. Caveat: snapshot timestamps may mark the book's last
+  change rather than send time, which would inflate this figure.
+
+Conclusion: most of the paper profit came from prices nobody actually traded at, seen
+through a lagging book. The confirmed subset is still positive, but it assumes we would
+be first in the queue.
+
 ## Mock-only (deterministic tests, no network)
 
 WebSocket reconnect after server drop, stale-feed timeout, URL failover, graceful stop
