@@ -14,8 +14,8 @@ real orders. Cases per session:
 | Start | | | | | 500.00 / 500.00 / 500.00 |
 | 2026-12-14 replay with stale-book filter (11.3 h) | 97 | +43.94 | +12.26 | +2.71 | 543.94 / 512.26 / 502.71 |
 | 2026-12-15 live paper (340 + 40 min) | 52 | +15.66 | −3.36 | −5.75 | 559.60 / 508.90 / 496.96 |
-
 | 2026-12-16 live paper (340 min) | 33 | +10.40 | +3.95 | −4.39 | 570.00 / 512.85 / 492.57 |
+
 Note 2026-12-15: entries confirmed by a real trade (21) lost 3.00 USD, win 38 %; unconfirmed
 entries (31) made +18.66 USD, win 90 %. The paper wins come mostly from prices nobody traded at.
 
