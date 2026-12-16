@@ -131,6 +131,10 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797454502.798753,pure_latency,btc-updown-5m-1797454500,1,okx,7.17,4,book_lagging_server,,,,,,
 1797454802.4425178,pure_latency,btc-updown-15m-1797454800,-1,binance,-6.27,4,book_lagging_server,,,,,,
 1797454802.4425178,pure_latency,btc-updown-5m-1797454800,-1,binance,-6.27,4,book_lagging_server,,,,,,
+1797455000.8900394,pure_latency,btc-updown-15m-1797454800,-1,bybit,-6.27,5,book_lagging_server,,,,,,
+1797455000.8900394,pure_latency,btc-updown-5m-1797454800,-1,bybit,-6.27,5,book_lagging_server,,,,,,
+1797455306.9871235,pure_latency,btc-updown-15m-1797454800,1,coinbase,6.65,3,book_lagging_server,,,,,,
+1797455306.9871235,pure_latency,btc-updown-5m-1797455100,1,coinbase,6.65,3,book_lagging_server,,,,,,
 1797450743.6620896,latency_momentum,btc-updown-5m-1797450600,1,bybit,6.48,5,no_prediction(reference/threshold missing),,,,,,0.726
 1797450743.6620896,latency_momentum,btc-updown-15m-1797450300,1,bybit,6.48,5,no_prediction(reference/threshold missing),,,,,,0.726
 1797450865.8581712,latency_momentum,btc-updown-5m-1797450600,1,bybit,6.3,4,too_close_to_expiry,,,,,,0.767
@@ -274,3 +278,7 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797454502.798753,latency_momentum,btc-updown-5m-1797454500,1,okx,7.17,4,book_lagging_server,,,,,,0.662
 1797454802.4425178,latency_momentum,btc-updown-15m-1797454800,-1,binance,-6.27,4,book_lagging_server,,,,,,-0.67
 1797454802.4425178,latency_momentum,btc-updown-5m-1797454800,-1,binance,-6.27,4,book_lagging_server,,,,,,-0.67
+1797455000.8900394,latency_momentum,btc-updown-15m-1797454800,-1,bybit,-6.27,5,book_lagging_server,,,,,,-0.604
+1797455000.8900394,latency_momentum,btc-updown-5m-1797454800,-1,bybit,-6.27,5,book_lagging_server,,,,,,-0.604
+1797455306.9871235,latency_momentum,btc-updown-15m-1797454800,1,coinbase,6.65,3,book_lagging_server,,,,,,0.614
+1797455306.9871235,latency_momentum,btc-updown-5m-1797455100,1,coinbase,6.65,3,book_lagging_server,,,,,,0.614
