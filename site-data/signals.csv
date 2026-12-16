@@ -20,6 +20,9 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797402859.9700665,pure_latency,btc-updown-5m-1797402600,-1,binance,-6.12,5,late_without_live_chainlink,,,,,,
 1797403271.3085687,pure_latency,btc-updown-15m-1797402600,1,binance,6.24,5,book_lagging_server,,,,,,
 1797403271.3085687,pure_latency,btc-updown-5m-1797403200,1,binance,6.24,5,book_lagging_server,,,,,,
+1797403655.7095025,pure_latency,btc-updown-15m-1797403500,-1,okx,-10.8,4,entered,0.8967303154919251,0.72,0.72,0.1470200626534412,744.2904975414276,
+1797403655.7095025,pure_latency,btc-updown-5m-1797403500,-1,okx,-10.8,4,price_above_max,0.9934894926422595,0.97,0.97,0.006539492642259515,144.2904975414276,
+1797403656.8535373,pure_latency,btc-updown-5m-1797403500,-1,kraken,-13.72,5,book_lagging_server,,,,,,
 1797402312.1156511,latency_momentum,btc-updown-5m-1797402300,1,okx,6.15,4,no_prediction(reference/threshold missing),,,,,,0.598
 1797402312.1156511,latency_momentum,btc-updown-15m-1797401700,1,okx,6.15,4,no_prediction(reference/threshold missing),,,,,,0.598
 1797402435.5384982,latency_momentum,btc-updown-5m-1797402300,-1,coinbase,-7.46,4,book_lagging_server,,,,,,-0.637
@@ -45,3 +48,6 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797402859.9700665,latency_momentum,btc-updown-5m-1797402600,-1,binance,-6.12,5,too_close_to_expiry,,,,,,-0.756
 1797403271.3085687,latency_momentum,btc-updown-15m-1797402600,1,binance,6.24,5,book_lagging_server,,,,,,0.666
 1797403271.3085687,latency_momentum,btc-updown-5m-1797403200,1,binance,6.24,5,book_lagging_server,,,,,,0.666
+1797403655.7095025,latency_momentum,btc-updown-15m-1797403500,-1,okx,-10.8,4,entered,0.8967303154919251,0.72,0.72,0.1470200626534412,744.2904975414276,-0.58
+1797403655.7095025,latency_momentum,btc-updown-5m-1797403500,-1,okx,-10.8,4,price_above_max,0.9934894926422595,0.97,0.97,0.006539492642259515,144.2904975414276,-0.58
+1797403656.8535373,latency_momentum,btc-updown-5m-1797403500,-1,kraken,-13.72,5,book_lagging_server,,,,,,-0.65
