@@ -148,6 +148,16 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797600023.9844708,pure_latency,btc-updown-5m-1797600000,1,bybit,6.26,5,book_lagging_server,,,,,,
 1797600072.0616324,pure_latency,btc-updown-15m-1797599700,-1,kraken,-6.59,5,entered,0.7227170170464159,0.62,0.62,0.06591716053051855,527.9383676052094,
 1797600072.0616324,pure_latency,btc-updown-5m-1797600000,-1,kraken,-6.59,5,entered,0.33364407350938974,0.24,0.252668,0.045418444134517226,227.93836760520935,
+1797600308.7161467,pure_latency,btc-updown-15m-1797599700,-1,okx,-6.61,5,book_lagging_server,,,,,,
+1797600308.7161467,pure_latency,btc-updown-5m-1797600300,-1,okx,-6.61,5,book_lagging_server,,,,,,
+1797600356.045782,pure_latency,btc-updown-15m-1797599700,-1,bybit,-10.23,4,book_lagging_server,,,,,,
+1797600356.045782,pure_latency,btc-updown-5m-1797600300,-1,bybit,-10.23,4,book_lagging_server,,,,,,
+1797600358.0842295,pure_latency,btc-updown-15m-1797599700,-1,kraken,-8.58,3,book_lagging_server,,,,,,
+1797600358.0842295,pure_latency,btc-updown-5m-1797600300,-1,kraken,-8.58,3,book_lagging_server,,,,,,
+1797600361.2720788,pure_latency,btc-updown-15m-1797599700,-1,kraken,-7.65,5,book_lagging_server,,,,,,
+1797600361.2720788,pure_latency,btc-updown-5m-1797600300,-1,kraken,-7.65,5,book_lagging_server,,,,,,
+1797600450.2027264,pure_latency,btc-updown-15m-1797599700,-1,kraken,-6.79,5,no_book,,,,,,
+1797600450.2027264,pure_latency,btc-updown-5m-1797600300,-1,kraken,-6.79,5,price_above_max,0.9914547426594247,0.99,0.99,-0.01453525734057532,149.79727363586426,
 1797592381.1001852,latency_momentum,btc-updown-5m-1797592200,-1,okx,-6.52,4,no_prediction(reference/threshold missing),,,,,,-0.747
 1797592381.1001852,latency_momentum,btc-updown-15m-1797591600,-1,okx,-6.52,4,no_prediction(reference/threshold missing),,,,,,-0.747
 1797592812.0397446,latency_momentum,btc-updown-15m-1797592500,-1,coinbase,-7.79,3,book_lagging_server,,,,,,-0.571
@@ -315,3 +325,13 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797600023.9844708,latency_momentum,btc-updown-5m-1797600000,1,bybit,6.26,5,book_lagging_server,,,,,,0.598
 1797600072.0616324,latency_momentum,btc-updown-15m-1797599700,-1,kraken,-6.59,5,entered,0.9880679579290548,0.62,0.62,0.34069847450690666,527.9383676052094,-0.735
 1797600072.0616324,latency_momentum,btc-updown-5m-1797600000,-1,kraken,-6.59,5,entered,0.856452314954779,0.24,0.252668,0.57319588350781,227.93836760520935,-0.735
+1797600308.7161467,latency_momentum,btc-updown-15m-1797599700,-1,okx,-6.61,5,book_lagging_server,,,,,,-0.731
+1797600308.7161467,latency_momentum,btc-updown-5m-1797600300,-1,okx,-6.61,5,book_lagging_server,,,,,,-0.731
+1797600356.045782,latency_momentum,btc-updown-15m-1797599700,-1,bybit,-10.23,4,book_lagging_server,,,,,,-0.611
+1797600356.045782,latency_momentum,btc-updown-5m-1797600300,-1,bybit,-10.23,4,book_lagging_server,,,,,,-0.611
+1797600358.0842295,latency_momentum,btc-updown-15m-1797599700,-1,kraken,-8.58,3,book_lagging_server,,,,,,-0.656
+1797600358.0842295,latency_momentum,btc-updown-5m-1797600300,-1,kraken,-8.58,3,book_lagging_server,,,,,,-0.656
+1797600361.2720788,latency_momentum,btc-updown-15m-1797599700,-1,kraken,-7.65,5,book_lagging_server,,,,,,-0.625
+1797600361.2720788,latency_momentum,btc-updown-5m-1797600300,-1,kraken,-7.65,5,book_lagging_server,,,,,,-0.625
+1797600450.2027264,latency_momentum,btc-updown-15m-1797599700,-1,kraken,-6.79,5,no_book,,,,,,-0.784
+1797600450.2027264,latency_momentum,btc-updown-5m-1797600300,-1,kraken,-6.79,5,price_above_max,0.9994100871828301,0.99,0.99,-0.0065799128171699145,149.79727363586426,-0.784
