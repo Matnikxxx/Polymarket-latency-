@@ -38,6 +38,10 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797623908.3145304,pure_latency,btc-updown-5m-1797623700,-1,bybit,-6.18,4,edge_below_costs_margin,0.0006546416505659458,0.001,0.001,-0.005890308349434054,91.68546962738037,
 1797623988.9960968,pure_latency,btc-updown-15m-1797623100,1,bybit,6.27,5,too_close_to_expiry,,,,,,
 1797623988.9960968,pure_latency,btc-updown-5m-1797623700,1,bybit,6.27,5,too_close_to_expiry,,,,,,
+1797624279.6934469,pure_latency,btc-updown-15m-1797624000,1,okx,6.63,4,edge_below_costs_margin,0.1591417141002692,0.24,0.24,-0.11166906734640565,620.3065531253815,
+1797624279.6934469,pure_latency,btc-updown-5m-1797624000,1,okx,6.63,4,too_close_to_expiry,,,,,,
+1797624613.7575364,pure_latency,btc-updown-15m-1797624000,-1,kraken,-6.2,5,book_lagging_server,,,,,,
+1797624613.7575364,pure_latency,btc-updown-5m-1797624600,-1,kraken,-6.2,5,book_lagging_server,,,,,,
 1797621185.5075655,latency_momentum,btc-updown-15m-1797620400,1,okx,6.04,4,entered,0.9646153517783237,0.87,0.87,0.07225372303372847,114.49243450164795,0.645
 1797621185.5075655,latency_momentum,btc-updown-5m-1797621000,1,okx,6.04,4,entered,0.1918760145319052,0.029,0.029000000000000005,0.14771508405294234,114.49243450164795,0.645
 1797621271.4519053,latency_momentum,btc-updown-15m-1797620400,-1,binance,-7.82,2,too_close_to_expiry,,,,,,-0.524
@@ -83,3 +87,7 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797623908.3145304,latency_momentum,btc-updown-5m-1797623700,-1,bybit,-6.18,4,filter:reversal_detected,,,,,,-0.235
 1797623988.9960968,latency_momentum,btc-updown-15m-1797623100,1,bybit,6.27,5,too_close_to_expiry,,,,,,0.605
 1797623988.9960968,latency_momentum,btc-updown-5m-1797623700,1,bybit,6.27,5,too_close_to_expiry,,,,,,0.605
+1797624279.6934469,latency_momentum,btc-updown-15m-1797624000,1,okx,6.63,4,entered,0.9844563246160019,0.24,0.24,0.719571221139024,620.3065531253815,0.707
+1797624279.6934469,latency_momentum,btc-updown-5m-1797624000,1,okx,6.63,4,too_close_to_expiry,,,,,,0.707
+1797624613.7575364,latency_momentum,btc-updown-15m-1797624000,-1,kraken,-6.2,5,book_lagging_server,,,,,,-0.568
+1797624613.7575364,latency_momentum,btc-updown-5m-1797624600,-1,kraken,-6.2,5,book_lagging_server,,,,,,-0.568
