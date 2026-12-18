@@ -216,6 +216,12 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797602404.6538272,pure_latency,btc-updown-5m-1797602400,1,bybit,6.23,5,book_lagging_server,,,,,,
 1797602634.6855917,pure_latency,btc-updown-15m-1797602400,-1,okx,-7.06,4,book_lagging_server,,,,,,
 1797602634.6855917,pure_latency,btc-updown-5m-1797602400,-1,okx,-7.06,4,book_lagging_server,,,,,,
+1797603584.1041925,pure_latency,btc-updown-15m-1797603300,1,bybit,6.23,3,entered,0.9401684237797243,0.8,0.80985,0.10480618696936068,615.8958075046539,
+1797603584.1041925,pure_latency,btc-updown-5m-1797603300,1,bybit,6.23,3,too_close_to_expiry,,,,,,
+1797603586.131537,pure_latency,btc-updown-5m-1797603300,1,kraken,7.47,3,too_close_to_expiry,,,,,,
+1797603592.3352244,pure_latency,btc-updown-5m-1797603300,1,coinbase,8.15,3,too_close_to_expiry,,,,,,
+1797603656.971397,pure_latency,btc-updown-15m-1797603300,-1,okx,-6.12,4,book_lagging_server,,,,,,
+1797603656.971397,pure_latency,btc-updown-5m-1797603600,-1,okx,-6.12,4,book_lagging_server,,,,,,
 1797592381.1001852,latency_momentum,btc-updown-5m-1797592200,-1,okx,-6.52,4,no_prediction(reference/threshold missing),,,,,,-0.747
 1797592381.1001852,latency_momentum,btc-updown-15m-1797591600,-1,okx,-6.52,4,no_prediction(reference/threshold missing),,,,,,-0.747
 1797592812.0397446,latency_momentum,btc-updown-15m-1797592500,-1,coinbase,-7.79,3,book_lagging_server,,,,,,-0.571
@@ -455,3 +461,9 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797602404.6538272,latency_momentum,btc-updown-5m-1797602400,1,bybit,6.23,5,book_lagging_server,,,,,,0.56
 1797602634.6855917,latency_momentum,btc-updown-15m-1797602400,-1,okx,-7.06,4,book_lagging_server,,,,,,-0.685
 1797602634.6855917,latency_momentum,btc-updown-5m-1797602400,-1,okx,-7.06,4,book_lagging_server,,,,,,-0.685
+1797603584.1041925,latency_momentum,btc-updown-15m-1797603300,1,bybit,6.23,3,entered,0.9951370304566947,0.8,0.80985,0.1620923815816947,615.8958075046539,0.613
+1797603584.1041925,latency_momentum,btc-updown-5m-1797603300,1,bybit,6.23,3,too_close_to_expiry,,,,,,0.613
+1797603586.131537,latency_momentum,btc-updown-5m-1797603300,1,kraken,7.47,3,too_close_to_expiry,,,,,,0.572
+1797603592.3352244,latency_momentum,btc-updown-5m-1797603300,1,coinbase,8.15,3,too_close_to_expiry,,,,,,0.621
+1797603656.971397,latency_momentum,btc-updown-15m-1797603300,-1,okx,-6.12,4,book_lagging_server,,,,,,-0.682
+1797603656.971397,latency_momentum,btc-updown-5m-1797603600,-1,okx,-6.12,4,book_lagging_server,,,,,,-0.682
