@@ -1,8 +1,4 @@
 ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,vwap,net_edge,tau,momentum_score
-1797622282.3648806,pure_latency,btc-updown-15m-1797622200,1,binance,7.18,3,book_lagging_server,,,,,,
-1797622282.3648806,pure_latency,btc-updown-5m-1797622200,1,binance,7.18,3,book_lagging_server,,,,,,
-1797622284.4061055,pure_latency,btc-updown-15m-1797622200,1,kraken,10.13,4,book_lagging_server,,,,,,
-1797622284.4061055,pure_latency,btc-updown-5m-1797622200,1,kraken,10.13,4,book_lagging_server,,,,,,
 1797623276.2617712,pure_latency,btc-updown-15m-1797623100,-1,coinbase,-6.07,4,book_lagging_server,,,,,,
 1797623276.2617712,pure_latency,btc-updown-5m-1797623100,-1,coinbase,-6.07,4,book_lagging_server,,,,,,
 1797623277.4011405,pure_latency,btc-updown-5m-1797623100,-1,kraken,-6.3,5,no_book,,,,,,
@@ -299,12 +295,10 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797636694.1746204,pure_latency,btc-updown-5m-1797636600,1,okx,7.62,4,entered,0.15684766822415178,0.1,0.1,0.030735344364311846,205.82537961006165,
 1797636958.1379714,pure_latency,btc-updown-15m-1797636600,1,okx,6.58,3,book_lagging_server,,,,,,
 1797636958.1379714,pure_latency,btc-updown-5m-1797636900,1,okx,6.58,3,book_lagging_server,,,,,,
-1797630150.2089276,latency_momentum,btc-updown-15m-1797629400,1,bybit,6.31,3,price_above_max,0.9994072450188436,0.97,0.97,0.01245724501884361,149.79107236862183,0.809
-1797630150.2089276,latency_momentum,btc-updown-5m-1797630000,1,bybit,6.31,3,entered,0.9969715137596332,0.63,0.632,0.3378477137596332,149.79107236862183,0.809
-1797630151.0249293,latency_momentum,btc-updown-15m-1797629400,1,coinbase,7.52,5,no_book,,,,,,0.843
-1797630242.809394,latency_momentum,btc-updown-15m-1797629400,-1,bybit,-6.34,3,filter:reversal_detected,,,,,,-0.319
-1797630242.809394,latency_momentum,btc-updown-5m-1797630000,-1,bybit,-6.34,3,filter:reversal_detected,,,,,,-0.319
-1797630251.814396,latency_momentum,btc-updown-15m-1797629400,1,binance,6.14,5,filter:reversal_detected,,,,,,0.288
+1797638445.8880808,pure_latency,btc-updown-15m-1797638400,1,bybit,16.63,3,entered,0.5208545978135197,0.37,0.37,0.1117213435260179,854.1119191646576,
+1797638445.8880808,pure_latency,btc-updown-5m-1797638400,1,bybit,16.63,3,entered,0.5383923068044392,0.28,0.28,0.22088600526552743,254.1119191646576,
+1797638458.3118958,pure_latency,btc-updown-15m-1797638400,-1,binance,-6.68,5,book_lagging_server,,,,,,
+1797638458.3118958,pure_latency,btc-updown-5m-1797638400,-1,binance,-6.68,5,book_lagging_server,,,,,,
 1797630251.814396,latency_momentum,btc-updown-5m-1797630000,1,binance,6.14,5,filter:reversal_detected,,,,,,0.288
 1797630313.4198174,latency_momentum,btc-updown-15m-1797630300,1,bybit,8.42,5,book_lagging_server,,,,,,0.641
 1797630313.4198174,latency_momentum,btc-updown-5m-1797630300,1,bybit,8.42,5,book_lagging_server,,,,,,0.641
@@ -599,3 +593,9 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797636694.1746204,latency_momentum,btc-updown-5m-1797636600,1,okx,7.62,4,entered,0.5390566150497691,0.1,0.1,0.4071328860087264,205.82537961006165,0.752
 1797636958.1379714,latency_momentum,btc-updown-15m-1797636600,1,okx,6.58,3,book_lagging_server,,,,,,0.732
 1797636958.1379714,latency_momentum,btc-updown-5m-1797636900,1,okx,6.58,3,book_lagging_server,,,,,,0.732
+1797638445.8880808,latency_momentum,btc-updown-15m-1797638400,1,bybit,16.63,3,entered,0.5208545978135197,0.37,0.37,0.1117213435260179,854.1119191646576,0.597
+1797638445.8880808,latency_momentum,btc-updown-5m-1797638400,1,bybit,16.63,3,entered,0.5383923068044392,0.28,0.28,0.22088600526552743,254.1119191646576,0.597
+1797638448.2589383,latency_momentum,btc-updown-15m-1797638400,1,kraken,14.12,2,filter:momentum_too_weak,,,,,,0.053
+1797638448.2589383,latency_momentum,btc-updown-5m-1797638400,1,kraken,14.12,2,filter:momentum_too_weak,,,,,,0.053
+1797638458.3118958,latency_momentum,btc-updown-15m-1797638400,-1,binance,-6.68,5,book_lagging_server,,,,,,-0.589
+1797638458.3118958,latency_momentum,btc-updown-5m-1797638400,-1,binance,-6.68,5,book_lagging_server,,,,,,-0.589
