@@ -1,94 +1,106 @@
 {
- "generated_at": 1797741416.5133114,
+ "generated_at": 1797787309.946478,
  "strategy": "pure_latency",
  "source": "replay",
  "sessions": [
-  "20261219T124050Z-3ff6f0",
-  "20261219T221337Z-f1b86f"
+  "20261219T221337Z-f1b86f",
+  "20261220T103559Z-595381"
  ],
- "net_profit": 52.343355527054996,
- "trades_matched": 42,
- "trades_total": 42,
- "book_events_scanned": 51954967,
+ "net_profit": 44.01419160311,
+ "trades_matched": 106,
+ "trades_total": 106,
+ "book_events_scanned": 52256697,
  "book_lag_s_all": {
-  "n": 1040748,
-  "median": 0.07092714309692383,
-  "p90": 1.507540392875672,
-  "p99": 9.331685969829577
+  "n": 1046849,
+  "median": 0.07164692878723145,
+  "p90": 3.1315161228179935,
+  "p99": 14.904106674194338
  },
  "book_lag_s_at_entry": {
-  "n": 42,
-  "median": 0.31288182735443115,
-  "p90": 0.6106172323226927,
-  "p99": 1.0744548320770255
+  "n": 106,
+  "median": 0.16465389728546143,
+  "p90": 0.7025434970855713,
+  "p99": 1.1746274471282958
  },
- "entry_confirmed_2s_pct": 59.523809523809526,
- "entry_confirmed_5s_pct": 64.28571428571429,
- "exit_confirmed_2s_pct": 80.95238095238095,
- "exit_confirmed_5s_pct": 92.85714285714286,
+ "entry_confirmed_2s_pct": 51.886792452830186,
+ "entry_confirmed_5s_pct": 59.43396226415094,
+ "exit_confirmed_2s_pct": 57.54716981132076,
+ "exit_confirmed_5s_pct": 74.52830188679245,
  "pnl_by_entry_confirmed_5s": {
   "unconfirmed": {
-   "trades": 15,
-   "pnl": 9.120389065404995,
-   "win_rate": 0.8
+   "trades": 43,
+   "pnl": 10.002514331405003,
+   "win_rate": 0.6046511627906976
   },
   "confirmed": {
-   "trades": 27,
-   "pnl": 43.22296646165,
-   "win_rate": 0.8518518518518519
+   "trades": 63,
+   "pnl": 34.01167727170501,
+   "win_rate": 0.5555555555555556
   }
  },
  "pnl_by_exit_confirmed_5s": {
   "unconfirmed": {
-   "trades": 3,
-   "pnl": -1.9811957500000008,
-   "win_rate": 0.0
+   "trades": 27,
+   "pnl": -6.955867941999999,
+   "win_rate": 0.2222222222222222
   },
   "confirmed": {
-   "trades": 39,
-   "pnl": 54.32455127705501,
-   "win_rate": 0.8974358974358975
+   "trades": 79,
+   "pnl": 50.97005954511001,
+   "win_rate": 0.6962025316455697
   }
  },
  "pnl_both_legs_confirmed_5s": {
-  "trades": 25,
-  "pnl": 44.810693461650004,
-  "win_rate": 0.92
+  "trades": 50,
+  "pnl": 40.157489363705004,
+  "win_rate": 0.68
  },
  "pnl_not_both_confirmed_5s": {
-  "trades": 17,
-  "pnl": 7.5326620654049945
+  "trades": 56,
+  "pnl": 3.856702239405
  },
  "by_exit_reason": {
   "edge_gone": {
-   "trades": 1,
+   "trades": 2,
    "entry_ok_5s_pct": 100.0,
-   "exit_ok_5s_pct": 0.0,
-   "pnl": -1.4302720000000009
+   "exit_ok_5s_pct": 50.0,
+   "pnl": -2.2782905000000016
   },
   "max_hold": {
    "trades": 3,
-   "entry_ok_5s_pct": 33.33333333333333,
-   "exit_ok_5s_pct": 100.0,
-   "pnl": -2.818642800000001
+   "entry_ok_5s_pct": 0.0,
+   "exit_ok_5s_pct": 66.66666666666666,
+   "pnl": -2.191425100000001
   },
   "official_resolution": {
-   "trades": 2,
-   "entry_ok_5s_pct": 50.0,
+   "trades": 4,
+   "entry_ok_5s_pct": 25.0,
    "exit_ok_5s_pct": 0.0,
-   "pnl": -0.5509237499999999
+   "pnl": -0.8657937499999999
   },
   "profit_target": {
-   "trades": 34,
-   "entry_ok_5s_pct": 64.70588235294117,
-   "exit_ok_5s_pct": 100.0,
-   "pnl": 56.614105377055
+   "trades": 52,
+   "entry_ok_5s_pct": 61.53846153846154,
+   "exit_ok_5s_pct": 98.07692307692307,
+   "pnl": 68.994058169405
   },
   "repriced": {
    "trades": 2,
    "entry_ok_5s_pct": 100.0,
    "exit_ok_5s_pct": 100.0,
-   "pnl": 0.5290887000000011
+   "pnl": -0.21737659999999956
+  },
+  "signal_reversal": {
+   "trades": 41,
+   "entry_ok_5s_pct": 60.97560975609756,
+   "exit_ok_5s_pct": 51.21951219512195,
+   "pnl": -12.721453816295
+  },
+  "stop_loss": {
+   "trades": 2,
+   "entry_ok_5s_pct": 50.0,
+   "exit_ok_5s_pct": 100.0,
+   "pnl": -6.705526800000003
   }
  }
 }
