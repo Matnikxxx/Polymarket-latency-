@@ -1,1 +1,5 @@
-empty
+ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,vwap,net_edge,tau,momentum_score
+1797766057.222525,pure_latency,btc-updown-15m-1797765300,1,kraken,6.87,5,no_liquidity,,,,,,
+1797766057.222525,pure_latency,btc-updown-5m-1797765900,1,kraken,6.87,5,price_above_max,0.9595670816594546,0.96,0.96,-0.019292823213295996,142.77747511863708,
+1797766057.222525,latency_momentum,btc-updown-15m-1797765300,1,kraken,6.87,5,no_liquidity,,,,,,0.669
+1797766057.222525,latency_momentum,btc-updown-5m-1797765900,1,kraken,6.87,5,price_above_max,0.9595670816594546,0.96,0.96,-0.019292823213295996,142.77747511863708,0.669
