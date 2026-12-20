@@ -22,6 +22,7 @@ real orders. Cases per session:
 | 2026-12-18/19 live paper (340 min) | 32 | +13.57 | +11.98 | −0.69 | 655.73 / 557.30 / 457.78 |
 | 2026-12-19 live paper (340 min, quiet Saturday) | 8 | +4.52 | +2.80 | +1.30 | 660.25 / 560.10 / 459.08 |
 | 2026-12-19 live paper (340 min, quiet Saturday) | 14 | +5.95 | +5.29 | +0.76 | 666.20 / 565.39 / 459.84 |
+| 2026-12-19/20 live paper (340 min) | 28 | +46.39 | +39.52 | +34.95 | 712.59 / 604.91 / 494.79 |
 
 Note 2026-12-15: entries confirmed by a real trade (21) lost 3.00 USD, win 38 %; unconfirmed
 entries (31) made +18.66 USD, win 90 %. The paper wins come mostly from prices nobody traded at.
@@ -45,3 +46,6 @@ Worst case charges one leg for trades held to official resolution (no exit fill)
 Note 2026-12-19 (2nd): quiet market, only 8 trades, all winners. Feeds ran the full session.
 
 Note 2026-12-19 (3rd): 71 % of entries confirmed; both legs confirmed 9 trades +5.29 USD, win 89 %.
+
+Note 2026-12-20: best session so far. Both legs confirmed 16 trades +39.52 USD, win 94 %. Top three trades
+(+15.55 USD) bought cheap tokens (0.008-0.55) that repriced fast; profit is concentrated.
