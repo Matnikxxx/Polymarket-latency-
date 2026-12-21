@@ -9,6 +9,9 @@ git config user.name "btcpm-bot"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 for f in data/state/*.jsonl; do [ -f "$f" ] && tail -n 20000 "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done
 tmp=$(mktemp -d)
+repo=$(pwd)
+trap 'cd "$repo" && git worktree remove --force "$tmp" 2>/dev/null || true' EXIT   # a failed run must not block the next one
+git worktree prune
 if git ls-remote --exit-code --heads origin "$BR" >/dev/null 2>&1; then
   git fetch -q origin "$BR"
   git worktree add -q -B "$BR" "$tmp" FETCH_HEAD
@@ -17,7 +20,7 @@ else
   (cd "$tmp" && git checkout -q --orphan "$BR" && git rm -rqf . && rm -rf ./*)
 fi
 mkdir -p "$tmp/data/state" "$tmp/data/research" "$tmp/data/historical" "$tmp/site-data"
-rsync -a --exclude control.json data/state/ "$tmp/data/state/"
+rsync -a --exclude control.json --exclude '*.tmp' data/state/ "$tmp/data/state/" || [ $? -eq 24 ]   # 24: file vanished mid-copy (live writer)
 # only research files written by this job: restored copies are stale if a parallel job updated them since
 if [ -f data/.restored ]; then
   (cd data/research 2>/dev/null && find . -type f -newer ../.restored) | rsync -a --files-from=- data/research/ "$tmp/data/research/" 2>/dev/null || true
@@ -42,4 +45,3 @@ if git diff --cached --quiet; then echo "state unchanged"; else
   done
 fi
 cd - >/dev/null
-git worktree remove --force "$tmp"
