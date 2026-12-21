@@ -9,6 +9,9 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797844478.3467538,pure_latency,btc-updown-15m-1797843600,-1,okx,-8.15,3,too_close_to_expiry,,,,,,
 1797844480.8282733,pure_latency,btc-updown-5m-1797844200,1,okx,6.75,4,too_close_to_expiry,,,,,,
 1797844480.8282733,pure_latency,btc-updown-15m-1797843600,1,okx,6.75,4,too_close_to_expiry,,,,,,
+1797845294.7838058,pure_latency,btc-updown-15m-1797844500,-1,bybit,-6.37,5,entered,0.9493511361667674,0.8,0.8,0.12394695834548553,105.21619415283203,
+1797845294.7838058,pure_latency,btc-updown-5m-1797845100,-1,bybit,-6.37,5,price_above_max,0.9868052594111271,0.95,0.95,0.018779227440643833,105.21619415283203,
+1797845295.8314788,pure_latency,btc-updown-5m-1797845100,-1,kraken,-6.23,5,book_lagging_server,,,,,,
 1797844427.1067069,latency_momentum,btc-updown-5m-1797844200,1,okx,6.38,4,entered,0.46619466877475996,0.16,0.16,0.27203180879572236,72.89329314231873,0.66
 1797844427.1067069,latency_momentum,btc-updown-15m-1797843600,1,okx,6.38,4,no_liquidity,,,,,,0.66
 1797844449.734947,latency_momentum,btc-updown-5m-1797844200,-1,binance,-7.81,2,late_without_live_chainlink,,,,,,-0.31
@@ -21,3 +24,6 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797844478.3467538,latency_momentum,btc-updown-15m-1797843600,-1,okx,-8.15,3,too_close_to_expiry,,,,,,-0.457
 1797844480.8282733,latency_momentum,btc-updown-5m-1797844200,1,okx,6.75,4,filter:reversal_detected,,,,,,0.33
 1797844480.8282733,latency_momentum,btc-updown-15m-1797843600,1,okx,6.75,4,filter:reversal_detected,,,,,,0.33
+1797845294.7838058,latency_momentum,btc-updown-15m-1797844500,-1,bybit,-6.37,5,entered,0.9493511361667674,0.8,0.8,0.12394695834548553,105.21619415283203,-0.663
+1797845294.7838058,latency_momentum,btc-updown-5m-1797845100,-1,bybit,-6.37,5,price_above_max,0.9868052594111271,0.95,0.95,0.018779227440643833,105.21619415283203,-0.663
+1797845295.8314788,latency_momentum,btc-updown-5m-1797845100,-1,kraken,-6.23,5,book_lagging_server,,,,,,-0.525
