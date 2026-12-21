@@ -5,9 +5,10 @@
  "session": {
   "started": 1797844099.5688536,
   "duration_s": 20400.0,
-  "running": true,
+  "running": false,
   "stop_reason": "",
-  "uptime_s": 19299.912202358246
+  "uptime_s": 19299.912202358246,
+  "stale_note": "snapshot older than 5 min: session no longer running"
  },
  "feeds": {
   "binance": {
@@ -81420,7 +81421,7 @@
   "873357034064000483945585812207942309221168851522263193636759808280857935872": 1000.0,
   "873357034064000483945585812207942309221168851522263193636759808280857935873": 1000.0
  },
- "published_at": 1797863458.8919723,
+ "published_at": 1797869013.235809,
  "sessions": [
   {
    "session_started": 1797199989.9870834,
