@@ -26,6 +26,7 @@ real orders. Cases per session:
 | 2026-12-20 live paper (340 min, choppy) | 78 | −2.38 | +0.64 | −35.13 | 710.21 / 605.55 / 459.66 |
 | 2026-12-20/21 live paper (340 min) | 33 | −5.34 | −11.17 | −19.21 | 704.87 / 594.38 / 440.45 |
 | 2026-12-21 live paper (340 min, state saved to 14:31 only) | 20 | +28.41 | +13.31 | +19.42 | 733.28 / 607.69 / 459.87 |
+| 2026-12-21 live paper (340 min) | 31 | +21.00 | +3.55 | +8.17 | 754.28 / 611.24 / 468.04 |
 
 Note 2026-12-15: entries confirmed by a real trade (21) lost 3.00 USD, win 38 %; unconfirmed
 entries (31) made +18.66 USD, win 90 %. The paper wins come mostly from prices nobody traded at.
@@ -60,3 +61,5 @@ Note 2026-12-21: losing session. Confirmed entries (26) −10.85 USD, win 42 %; 
 
 Note 2026-12-21 (2nd): the final save failed (fixed in persist_state.sh); trades after 14:31 UTC are
 missing. Both legs confirmed 9 trades +13.31 USD, win 89 %.
+
+Note 2026-12-21 (3rd): confirmed entries (17) +3.55 USD, win 71 %; unconfirmed (14) +17.45 USD, win 93 %.
