@@ -185,6 +185,8 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797950228.792961,pure_latency,btc-updown-15m-1797949800,1,kraken,6.19,5,edge_below_costs_margin,0.8540762711521779,0.86,0.865,-0.03799397855817059,471.2070391178131,
 1797950356.946077,pure_latency,btc-updown-15m-1797949800,-1,kraken,-6.12,5,edge_below_costs_margin,0.36719444055390627,0.32,0.329875,-0.0003515678338542232,343.0539228916168,
 1797950356.946077,pure_latency,btc-updown-5m-1797950100,-1,kraken,-6.12,5,late_without_live_chainlink,,,,,,
+1797950543.4453077,pure_latency,btc-updown-15m-1797949800,-1,kraken,-6.47,5,entered,0.20813621814938654,0.13,0.13,0.049240441507193665,156.55469226837158,
+1797950543.4453077,pure_latency,btc-updown-5m-1797950400,-1,kraken,-6.47,5,entered,0.7242683049310253,0.52,0.52,0.16680311856085708,156.55469226837158,
 1797935924.5213046,latency_momentum,btc-updown-5m-1797935700,-1,okx,-10.19,2,no_prediction(reference/threshold missing),,,,,,-0.382
 1797935924.5213046,latency_momentum,btc-updown-15m-1797935400,-1,okx,-10.19,2,no_prediction(reference/threshold missing),,,,,,-0.382
 1797935926.5602047,latency_momentum,btc-updown-5m-1797935700,-1,binance,-7.95,3,no_prediction(reference/threshold missing),,,,,,-0.629
@@ -386,3 +388,5 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797950228.792961,latency_momentum,btc-updown-15m-1797949800,1,kraken,6.19,5,entered,0.9492099104108787,0.86,0.865,0.06096063759144613,471.2070391178131,0.686
 1797950356.946077,latency_momentum,btc-updown-15m-1797949800,-1,kraken,-6.12,5,entered,0.837903058859295,0.32,0.329875,0.4751841084998683,343.0539228916168,-0.698
 1797950356.946077,latency_momentum,btc-updown-5m-1797950100,-1,kraken,-6.12,5,too_close_to_expiry,,,,,,-0.698
+1797950543.4453077,latency_momentum,btc-updown-15m-1797949800,-1,kraken,-6.47,5,entered,0.9235376479468644,0.13,0.13,0.7693518549082825,156.55469226837158,-0.718
+1797950543.4453077,latency_momentum,btc-updown-5m-1797950400,-1,kraken,-6.47,5,entered,0.9881137383869046,0.52,0.52,0.4400464894670066,156.55469226837158,-0.718
