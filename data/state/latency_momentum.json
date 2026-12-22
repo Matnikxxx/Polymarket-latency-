@@ -3,42 +3,12 @@
  "account": {
   "strategy": "latency_momentum",
   "initial": 500.0,
-  "cash": 515.55085035,
+  "cash": 514.8809803500001,
   "reserved": 0.0,
-  "positions": {
-   "806055947039142440463472411065608954524622056247097404550538621794906013697": {
-    "strategy": "latency_momentum",
-    "slug": "btc-updown-15m-1797905700",
-    "token": "806055947039142440463472411065608954524622056247097404550538621794906013697",
-    "outcome": "Down",
-    "duration": "15m",
-    "market_end": 1797906600.0,
-    "shares": 25.0,
-    "avg_price": 0.006,
-    "opened_ts": 1797906302.3526614,
-    "entry_fees": 0.007455,
-    "entry_reason": "latency_momentum:move kraken -6.2bps",
-    "entry_fair": 0.05166810730983806,
-    "entry_edge": 0.03691998160999521,
-    "direction": -1,
-    "peak_mark": 0.006,
-    "capture_mark": 0.005,
-    "partial_done": true,
-    "exits": [],
-    "realized": 0.0,
-    "status": "open",
-    "meta": {
-     "vol_regime": "high",
-     "leader": "kraken",
-     "confirmations": 5,
-     "tau_entry": 297.9473385810852,
-     "momentum_score": -0.59
-    }
-   }
-  },
-  "realized_pnl": 15.708305350000003,
-  "fees_paid": 4.179649650000001,
-  "slippage_cost": -7.43069,
+  "positions": {},
+  "realized_pnl": 14.880980349999996,
+  "fees_paid": 5.5659196500000006,
+  "slippage_cost": -6.43069,
   "trades": [
    {
     "strategy": "latency_momentum",
@@ -458,6 +428,245 @@
     "tau_entry": 185.47057604789734,
     "momentum_score": 0.515,
     "order_id": 309,
+    "liquidity": "taker"
+   },
+   {
+    "strategy": "latency_momentum",
+    "slug": "btc-updown-15m-1797905700",
+    "outcome": "Down",
+    "duration": "15m",
+    "entry_ts": 1797906302.3526614,
+    "exit_ts": 1797906709.7481422,
+    "hold_s": 407.39548087120056,
+    "shares": 25.0,
+    "entry_price": 0.006,
+    "exit_price": 0.0,
+    "fees": 0.007455,
+    "pnl": -0.15745499999999998,
+    "return_pct": -104.96999999999998,
+    "exit_reason": "official_resolution",
+    "entry_reason": "latency_momentum:move kraken -6.2bps",
+    "entry_fair": 0.05166810730983806,
+    "entry_edge": 0.03691998160999521,
+    "direction": -1,
+    "latency_pnl": -0.032455,
+    "momentum_pnl": -0.12499999999999999,
+    "hour_utc": 2,
+    "vol_regime": "high",
+    "leader": "kraken",
+    "confirmations": 5,
+    "tau_entry": 297.9473385810852,
+    "momentum_score": -0.59,
+    "liquidity": "settlement"
+   },
+   {
+    "strategy": "latency_momentum",
+    "slug": "btc-updown-15m-1797906600",
+    "outcome": "Up",
+    "duration": "15m",
+    "entry_ts": 1797906795.304545,
+    "exit_ts": 1797906797.6181488,
+    "hold_s": 2.3136038780212402,
+    "shares": 24.44,
+    "entry_price": 0.68,
+    "exit_price": 0.74,
+    "fees": 0.50102,
+    "pnl": 0.9653799999999986,
+    "return_pct": 5.808823529411755,
+    "exit_reason": "momentum_deterioration",
+    "entry_reason": "latency_momentum:move bybit +9.1bps",
+    "entry_fair": 0.9474063341434225,
+    "entry_edge": 0.2390349555350052,
+    "direction": 1,
+    "latency_pnl": 0.9653799999999986,
+    "momentum_pnl": 0.0,
+    "hour_utc": 2,
+    "vol_regime": "mid",
+    "leader": "bybit",
+    "confirmations": 2,
+    "tau_entry": 704.9954550266266,
+    "momentum_score": 0.495,
+    "order_id": 357,
+    "liquidity": "taker"
+   },
+   {
+    "strategy": "latency_momentum",
+    "slug": "btc-updown-15m-1797906600",
+    "outcome": "Up",
+    "duration": "15m",
+    "entry_ts": 1797906848.8766866,
+    "exit_ts": 1797906849.2053313,
+    "hold_s": 0.3286447525024414,
+    "shares": 12.5,
+    "entry_price": 0.9,
+    "exit_price": 0.88,
+    "fees": 0.12225,
+    "pnl": -0.3722500000000002,
+    "return_pct": -3.308888888888891,
+    "exit_reason": "latency_capture_partial",
+    "entry_reason": "latency_momentum:move bybit +6.4bps",
+    "entry_fair": 0.9812646397725702,
+    "entry_edge": 0.07045042244734123,
+    "direction": 1,
+    "latency_pnl": -0.2472500000000001,
+    "momentum_pnl": -0.12500000000000008,
+    "hour_utc": 2,
+    "vol_regime": "high",
+    "leader": "bybit",
+    "confirmations": 4,
+    "tau_entry": 651.4233133792877,
+    "momentum_score": 0.646,
+    "order_id": 359,
+    "liquidity": "taker"
+   },
+   {
+    "strategy": "latency_momentum",
+    "slug": "btc-updown-15m-1797906600",
+    "outcome": "Up",
+    "duration": "15m",
+    "entry_ts": 1797906848.8766866,
+    "exit_ts": 1797906849.6935377,
+    "hold_s": 0.8168511390686035,
+    "shares": 12.5,
+    "entry_price": 0.9,
+    "exit_price": 0.88,
+    "fees": 0.12224999999999998,
+    "pnl": -0.3722500000000002,
+    "return_pct": -3.308888888888891,
+    "exit_reason": "latency_capture",
+    "entry_reason": "latency_momentum:move bybit +6.4bps",
+    "entry_fair": 0.9812646397725702,
+    "entry_edge": 0.07045042244734123,
+    "direction": 1,
+    "latency_pnl": -0.24725000000000008,
+    "momentum_pnl": -0.1250000000000001,
+    "hour_utc": 2,
+    "vol_regime": "high",
+    "leader": "bybit",
+    "confirmations": 4,
+    "tau_entry": 651.4233133792877,
+    "momentum_score": 0.646,
+    "order_id": 360,
+    "liquidity": "taker"
+   },
+   {
+    "strategy": "latency_momentum",
+    "slug": "btc-updown-15m-1797906600",
+    "outcome": "Down",
+    "duration": "15m",
+    "entry_ts": 1797906868.190951,
+    "exit_ts": 1797906868.4914916,
+    "hold_s": 0.3005404472351074,
+    "shares": 12.5,
+    "entry_price": 0.12,
+    "exit_price": 0.11,
+    "fees": 0.1271875,
+    "pnl": -0.25218749999999995,
+    "return_pct": -16.812499999999996,
+    "exit_reason": "latency_capture_partial",
+    "entry_reason": "latency_momentum:move binance -6.3bps",
+    "entry_fair": 0.2649100886485831,
+    "entry_edge": 0.13567345196954395,
+    "direction": -1,
+    "latency_pnl": -0.25218749999999995,
+    "momentum_pnl": 0.0,
+    "hour_utc": 2,
+    "vol_regime": "high",
+    "leader": "binance",
+    "confirmations": 4,
+    "tau_entry": 632.1090488433838,
+    "momentum_score": -0.601,
+    "order_id": 362,
+    "liquidity": "taker"
+   },
+   {
+    "strategy": "latency_momentum",
+    "slug": "btc-updown-15m-1797906600",
+    "outcome": "Down",
+    "duration": "15m",
+    "entry_ts": 1797906868.190951,
+    "exit_ts": 1797906871.717583,
+    "hold_s": 3.5266318321228027,
+    "shares": 12.5,
+    "entry_price": 0.12,
+    "exit_price": 0.13,
+    "fees": 0.13668750000000002,
+    "pnl": -0.011687499999999892,
+    "return_pct": -0.7791666666666596,
+    "exit_reason": "latency_capture",
+    "entry_reason": "latency_momentum:move binance -6.3bps",
+    "entry_fair": 0.2649100886485831,
+    "entry_edge": 0.13567345196954395,
+    "direction": -1,
+    "latency_pnl": -0.26168749999999996,
+    "momentum_pnl": 0.25000000000000006,
+    "hour_utc": 2,
+    "vol_regime": "high",
+    "leader": "binance",
+    "confirmations": 4,
+    "tau_entry": 632.1090488433838,
+    "momentum_score": -0.601,
+    "order_id": 363,
+    "liquidity": "taker"
+   },
+   {
+    "strategy": "latency_momentum",
+    "slug": "btc-updown-15m-1797906600",
+    "outcome": "Down",
+    "duration": "15m",
+    "entry_ts": 1797906885.9723797,
+    "exit_ts": 1797906886.2749112,
+    "hold_s": 0.30253148078918457,
+    "shares": 12.5,
+    "entry_price": 0.19,
+    "exit_price": 0.18,
+    "fees": 0.1884375,
+    "pnl": -0.31343750000000015,
+    "return_pct": -13.197368421052637,
+    "exit_reason": "latency_capture_partial",
+    "entry_reason": "latency_momentum:move kraken -6.1bps",
+    "entry_fair": 0.9914821318117072,
+    "entry_edge": 0.7782921318117071,
+    "direction": -1,
+    "latency_pnl": -0.31343750000000015,
+    "momentum_pnl": 0.0,
+    "hour_utc": 2,
+    "vol_regime": "high",
+    "leader": "kraken",
+    "confirmations": 5,
+    "tau_entry": 614.327620267868,
+    "momentum_score": -0.558,
+    "order_id": 365,
+    "liquidity": "taker"
+   },
+   {
+    "strategy": "latency_momentum",
+    "slug": "btc-updown-15m-1797906600",
+    "outcome": "Down",
+    "duration": "15m",
+    "entry_ts": 1797906885.9723797,
+    "exit_ts": 1797906888.1501474,
+    "hold_s": 2.177767753601074,
+    "shares": 12.5,
+    "entry_price": 0.19,
+    "exit_price": 0.18,
+    "fees": 0.1884375,
+    "pnl": -0.31343750000000015,
+    "return_pct": -13.197368421052637,
+    "exit_reason": "latency_capture",
+    "entry_reason": "latency_momentum:move kraken -6.1bps",
+    "entry_fair": 0.9914821318117072,
+    "entry_edge": 0.7782921318117071,
+    "direction": -1,
+    "latency_pnl": -0.31343750000000015,
+    "momentum_pnl": 0.0,
+    "hour_utc": 2,
+    "vol_regime": "high",
+    "leader": "kraken",
+    "confirmations": 5,
+    "tau_entry": 614.327620267868,
+    "momentum_score": -0.558,
+    "order_id": 366,
     "liquidity": "taker"
    }
   ],
@@ -9061,14 +9270,492 @@
    [
     1797906540.9383578,
     515.57585035
+   ],
+   [
+    1797906546.0329967,
+    515.57585035
+   ],
+   [
+    1797906551.1318157,
+    515.57585035
+   ],
+   [
+    1797906556.2285259,
+    515.57585035
+   ],
+   [
+    1797906561.2456546,
+    515.57585035
+   ],
+   [
+    1797906566.3419323,
+    515.57585035
+   ],
+   [
+    1797906571.4257963,
+    515.57585035
+   ],
+   [
+    1797906576.4259512,
+    515.57585035
+   ],
+   [
+    1797906581.5155306,
+    515.57585035
+   ],
+   [
+    1797906586.5326908,
+    515.57585035
+   ],
+   [
+    1797906591.631857,
+    515.57585035
+   ],
+   [
+    1797906596.7031524,
+    515.57585035
+   ],
+   [
+    1797906601.7949195,
+    515.57585035
+   ],
+   [
+    1797906606.8021362,
+    515.57585035
+   ],
+   [
+    1797906611.8939228,
+    515.57585035
+   ],
+   [
+    1797906616.965589,
+    515.57585035
+   ],
+   [
+    1797906621.9982817,
+    515.57585035
+   ],
+   [
+    1797906627.0600793,
+    515.57585035
+   ],
+   [
+    1797906632.145093,
+    515.57585035
+   ],
+   [
+    1797906637.1998205,
+    515.57585035
+   ],
+   [
+    1797906642.2195206,
+    515.57585035
+   ],
+   [
+    1797906647.2734323,
+    515.57585035
+   ],
+   [
+    1797906652.319059,
+    515.57585035
+   ],
+   [
+    1797906657.384569,
+    515.57585035
+   ],
+   [
+    1797906662.415997,
+    515.57585035
+   ],
+   [
+    1797906667.515973,
+    515.57585035
+   ],
+   [
+    1797906672.5435555,
+    515.57585035
+   ],
+   [
+    1797906677.6130726,
+    515.57585035
+   ],
+   [
+    1797906682.6733975,
+    515.57585035
+   ],
+   [
+    1797906687.684355,
+    515.57585035
+   ],
+   [
+    1797906692.775648,
+    515.57585035
+   ],
+   [
+    1797906697.7886972,
+    515.57585035
+   ],
+   [
+    1797906702.8288403,
+    515.57585035
+   ],
+   [
+    1797906707.9158623,
+    515.57585035
+   ],
+   [
+    1797906712.9445548,
+    515.55085035
+   ],
+   [
+    1797906717.9939954,
+    515.55085035
+   ],
+   [
+    1797906723.0235121,
+    515.55085035
+   ],
+   [
+    1797906728.0508926,
+    515.55085035
+   ],
+   [
+    1797906733.096085,
+    515.55085035
+   ],
+   [
+    1797906738.114309,
+    515.55085035
+   ],
+   [
+    1797906743.2128143,
+    515.55085035
+   ],
+   [
+    1797906748.2279768,
+    515.55085035
+   ],
+   [
+    1797906753.2789915,
+    515.55085035
+   ],
+   [
+    1797906758.3497128,
+    515.55085035
+   ],
+   [
+    1797906763.3831341,
+    515.55085035
+   ],
+   [
+    1797906768.3982003,
+    515.55085035
+   ],
+   [
+    1797906773.408629,
+    515.55085035
+   ],
+   [
+    1797906778.4709818,
+    515.55085035
+   ],
+   [
+    1797906783.5214765,
+    515.55085035
+   ],
+   [
+    1797906788.559354,
+    515.55085035
+   ],
+   [
+    1797906793.5780473,
+    515.55085035
+   ],
+   [
+    1797906798.6048415,
+    516.51623035
+   ],
+   [
+    1797906803.684012,
+    516.51623035
+   ],
+   [
+    1797906808.726418,
+    516.51623035
+   ],
+   [
+    1797906813.7380054,
+    516.51623035
+   ],
+   [
+    1797906818.7942247,
+    516.51623035
+   ],
+   [
+    1797906823.8486538,
+    516.51623035
+   ],
+   [
+    1797906828.8849232,
+    516.51623035
+   ],
+   [
+    1797906833.9064112,
+    516.51623035
+   ],
+   [
+    1797906838.9691632,
+    516.51623035
+   ],
+   [
+    1797906843.9785852,
+    516.51623035
+   ],
+   [
+    1797906849.0054994,
+    516.1537303499999
+   ],
+   [
+    1797906854.081717,
+    515.77173035
+   ],
+   [
+    1797906859.1738844,
+    515.77173035
+   ],
+   [
+    1797906864.233376,
+    515.77173035
+   ],
+   [
+    1797906869.2809968,
+    515.4535428500001
+   ],
+   [
+    1797906874.3121145,
+    515.5078553500001
+   ],
+   [
+    1797906879.3942327,
+    515.5078553500001
+   ],
+   [
+    1797906884.4186604,
+    515.5078553500001
+   ],
+   [
+    1797906889.4818876,
+    514.8809803500001
+   ],
+   [
+    1797906894.5013711,
+    514.8809803500001
+   ],
+   [
+    1797906899.516084,
+    514.8809803500001
+   ],
+   [
+    1797906904.5797274,
+    514.8809803500001
+   ],
+   [
+    1797906909.5843449,
+    514.8809803500001
+   ],
+   [
+    1797906914.5846648,
+    514.8809803500001
+   ],
+   [
+    1797906919.6663923,
+    514.8809803500001
+   ],
+   [
+    1797906924.707668,
+    514.8809803500001
+   ],
+   [
+    1797906929.7687829,
+    514.8809803500001
+   ],
+   [
+    1797906934.8245435,
+    514.8809803500001
+   ],
+   [
+    1797906939.8271396,
+    514.8809803500001
+   ],
+   [
+    1797906944.8318465,
+    514.8809803500001
+   ],
+   [
+    1797906949.8596761,
+    514.8809803500001
+   ],
+   [
+    1797906954.9143414,
+    514.8809803500001
+   ],
+   [
+    1797906959.973801,
+    514.8809803500001
+   ],
+   [
+    1797906964.9809287,
+    514.8809803500001
+   ],
+   [
+    1797906970.022232,
+    514.8809803500001
+   ],
+   [
+    1797906975.0242076,
+    514.8809803500001
+   ],
+   [
+    1797906980.0482109,
+    514.8809803500001
+   ],
+   [
+    1797906985.1249044,
+    514.8809803500001
+   ],
+   [
+    1797906990.202633,
+    514.8809803500001
+   ],
+   [
+    1797906995.2204692,
+    514.8809803500001
+   ],
+   [
+    1797907000.240594,
+    514.8809803500001
+   ],
+   [
+    1797907005.2916267,
+    514.8809803500001
+   ],
+   [
+    1797907010.3120883,
+    514.8809803500001
+   ],
+   [
+    1797907015.3258755,
+    514.8809803500001
+   ],
+   [
+    1797907020.3346133,
+    514.8809803500001
+   ],
+   [
+    1797907025.336613,
+    514.8809803500001
+   ],
+   [
+    1797907030.3951762,
+    514.8809803500001
+   ],
+   [
+    1797907035.4335463,
+    514.8809803500001
+   ],
+   [
+    1797907040.499343,
+    514.8809803500001
+   ],
+   [
+    1797907045.5082347,
+    514.8809803500001
+   ],
+   [
+    1797907050.5383484,
+    514.8809803500001
+   ],
+   [
+    1797907055.609332,
+    514.8809803500001
+   ],
+   [
+    1797907060.6900344,
+    514.8809803500001
+   ],
+   [
+    1797907065.7024212,
+    514.8809803500001
+   ],
+   [
+    1797907070.7770503,
+    514.8809803500001
+   ],
+   [
+    1797907075.7861671,
+    514.8809803500001
+   ],
+   [
+    1797907080.8844912,
+    514.8809803500001
+   ],
+   [
+    1797907085.9369998,
+    514.8809803500001
+   ],
+   [
+    1797907090.9964328,
+    514.8809803500001
+   ],
+   [
+    1797907096.0412376,
+    514.8809803500001
+   ],
+   [
+    1797907101.1272945,
+    514.8809803500001
+   ],
+   [
+    1797907106.2053337,
+    514.8809803500001
+   ],
+   [
+    1797907111.2300425,
+    514.8809803500001
+   ],
+   [
+    1797907116.266389,
+    514.8809803500001
+   ],
+   [
+    1797907121.3455245,
+    514.8809803500001
+   ],
+   [
+    1797907126.3699493,
+    514.8809803500001
+   ],
+   [
+    1797907131.4313707,
+    514.8809803500001
+   ],
+   [
+    1797907136.5286052,
+    514.8809803500001
+   ],
+   [
+    1797907141.580369,
+    514.8809803500001
+   ],
+   [
+    1797907146.61529,
+    514.8809803500001
    ]
   ],
-  "peak_equity": 515.70005035,
+  "peak_equity": 516.75134315,
   "day": "2026-12-22",
   "day_start_equity": 500.8675217,
-  "marks": {
-   "806055947039142440463472411065608954524622056247097404550538621794906013697": 0.001
-  }
+  "marks": {}
  },
  "kill": {
   "tripped": false,
@@ -9078,17 +9765,17 @@
  },
  "signal_counts": {
   "no_prediction(reference/threshold missing)": 662,
-  "too_close_to_expiry": 1607,
-  "filter:momentum_too_weak": 72,
-  "entered": 24,
-  "filter:reversal_detected": 14,
-  "edge_below_costs_margin": 97,
+  "too_close_to_expiry": 1666,
+  "filter:momentum_too_weak": 86,
+  "entered": 28,
+  "filter:reversal_detected": 40,
+  "edge_below_costs_margin": 151,
   "risk:spread_too_wide": 5,
   "risk:insufficient_liquidity": 3,
-  "book_lagging_server": 282,
-  "price_above_max": 229,
+  "book_lagging_server": 403,
+  "price_above_max": 277,
   "no_book": 64,
-  "late_without_live_chainlink": 872,
+  "late_without_live_chainlink": 875,
   "no_liquidity": 52
  },
  "missed": 0,
@@ -17875,12 +18562,394 @@
    },
    "done_ts": 1797906433.3422685,
    "reject_reason": "no_liquidity_within_limit"
+  },
+  {
+   "strategy": "latency_momentum",
+   "slug": "btc-updown-15m-1797906600",
+   "token": "892734971788806448834081796104797167338290377000060133072859776372795506688",
+   "outcome": "Up",
+   "side": "buy",
+   "otype": "market",
+   "shares": 24.44,
+   "limit_price": 0.7000000000000001,
+   "created_ts": 1797906795.004545,
+   "arrive_ts": 1797906795.304545,
+   "expire_ts": null,
+   "decision_price": 0.68,
+   "reason": "latency_momentum:move bybit +9.1bps",
+   "id": 355,
+   "status": "filled",
+   "filled": 24.44,
+   "avg_price": 0.68,
+   "fees": 0.2659072,
+   "fills": [
+    [
+     1797906795.304545,
+     24.44,
+     0.68,
+     0.2659072,
+     "taker"
+    ]
+   ],
+   "meta": {
+    "duration": "15m",
+    "reserved": 0.0,
+    "reserved_per_share": 0.7105000000000002
+   },
+   "done_ts": null,
+   "reject_reason": null
+  },
+  {
+   "strategy": "latency_momentum",
+   "slug": "btc-updown-15m-1797906600",
+   "token": "892734971788806448834081796104797167338290377000060133072859776372795506688",
+   "outcome": "Up",
+   "side": "sell",
+   "otype": "market",
+   "shares": 24.44,
+   "limit_price": 0.69,
+   "created_ts": 1797906797.3181489,
+   "arrive_ts": 1797906797.6181488,
+   "expire_ts": null,
+   "decision_price": 0.74,
+   "reason": "momentum_deterioration",
+   "id": 357,
+   "status": "filled",
+   "filled": 24.44,
+   "avg_price": 0.74,
+   "fees": 0.23511280000000007,
+   "fills": [
+    [
+     1797906797.6181488,
+     24.44,
+     0.74,
+     0.23511280000000007,
+     "taker"
+    ]
+   ],
+   "meta": {
+    "duration": "15m"
+   },
+   "done_ts": null,
+   "reject_reason": null
+  },
+  {
+   "strategy": "latency_momentum",
+   "slug": "btc-updown-15m-1797906600",
+   "token": "892734971788806448834081796104797167338290377000060133072859776372795506688",
+   "outcome": "Up",
+   "side": "buy",
+   "otype": "market",
+   "shares": 25.0,
+   "limit_price": 0.91,
+   "created_ts": 1797906848.5766866,
+   "arrive_ts": 1797906848.8766866,
+   "expire_ts": null,
+   "decision_price": 0.89,
+   "reason": "latency_momentum:move bybit +6.4bps",
+   "id": 358,
+   "status": "filled",
+   "filled": 25.0,
+   "avg_price": 0.9,
+   "fees": 0.11249999999999998,
+   "fills": [
+    [
+     1797906848.8766866,
+     25.0,
+     0.9,
+     0.11249999999999998,
+     "taker"
+    ]
+   ],
+   "meta": {
+    "duration": "15m",
+    "reserved": 0.0,
+    "reserved_per_share": 0.914095
+   },
+   "done_ts": null,
+   "reject_reason": null
+  },
+  {
+   "strategy": "latency_momentum",
+   "slug": "btc-updown-15m-1797906600",
+   "token": "892734971788806448834081796104797167338290377000060133072859776372795506688",
+   "outcome": "Up",
+   "side": "sell",
+   "otype": "market",
+   "shares": 12.5,
+   "limit_price": 0.84,
+   "created_ts": 1797906848.9053314,
+   "arrive_ts": 1797906849.2053313,
+   "expire_ts": null,
+   "decision_price": 0.89,
+   "reason": "latency_capture_partial",
+   "id": 359,
+   "status": "filled",
+   "filled": 12.5,
+   "avg_price": 0.88,
+   "fees": 0.066,
+   "fills": [
+    [
+     1797906849.2053313,
+     12.5,
+     0.88,
+     0.066,
+     "taker"
+    ]
+   ],
+   "meta": {
+    "duration": "15m"
+   },
+   "done_ts": null,
+   "reject_reason": null
+  },
+  {
+   "strategy": "latency_momentum",
+   "slug": "btc-updown-15m-1797906600",
+   "token": "892734971788806448834081796104797167338290377000060133072859776372795506688",
+   "outcome": "Up",
+   "side": "sell",
+   "otype": "market",
+   "shares": 12.5,
+   "limit_price": 0.83,
+   "created_ts": 1797906849.3935378,
+   "arrive_ts": 1797906849.6935377,
+   "expire_ts": null,
+   "decision_price": 0.88,
+   "reason": "latency_capture",
+   "id": 360,
+   "status": "filled",
+   "filled": 12.5,
+   "avg_price": 0.88,
+   "fees": 0.066,
+   "fills": [
+    [
+     1797906849.6935377,
+     12.5,
+     0.88,
+     0.066,
+     "taker"
+    ]
+   ],
+   "meta": {
+    "duration": "15m"
+   },
+   "done_ts": null,
+   "reject_reason": null
+  },
+  {
+   "strategy": "latency_momentum",
+   "slug": "btc-updown-15m-1797906600",
+   "token": "892734971788806448834081796104797167338290377000060133072859776372795506689",
+   "outcome": "Down",
+   "side": "buy",
+   "otype": "market",
+   "shares": 25.0,
+   "limit_price": 0.12000000000000001,
+   "created_ts": 1797906867.8909512,
+   "arrive_ts": 1797906868.190951,
+   "expire_ts": null,
+   "decision_price": 0.1,
+   "reason": "latency_momentum:move binance -6.3bps",
+   "id": 361,
+   "status": "filled",
+   "filled": 25.0,
+   "avg_price": 0.12,
+   "fees": 0.132,
+   "fills": [
+    [
+     1797906868.190951,
+     25.0,
+     0.12,
+     0.132,
+     "taker"
+    ]
+   ],
+   "meta": {
+    "duration": "15m",
+    "reserved": 0.0,
+    "reserved_per_share": 0.12528000000000003
+   },
+   "done_ts": null,
+   "reject_reason": null
+  },
+  {
+   "strategy": "latency_momentum",
+   "slug": "btc-updown-15m-1797906600",
+   "token": "892734971788806448834081796104797167338290377000060133072859776372795506689",
+   "outcome": "Down",
+   "side": "sell",
+   "otype": "market",
+   "shares": 12.5,
+   "limit_price": 0.06,
+   "created_ts": 1797906868.1914916,
+   "arrive_ts": 1797906868.4914916,
+   "expire_ts": null,
+   "decision_price": 0.11,
+   "reason": "latency_capture_partial",
+   "id": 362,
+   "status": "filled",
+   "filled": 12.5,
+   "avg_price": 0.11,
+   "fees": 0.0611875,
+   "fills": [
+    [
+     1797906868.4914916,
+     12.5,
+     0.11,
+     0.0611875,
+     "taker"
+    ]
+   ],
+   "meta": {
+    "duration": "15m"
+   },
+   "done_ts": null,
+   "reject_reason": null
+  },
+  {
+   "strategy": "latency_momentum",
+   "slug": "btc-updown-15m-1797906600",
+   "token": "892734971788806448834081796104797167338290377000060133072859776372795506689",
+   "outcome": "Down",
+   "side": "sell",
+   "otype": "market",
+   "shares": 12.5,
+   "limit_price": 0.09000000000000001,
+   "created_ts": 1797906871.417583,
+   "arrive_ts": 1797906871.717583,
+   "expire_ts": null,
+   "decision_price": 0.14,
+   "reason": "latency_capture",
+   "id": 363,
+   "status": "filled",
+   "filled": 12.5,
+   "avg_price": 0.13,
+   "fees": 0.0706875,
+   "fills": [
+    [
+     1797906871.717583,
+     12.5,
+     0.13,
+     0.0706875,
+     "taker"
+    ]
+   ],
+   "meta": {
+    "duration": "15m"
+   },
+   "done_ts": null,
+   "reject_reason": null
+  },
+  {
+   "strategy": "latency_momentum",
+   "slug": "btc-updown-15m-1797906600",
+   "token": "892734971788806448834081796104797167338290377000060133072859776372795506689",
+   "outcome": "Down",
+   "side": "buy",
+   "otype": "market",
+   "shares": 25.0,
+   "limit_price": 0.21,
+   "created_ts": 1797906885.6723797,
+   "arrive_ts": 1797906885.9723797,
+   "expire_ts": null,
+   "decision_price": 0.19,
+   "reason": "latency_momentum:move kraken -6.1bps",
+   "id": 364,
+   "status": "filled",
+   "filled": 25.0,
+   "avg_price": 0.19,
+   "fees": 0.19237500000000002,
+   "fills": [
+    [
+     1797906885.9723797,
+     25.0,
+     0.19,
+     0.19237500000000002,
+     "taker"
+    ]
+   ],
+   "meta": {
+    "duration": "15m",
+    "reserved": 0.0,
+    "reserved_per_share": 0.218295
+   },
+   "done_ts": null,
+   "reject_reason": null
+  },
+  {
+   "strategy": "latency_momentum",
+   "slug": "btc-updown-15m-1797906600",
+   "token": "892734971788806448834081796104797167338290377000060133072859776372795506689",
+   "outcome": "Down",
+   "side": "sell",
+   "otype": "market",
+   "shares": 12.5,
+   "limit_price": 0.13,
+   "created_ts": 1797906885.9749112,
+   "arrive_ts": 1797906886.2749112,
+   "expire_ts": null,
+   "decision_price": 0.18,
+   "reason": "latency_capture_partial",
+   "id": 365,
+   "status": "filled",
+   "filled": 12.5,
+   "avg_price": 0.18,
+   "fees": 0.09225,
+   "fills": [
+    [
+     1797906886.2749112,
+     12.5,
+     0.18,
+     0.09225,
+     "taker"
+    ]
+   ],
+   "meta": {
+    "duration": "15m"
+   },
+   "done_ts": null,
+   "reject_reason": null
+  },
+  {
+   "strategy": "latency_momentum",
+   "slug": "btc-updown-15m-1797906600",
+   "token": "892734971788806448834081796104797167338290377000060133072859776372795506689",
+   "outcome": "Down",
+   "side": "sell",
+   "otype": "market",
+   "shares": 12.5,
+   "limit_price": 0.13,
+   "created_ts": 1797906887.8501475,
+   "arrive_ts": 1797906888.1501474,
+   "expire_ts": null,
+   "decision_price": 0.18,
+   "reason": "latency_capture",
+   "id": 366,
+   "status": "filled",
+   "filled": 12.5,
+   "avg_price": 0.18,
+   "fees": 0.09225,
+   "fills": [
+    [
+     1797906888.1501474,
+     12.5,
+     0.18,
+     0.09225,
+     "taker"
+    ]
+   ],
+   "meta": {
+    "duration": "15m"
+   },
+   "done_ts": null,
+   "reject_reason": null
   }
  ],
  "rejections": {
   "spread_too_wide": 5,
   "insufficient_liquidity": 3
  },
- "saved_wall": 1797906544.4705853,
- "saved_at": 1797906544.4705863
+ "saved_wall": 1797907148.0966682,
+ "saved_at": 1797907148.0966697
 }
