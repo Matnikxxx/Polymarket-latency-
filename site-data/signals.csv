@@ -67,6 +67,10 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797970005.400827,pure_latency,btc-updown-5m-1797969900,1,okx,11.8,5,book_lagging_server,,,,,,
 1797970056.0054336,pure_latency,btc-updown-15m-1797969600,1,okx,6.85,5,book_lagging_server,,,,,,
 1797970056.0054336,pure_latency,btc-updown-5m-1797969900,1,okx,6.85,5,book_lagging_server,,,,,,
+1797970293.0226042,pure_latency,btc-updown-15m-1797969600,1,okx,6.15,4,price_above_max,0.9772504387142293,0.92,0.932142,0.025834173185075523,206.97739577293396,
+1797970293.0226042,pure_latency,btc-updown-5m-1797970200,1,okx,6.15,4,risk:insufficient_liquidity,0.7832104498480165,0.43,0.44799999999999995,0.28935605779317225,206.97739577293396,
+1797970293.0381234,pure_latency,btc-updown-5m-1797970200,1,okx,6.15,4,risk:spread_too_wide,0.7832198657062184,0.5,0.515,0.1922417903227508,206.96187663078308,
+1797970293.043259,pure_latency,btc-updown-5m-1797970200,1,okx,6.15,4,entered,0.7832229817698285,0.53,0.5458,0.19153862663995816,206.95674109458923,
 1797961437.1372774,latency_momentum,btc-updown-5m-1797961200,1,bybit,10.76,2,filter:reversal_detected,,,,,,0.065
 1797961437.1372774,latency_momentum,btc-updown-15m-1797960600,1,bybit,10.76,2,filter:reversal_detected,,,,,,0.065
 1797961437.2377129,latency_momentum,btc-updown-5m-1797961200,1,okx,12.76,4,no_prediction(reference/threshold missing),,,,,,0.715
@@ -153,3 +157,7 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797970005.400827,latency_momentum,btc-updown-5m-1797969900,1,okx,11.8,5,book_lagging_server,,,,,,0.723
 1797970056.0054336,latency_momentum,btc-updown-15m-1797969600,1,okx,6.85,5,book_lagging_server,,,,,,0.571
 1797970056.0054336,latency_momentum,btc-updown-5m-1797969900,1,okx,6.85,5,book_lagging_server,,,,,,0.571
+1797970293.0226042,latency_momentum,btc-updown-15m-1797969600,1,okx,6.15,4,price_above_max,0.9772504387142293,0.92,0.932142,0.025834173185075523,206.97739577293396,0.604
+1797970293.0226042,latency_momentum,btc-updown-5m-1797970200,1,okx,6.15,4,risk:insufficient_liquidity,0.7832104498480165,0.43,0.44799999999999995,0.28935605779317225,206.97739577293396,0.604
+1797970293.0381234,latency_momentum,btc-updown-5m-1797970200,1,okx,6.15,4,risk:spread_too_wide,0.7832198657062184,0.5,0.515,0.1922417903227508,206.96187663078308,0.603
+1797970293.043259,latency_momentum,btc-updown-5m-1797970200,1,okx,6.15,4,entered,0.7832229817698285,0.53,0.5458,0.19153862663995816,206.95674109458923,0.603
