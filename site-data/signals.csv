@@ -26,6 +26,10 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797936826.522633,pure_latency,btc-updown-5m-1797936600,1,okx,9.18,4,entered,0.28943128118025047,0.12,0.127370667,0.13122020443812127,73.47736692428589,
 1797937628.9908335,pure_latency,btc-updown-15m-1797937200,1,bybit,8.68,3,entered,0.7843537045521962,0.51,0.51,0.2384015560168241,471.0091664791107,
 1797937628.9908335,pure_latency,btc-updown-5m-1797937500,1,bybit,8.68,3,entered,0.7747558612667259,0.37,0.37900000000000006,0.3602624504317468,171.00916647911072,
+1797939520.2437463,pure_latency,btc-updown-15m-1797939000,1,okx,6.24,4,book_lagging_server,,,,,,
+1797939520.2437463,pure_latency,btc-updown-5m-1797939300,1,okx,6.24,4,book_lagging_server,,,,,,
+1797939580.144891,pure_latency,btc-updown-15m-1797939000,1,okx,6.28,4,entered,0.7716435632576449,0.49,0.494,0.24133487453061042,319.85510897636414,
+1797939580.144891,pure_latency,btc-updown-5m-1797939300,1,okx,6.28,4,too_close_to_expiry,,,,,,
 1797935924.5213046,latency_momentum,btc-updown-5m-1797935700,-1,okx,-10.19,2,no_prediction(reference/threshold missing),,,,,,-0.382
 1797935924.5213046,latency_momentum,btc-updown-15m-1797935400,-1,okx,-10.19,2,no_prediction(reference/threshold missing),,,,,,-0.382
 1797935926.5602047,latency_momentum,btc-updown-5m-1797935700,-1,binance,-7.95,3,no_prediction(reference/threshold missing),,,,,,-0.629
@@ -55,3 +59,7 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797936828.6037416,latency_momentum,btc-updown-5m-1797936600,1,coinbase,6.95,2,filter:momentum_too_weak,,,,,,-0.033
 1797937628.9908335,latency_momentum,btc-updown-15m-1797937200,1,bybit,8.68,3,entered,0.9998112456704511,0.51,0.51,0.4618212456704511,471.0091664791107,0.657
 1797937628.9908335,latency_momentum,btc-updown-5m-1797937500,1,bybit,8.68,3,entered,0.9983122021890831,0.37,0.37900000000000006,0.5920492521890831,171.00916647911072,0.657
+1797939520.2437463,latency_momentum,btc-updown-15m-1797939000,1,okx,6.24,4,book_lagging_server,,,,,,0.649
+1797939520.2437463,latency_momentum,btc-updown-5m-1797939300,1,okx,6.24,4,book_lagging_server,,,,,,0.649
+1797939580.144891,latency_momentum,btc-updown-15m-1797939000,1,okx,6.28,4,entered,0.7716435632576449,0.49,0.494,0.24133487453061042,319.85510897636414,0.578
+1797939580.144891,latency_momentum,btc-updown-5m-1797939300,1,okx,6.28,4,too_close_to_expiry,,,,,,0.578
