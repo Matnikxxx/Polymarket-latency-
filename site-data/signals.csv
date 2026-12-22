@@ -12,6 +12,8 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797962182.8110402,pure_latency,btc-updown-5m-1797962100,-1,okx,-7.73,5,price_above_max,0.8632182456249958,0.89,0.903,-0.06506492967725921,217.18895983695984,
 1797962414.3978343,pure_latency,btc-updown-15m-1797962400,1,binance,6.16,5,edge_below_costs_margin,0.570965500688911,0.6,0.6,-0.06828269419668755,885.6021656990051,
 1797962414.3978343,pure_latency,btc-updown-5m-1797962400,1,binance,6.16,5,edge_below_costs_margin,0.6267807830546581,0.7,0.7,-0.11041554859774425,285.6021656990051,
+1797963974.7496603,pure_latency,btc-updown-15m-1797963300,1,coinbase,6.11,4,no_liquidity,,,,,,
+1797963974.7496603,pure_latency,btc-updown-5m-1797963900,1,coinbase,6.11,4,edge_below_costs_margin,0.7638212626701004,0.81,0.81,-0.07789365439805734,225.25033974647522,
 1797961437.1372774,latency_momentum,btc-updown-5m-1797961200,1,bybit,10.76,2,filter:reversal_detected,,,,,,0.065
 1797961437.1372774,latency_momentum,btc-updown-15m-1797960600,1,bybit,10.76,2,filter:reversal_detected,,,,,,0.065
 1797961437.2377129,latency_momentum,btc-updown-5m-1797961200,1,okx,12.76,4,no_prediction(reference/threshold missing),,,,,,0.715
@@ -30,3 +32,5 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1797962414.3978343,latency_momentum,btc-updown-5m-1797962400,1,binance,6.16,5,edge_below_costs_margin,0.6267807830546581,0.7,0.7,-0.11041554859774425,285.6021656990051,0.653
 1797962414.6337314,latency_momentum,btc-updown-15m-1797962400,1,okx,6.37,5,entered,0.949782005628615,0.6,0.607174,0.31329751157178004,885.3662686347961,0.712
 1797962414.6337314,latency_momentum,btc-updown-5m-1797962400,1,okx,6.37,5,entered,0.8826664822788973,0.7,0.7,0.15198816411188262,285.36626863479614,0.712
+1797963974.7496603,latency_momentum,btc-updown-15m-1797963300,1,coinbase,6.11,4,no_liquidity,,,,,,0.695
+1797963974.7496603,latency_momentum,btc-updown-5m-1797963900,1,coinbase,6.11,4,edge_below_costs_margin,0.7638212626701004,0.81,0.81,-0.07789365439805734,225.25033974647522,0.695
