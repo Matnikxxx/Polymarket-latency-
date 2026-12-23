@@ -130,6 +130,24 @@ Now profit falls as order latency rises, which is what a real latency edge looks
 But the edge is small (+44 USD over 11.3 h on 500 USD, +12 USD on confirmed fills) and
 one tick of extra cost per fill removes it. **Still not shown to be a real edge.**
 
+### Pause after a reversal exit (`reversal_pause_s`, tested 2026-12-23, off by default)
+
+Rule: no new entries for 15 min after a `signal_reversal` exit. Found by dropping trades from the
+18 graded live sessions (in-sample): 782 to 477 trades, best +253 to +256 USD, 1c-worse case
+-82 to +57 USD. Pauses of 1 to 30 min all improved the 1c-worse case.
+
+Engine replay graded against real trades (`PAUSE_TEST`, run 51357769555; only the four newest full
+recordings still existed, and they are part of the same 18 sessions, so this is not out of sample):
+
+| | Trades | Best | Both legs confirmed | 1c worse per fill |
+|---|---|---|---|---|
+| No pause | 211 | +45.42 | 129 trades, +42.40 | -45.16 |
+| 15 min pause | 125 | +53.41 | 78 trades, +40.52 | +0.87 |
+
+The confirmed result is unchanged within noise; the gain is fewer trades and less exposure to worse
+fills. In the one choppy session the confirmed result fell from +5.67 to +1.09 USD while the
+1c-worse case improved from -44.08 to -13.31 USD.
+
 ## Mock-only (deterministic tests, no network)
 
 WebSocket reconnect after server drop, stale-feed timeout, URL failover, graceful stop
