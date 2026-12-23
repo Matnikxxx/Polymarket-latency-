@@ -23,6 +23,8 @@ def test_entries_and_exits_confirmed_only_by_real_trades_at_our_price(tmp_path):
     assert r["entry_confirmed_5s_pct"] == 50 and r["exit_confirmed_5s_pct"] == 50
     assert r["pnl_both_legs_confirmed_5s"] == {"trades": 1, "pnl": 1.0, "win_rate": 1.0}
     assert r["pnl_not_both_confirmed_5s"]["pnl"] == 2.0
+    assert [t["entry_ok_5s"] and t["exit_ok_5s"] for t in r["trades"]] == [True, False]
+    assert abs(r["pnl_1c_worse_per_fill"] - (3.0 - 0.01 * 25 * 2 * 2)) < 1e-9
     assert abs(r["book_lag_s_at_entry"]["median"] - 0.1) < 1e-6
 
 
@@ -38,3 +40,30 @@ def test_fill_check_cli_grades_replayed_trades(tmp_path, monkeypatch):
     main(["fill-check", "--last", "1", "--replay"])
     out = json.loads((tmp_path / "research" / "fill_check_replay.json").read_text())
     assert out["source"] == "replay" and out["trades_matched"] == out["trades_total"] > 0
+
+
+def test_reversal_pause_blocks_entries_only_after_a_reversal_exit():
+    from types import SimpleNamespace
+    from btcpm.strategies import pure_latency as pl, base_strategy as bs
+    from btcpm.config import load_settings
+    cfg = load_settings().strategies["pure_latency"].model_copy(update={"reversal_pause_s": 900})
+    seen = []
+
+    def entries(reason, now, pause=900):
+        s = pl.PureLatencyStrategy(cfg.model_copy(update={"reversal_pause_s": pause}))
+        acct = SimpleNamespace(positions={}, trades=[{"exit_reason": reason, "exit_ts": 1000.0}], mark_equity=lambda n: None)
+        risk = SimpleNamespace(check_account=lambda a, n: None, kill=SimpleNamespace(tripped=False))
+        s.bind(SimpleNamespace(active_markets=lambda: seen.append(now) or []), acct, None, risk)
+        seen.clear()
+        s.evaluate(now)
+        return len(seen)
+
+    move = SimpleNamespace(to_dict=dict, direction=1)
+    old, bs.detect_move = bs.detect_move, lambda e, p: (move, "ok")
+    try:
+        assert entries("signal_reversal", 1899) == 0
+        assert entries("signal_reversal", 1901) == 1
+        assert entries("profit_target", 1001) == 1
+        assert entries("signal_reversal", 1001, pause=0) == 1
+    finally:
+        bs.detect_move = old

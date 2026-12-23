@@ -52,6 +52,10 @@ class BaseStrategy:
         if move is None:
             return
         self.last_move = {"t": now, **move.to_dict()}
+        if self.p.reversal_pause_s and any(t["exit_reason"] == "signal_reversal" and now - t["exit_ts"] < self.p.reversal_pause_s
+                                           for t in acct.trades[-50:]):
+            self.signal_counts["reversal_pause"] = self.signal_counts.get("reversal_pause", 0) + 1
+            return
         ok, reason, drift, info = self.entry_filter(move)
         for m in e.active_markets():
             if m.resolution_source == "unknown":

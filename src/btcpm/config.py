@@ -136,6 +136,7 @@ class StrategyCfg(BaseModel):
     late_entry_s: float = Field(60.0, ge=0)         # inside this, enter only with a live Chainlink stream
     live_ref_max_age_s: float = Field(5.0, gt=0)
     max_book_lag_s: float = Field(1.0, gt=0)        # skip entries when our book trails Polymarket's server time
+    reversal_pause_s: float = Field(0.0, ge=0)      # no new entries this long after a signal_reversal exit (0 = off)
 
 
 class Settings(BaseModel):

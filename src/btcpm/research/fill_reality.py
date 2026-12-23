@@ -77,7 +77,9 @@ def analyze(trades: list[dict], session_dirs: list[Path], lag_sample_every: int 
         g = by_tok.get(t["token"], pd.DataFrame(columns=ev.columns))
         trd = g[g.kind == "trade"]
         prev = g[(g.recv_ts <= t["entry_ts"]) & g.ts.notna()]
-        row = {"pnl": t["pnl"], "exit_reason": t["exit_reason"], "entry_price": t["entry_price"],
+        legs = 1 if t["exit_reason"] == "official_resolution" else 2      # settlement has no exit fill
+        row = {"slug": t["slug"], "entry_ts": t["entry_ts"], "exit_ts": t["exit_ts"],
+               "pnl_1c_worse": t["pnl"] - 0.01 * t["shares"] * legs, "pnl": t["pnl"], "exit_reason": t["exit_reason"], "entry_price": t["entry_price"],
                "exit_price": t["exit_price"], "shares": t["shares"],
                "entry_book_lag_s": float(prev.recv_ts.iloc[-1] - prev.ts.iloc[-1]) if len(prev) else None}
         for w in WINDOWS:
@@ -110,6 +112,8 @@ def analyze(trades: list[dict], session_dirs: list[Path], lag_sample_every: int 
         "pnl_both_legs_confirmed_5s": {"trades": int(both.sum()), "pnl": float(r.pnl[both].sum()),
                                        "win_rate": float((r.pnl[both] > 0).mean()) if both.any() else None},
         "pnl_not_both_confirmed_5s": {"trades": int((~both).sum()), "pnl": float(r.pnl[~both].sum())},
+        "pnl_1c_worse_per_fill": float(r.pnl_1c_worse.sum()),
+        "trades": rows,
         "by_exit_reason": {k: {"trades": int(len(g)), "entry_ok_5s_pct": float(100 * g.entry_ok_5s.mean()),
                                "exit_ok_5s_pct": float(100 * g.exit_ok_5s.mean()), "pnl": float(g.pnl.sum())}
                            for k, g in r.groupby("exit_reason")},

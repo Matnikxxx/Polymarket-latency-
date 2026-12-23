@@ -130,6 +130,13 @@ def cmd_fill_check(settings, args) -> dict:
     from .backtesting.event_replay import list_sessions
     from .research.fill_reality import analyze
     sessions = list_sessions(settings.data_path / "recordings")[-args.last:]
+    if args.pick is not None:                 # 0 = newest; one session per parallel job
+        sessions = sessions[::-1][args.pick:args.pick + 1]
+        if not sessions:
+            print("no recorded session at this position")
+            return {}
+    if args.reversal_pause_s is not None:
+        settings.strategies[args.strategy].reversal_pause_s = args.reversal_pause_s
     if args.replay:      # grade trades the CURRENT config makes on the recordings
         from .backtesting.event_replay import replay_recording
         from .backtesting.portfolio_simulator import run_backtest
@@ -141,10 +148,11 @@ def cmd_fill_check(settings, args) -> dict:
     else:                # grade the live paper trades
         trades = json.loads((settings.data_path / "state" / f"{args.strategy}.json").read_text())["account"]["trades"]
     out = {"generated_at": time.time(), "strategy": args.strategy, "source": "replay" if args.replay else "live",
+           "reversal_pause_s": settings.strategies[args.strategy].reversal_pause_s,
            "sessions": [d.name for d in sessions], "net_profit": sum(t["pnl"] for t in trades),
            **analyze(trades, sessions)}
-    atomic_write_json(settings.data_path / "research" / ("fill_check_replay.json" if args.replay else "fill_check.json"), out)
-    print(json.dumps(out, indent=1, default=str))
+    atomic_write_json(settings.data_path / "research" / (args.out or ("fill_check_replay.json" if args.replay else "fill_check.json")), out)
+    print(json.dumps({k: v for k, v in out.items() if k != "trades"}, indent=1, default=str))
     return out
 
 
@@ -221,6 +229,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--last", type=int, default=2)
     p.add_argument("--strategy", default="pure_latency")
     p.add_argument("--replay", action="store_true", help="grade trades of a replay with the current config")
+    p.add_argument("--pick", type=int, default=None, help="only the Nth newest session (0 = newest)")
+    p.add_argument("--reversal-pause-s", type=float, default=None, help="with --replay: override the pause setting")
+    p.add_argument("--out", default=None, help="file under data/research/")
     p = sub.add_parser("report")
     p.add_argument("--out", default="site/data")
     args = ap.parse_args(argv)
