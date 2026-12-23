@@ -288,6 +288,11 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1798000743.9731295,pure_latency,btc-updown-5m-1798000500,-1,bybit,-8.56,2,late_without_live_chainlink,,,,,,
 1798000744.9248986,pure_latency,btc-updown-15m-1798000200,-1,bybit,-9.62,5,book_lagging_server,,,,,,
 1798000746.0063143,pure_latency,btc-updown-5m-1798000500,-1,okx,-9.58,3,late_without_live_chainlink,,,,,,
+1798002522.3063488,pure_latency,btc-updown-15m-1798002000,-1,bybit,-8.09,2,entered,0.8728941109106274,0.8,0.8,0.04434661180821873,377.6936511993408,
+1798002522.3063488,pure_latency,btc-updown-5m-1798002300,-1,bybit,-8.09,2,price_above_max,0.9898305969489963,0.99,0.99,-0.0071677023656331555,77.69365119934082,
+1798002522.5590918,pure_latency,btc-updown-5m-1798002300,-1,bybit,-12.36,5,no_liquidity,,,,,,
+1798002522.892745,pure_latency,btc-updown-5m-1798002300,-1,bybit,-12.36,5,no_book,,,,,,
+1798002524.960521,pure_latency,btc-updown-5m-1798002300,-1,kraken,-6.39,2,no_book,,,,,,
 1797989406.9817424,latency_momentum,btc-updown-5m-1797989400,1,bybit,6.2,3,no_prediction(reference/threshold missing),,,,,,0.534
 1797989406.9817424,latency_momentum,btc-updown-15m-1797989400,1,bybit,6.2,3,no_prediction(reference/threshold missing),,,,,,0.534
 1797989457.0815766,latency_momentum,btc-updown-5m-1797989400,1,bybit,6.27,5,no_prediction(reference/threshold missing),,,,,,0.716
