@@ -1,6 +1,4 @@
 ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,vwap,net_edge,tau,momentum_score
-1798036456.3000174,pure_latency,btc-updown-5m-1798036200,1,coinbase,7.73,4,late_without_live_chainlink,,,,,,
-1798036475.835391,pure_latency,btc-updown-15m-1798036200,-1,kraken,-6.98,5,price_above_max,0.9454057225226697,0.94,0.94,-0.01499496459453303,624.1646089553833,
 1798036475.835391,pure_latency,btc-updown-5m-1798036200,-1,kraken,-6.98,5,too_close_to_expiry,,,,,,
 1798036478.0036402,pure_latency,btc-updown-15m-1798036200,1,kraken,8.78,5,edge_below_costs_margin,0.0662953623154214,0.08,0.08,-0.03547965204712302,621.9963598251343,
 1798036478.0036402,pure_latency,btc-updown-5m-1798036200,1,kraken,8.78,5,too_close_to_expiry,,,,,,
@@ -299,6 +297,8 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1798042114.2802486,pure_latency,btc-updown-15m-1798041600,-1,bybit,-15.74,3,entered,0.28946671429198223,0.2,0.2,0.0561829275115329,385.7197513580322,
 1798042184.424776,pure_latency,btc-updown-15m-1798041600,1,okx,6.04,3,edge_below_costs_margin,0.5737018506544832,0.64,0.6414,-0.10642685320602199,315.5752239227295,
 1798042184.424776,pure_latency,btc-updown-5m-1798041900,1,okx,6.04,3,too_close_to_expiry,,,,,,
+1798042883.4705966,pure_latency,btc-updown-15m-1798042500,1,binance,6.02,5,edge_below_costs_margin,0.9240860670713781,0.88,0.884,0.016451316685581533,516.5294034481049,
+1798042883.4705966,pure_latency,btc-updown-5m-1798042800,1,binance,6.02,5,edge_below_costs_margin,0.8673011174462608,0.89,0.89,-0.04834837700987561,216.52940344810486,
 1798032777.7157845,latency_momentum,btc-updown-15m-1798032600,-1,bybit,-6.42,3,price_above_max,0.9245570857400525,0.95,0.95,-0.04630547830734319,722.2842154502869,-0.474
 1798032777.7157845,latency_momentum,btc-updown-5m-1798032600,-1,bybit,-6.42,3,no_liquidity,,,,,,-0.474
 1798032779.8174407,latency_momentum,btc-updown-15m-1798032600,-1,bybit,-6.19,5,price_above_max,0.974577076604011,0.96,0.96,-0.003581753314088456,720.1825592517853,-0.512
