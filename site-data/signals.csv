@@ -1,8 +1,4 @@
 ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,vwap,net_edge,tau,momentum_score
-1797989460.3342245,pure_latency,btc-updown-5m-1797989400,1,bybit,8.14,2,no_prediction(reference/threshold missing),,,,,,
-1797989460.3342245,pure_latency,btc-updown-15m-1797989400,1,bybit,8.14,2,no_prediction(reference/threshold missing),,,,,,
-1797989462.3632348,pure_latency,btc-updown-5m-1797989400,-1,bybit,-6.5,2,no_prediction(reference/threshold missing),,,,,,
-1797989462.3632348,pure_latency,btc-updown-15m-1797989400,-1,bybit,-6.5,2,no_prediction(reference/threshold missing),,,,,,
 1797989671.485426,pure_latency,btc-updown-5m-1797989400,-1,kraken,-6.25,5,too_close_to_expiry,,,,,,
 1797989671.485426,pure_latency,btc-updown-15m-1797989400,-1,kraken,-6.25,5,edge_below_costs_margin,0.6757865956872116,0.68,0.68,-0.041048357951623544,628.5145740509033,
 1797989783.450824,pure_latency,btc-updown-15m-1797989400,-1,bybit,-7.86,4,edge_below_costs_margin,0.8855273970611752,0.83,0.847648,0.01135392235061351,516.5491759777069,
@@ -299,6 +295,10 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1798004236.081084,pure_latency,btc-updown-5m-1798004100,1,bybit,6.65,3,entered,0.8702217032947607,0.65,0.65,0.18819990877428433,163.91891598701477,
 1798004942.6160576,pure_latency,btc-updown-15m-1798004700,-1,bybit,-7.3,2,edge_below_costs_margin,0.0691622557131999,0.17,0.17,-0.12611168619169322,657.3839423656464,
 1798004942.6160576,pure_latency,btc-updown-5m-1798004700,-1,bybit,-7.3,2,late_without_live_chainlink,,,,,,
+1798005323.9793637,pure_latency,btc-updown-15m-1798004700,1,bybit,6.62,2,book_lagging_server,,,,,,
+1798005323.9793637,pure_latency,btc-updown-5m-1798005300,1,bybit,6.62,2,book_lagging_server,,,,,,
+1798005325.9863086,pure_latency,btc-updown-15m-1798004700,1,okx,6.9,3,book_lagging_server,,,,,,
+1798005325.9863086,pure_latency,btc-updown-5m-1798005300,1,okx,6.9,3,book_lagging_server,,,,,,
 1797989406.9817424,latency_momentum,btc-updown-5m-1797989400,1,bybit,6.2,3,no_prediction(reference/threshold missing),,,,,,0.534
 1797989406.9817424,latency_momentum,btc-updown-15m-1797989400,1,bybit,6.2,3,no_prediction(reference/threshold missing),,,,,,0.534
 1797989457.0815766,latency_momentum,btc-updown-5m-1797989400,1,bybit,6.27,5,no_prediction(reference/threshold missing),,,,,,0.716
