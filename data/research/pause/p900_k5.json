@@ -1,0 +1,11 @@
+{
+ "generated_at": 1798036615.466622,
+ "strategy": "pure_latency",
+ "source": "replay",
+ "reversal_pause_s": 900.0,
+ "sessions": [
+  "20261213T230254Z-1aa5a2"
+ ],
+ "net_profit": 0,
+ "trades_matched": 0
+}
