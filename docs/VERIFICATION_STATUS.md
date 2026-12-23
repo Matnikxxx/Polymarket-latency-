@@ -130,7 +130,7 @@ Now profit falls as order latency rises, which is what a real latency edge looks
 But the edge is small (+44 USD over 11.3 h on 500 USD, +12 USD on confirmed fills) and
 one tick of extra cost per fill removes it. **Still not shown to be a real edge.**
 
-### Pause after a reversal exit (`reversal_pause_s`, tested 2026-12-23, off by default)
+### Pause after a reversal exit (`reversal_pause_s`, tested and enabled for `pure_latency` 2026-12-23)
 
 Rule: no new entries for 15 min after a `signal_reversal` exit. Found by dropping trades from the
 18 graded live sessions (in-sample): 782 to 477 trades, best +253 to +256 USD, 1c-worse case
