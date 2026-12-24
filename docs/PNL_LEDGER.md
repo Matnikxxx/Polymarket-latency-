@@ -34,6 +34,7 @@ real orders. Cases per session:
 | 2026-12-23 (2nd) live paper (340 min) | 49 | +23.85 | +8.10 | +1.97 | 820.78 / 657.19 / 423.04 |
 | 2026-12-23/24 live paper (340 min, pause on, quiet) | 5 | −0.25 | −0.62 | −2.63 | 820.53 / 656.57 / 420.41 |
 | 2026-12-24 live paper (340 min, pause on, quiet) | 10 | −0.55 | −0.58 | −5.41 | 819.98 / 655.99 / 415.00 |
+| 2026-12-24 (2nd) live paper (340 min, pause on) | 39 | −9.83 | −11.77 | −26.58 | 810.15 / 644.22 / 388.42 |
 
 Note 2026-12-15: entries confirmed by a real trade (21) lost 3.00 USD, win 38 %; unconfirmed
 entries (31) made +18.66 USD, win 90 %. The paper wins come mostly from prices nobody traded at.
@@ -91,3 +92,7 @@ Note 2026-12-23/24: first session with the pause, but no reversal exits, so the 
 
 Note 2026-12-24: quiet again (5.4 M price ticks). Both legs confirmed 8 trades −0.58 USD, win 75 %; two stop losses
 (−6.25 USD) erased the wins. The pause triggered once, at 08:31 UTC, and covered the rest of the session (about 14 min).
+
+Note 2026-12-24 (2nd): busy market (11.4 M price ticks), largest realistic loss so far. Confirmed entries (28) −12.88 USD,
+win 50 %. The pause triggered 8 times; 11 reversal exits still cost 14.01 USD and 4 edge-gone exits 10.20 USD.
+Pause sessions so far (3, 54 trades): best −10.62, realistic −12.97, worst −34.63 USD. No live support for the pause yet.
