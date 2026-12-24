@@ -148,6 +148,20 @@ The confirmed result is unchanged within noise; the gain is fewer trades and les
 fills. In the one choppy session the confirmed result fell from +5.67 to +1.09 USD while the
 1c-worse case improved from -44.08 to -13.31 USD.
 
+Out-of-sample replay (run 51677023300, 2026-12-24): the four recorded sessions after the ones used to choose the
+pause, each replayed with the pause off and on and graded against real trades (USD, off → on):
+
+| Session | Trades | Best | Realistic | Worst |
+|---|---|---|---|---|
+| 2026-12-23 (2nd) | 49 → 34 | +25.30 → +28.26 | +9.51 → +12.04 | +3.42 → +13.45 |
+| 2026-12-23/24 (quiet) | 5 → 5 | −0.25 → −0.25 | −0.62 → −0.62 | −2.63 → −2.63 |
+| 2026-12-24 (quiet) | 10 → 10 | −0.55 → −0.55 | −0.58 → −0.58 | −5.41 → −5.41 |
+| 2026-12-24 (2nd) | 54 → 38 | −15.10 → −9.51 | −14.89 → −11.78 | −39.33 → −26.27 |
+| Total | 118 → 87 | +9.40 → +17.95 | −6.58 → −0.94 | −43.95 → −20.86 |
+
+The pause reduced losses in both sessions where it changed trades. It did not make the realistic or worst case
+profitable. In 2026-12-24 (2nd) without the pause, the 3 % daily-loss limit stopped trading at 15:25 UTC.
+
 ## Mock-only (deterministic tests, no network)
 
 WebSocket reconnect after server drop, stale-feed timeout, URL failover, graceful stop

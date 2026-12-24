@@ -95,4 +95,5 @@ Note 2026-12-24: quiet again (5.4 M price ticks). Both legs confirmed 8 trades �
 
 Note 2026-12-24 (2nd): busy market (11.4 M price ticks), largest realistic loss so far. Confirmed entries (28) −12.88 USD,
 win 50 %. The pause triggered 8 times; 11 reversal exits still cost 14.01 USD and 4 edge-gone exits 10.20 USD.
-Pause sessions so far (3, 54 trades): best −10.62, realistic −12.97, worst −34.63 USD. No live support for the pause yet.
+Pause sessions so far (3, 54 trades): best −10.62, realistic −12.97, worst −34.63 USD. A later
+replay of the same recording without the pause lost more (−15.10 / −14.89 / −39.33); see VERIFICATION_STATUS.md.
