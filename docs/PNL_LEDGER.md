@@ -32,6 +32,7 @@ real orders. Cases per session:
 | 2026-12-22/23 live paper (340 min, choppy) | 99 | −2.35 | +4.62 | −45.96 | 791.47 / 642.54 / 432.57 |
 | 2026-12-23 live paper (340 min) | 40 | +5.46 | +6.55 | −11.50 | 796.93 / 649.09 / 421.07 |
 | 2026-12-23 (2nd) live paper (340 min) | 49 | +23.85 | +8.10 | +1.97 | 820.78 / 657.19 / 423.04 |
+| 2026-12-23/24 live paper (340 min, pause on, quiet) | 5 | −0.25 | −0.62 | −2.63 | 820.53 / 656.57 / 420.41 |
 
 Note 2026-12-15: entries confirmed by a real trade (21) lost 3.00 USD, win 38 %; unconfirmed
 entries (31) made +18.66 USD, win 90 %. The paper wins come mostly from prices nobody traded at.
@@ -83,3 +84,6 @@ The 11 unconfirmed entries made +20.00 USD, most of the best-case profit.
 
 **Rule change:** every session up to and including "2026-12-23 (2nd)" ran without the reversal pause.
 Later rows run with `reversal_pause_s: 900` on pure_latency (first one: run 51405406129). Compare them separately.
+
+Note 2026-12-23/24: first session with the pause, but no reversal exits, so the pause never triggered. Quiet market:
+4.7 M price ticks against 9.2 M the session before. All 5 entries confirmed; both legs confirmed 4 trades −0.62 USD.
