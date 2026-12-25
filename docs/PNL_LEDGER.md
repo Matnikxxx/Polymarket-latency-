@@ -35,6 +35,7 @@ real orders. Cases per session:
 | 2026-12-23/24 live paper (340 min, pause on, quiet) | 5 | −0.25 | −0.62 | −2.63 | 820.53 / 656.57 / 420.41 |
 | 2026-12-24 live paper (340 min, pause on, quiet) | 10 | −0.55 | −0.58 | −5.41 | 819.98 / 655.99 / 415.00 |
 | 2026-12-24 (2nd) live paper (340 min, pause on) | 39 | −9.83 | −11.77 | −26.58 | 810.15 / 644.22 / 388.42 |
+| 2026-12-25 live paper (340 min, pause on, stopped 09:16 UTC) | 11 | −15.37 | −13.92 | −19.60 | 794.78 / 630.30 / 368.82 |
 
 Note 2026-12-15: entries confirmed by a real trade (21) lost 3.00 USD, win 38 %; unconfirmed
 entries (31) made +18.66 USD, win 90 %. The paper wins come mostly from prices nobody traded at.
@@ -97,3 +98,7 @@ Note 2026-12-24 (2nd): busy market (11.4 M price ticks), largest realistic loss 
 win 50 %. The pause triggered 8 times; 11 reversal exits still cost 14.01 USD and 4 edge-gone exits 10.20 USD.
 Pause sessions so far (3, 54 trades): best −10.62, realistic −12.97, worst −34.63 USD. A later
 replay of the same recording without the pause lost more (−15.10 / −14.89 / −39.33); see VERIFICATION_STATUS.md.
+
+Note 2026-12-25: the 3 % daily-loss limit stopped trading at 09:16 UTC, 3 h 10 min into the session. Largest best-case and
+realistic loss so far; both legs confirmed 9 trades −13.92 USD, win 22 %. The pause triggered twice.
+Pause sessions so far (4, 65 trades): best −25.99, realistic −26.89, worst −54.23 USD. All four lost in every case.
