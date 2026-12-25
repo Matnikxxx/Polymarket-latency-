@@ -130,6 +130,22 @@ Now profit falls as order latency rises, which is what a real latency edge looks
 But the edge is small (+44 USD over 11.3 h on 500 USD, +12 USD on confirmed fills) and
 one tick of extra cost per fill removes it. **Still not shown to be a real edge.**
 
+### Recent losses compared with earlier sessions (2026-12-25)
+
+pure_latency live paper trades since 2026-12-15 16:00 UTC. The entry rules did not change; the reversal pause was added
+after 2026-12-23 18:07 UTC. "Filled" is the share of retained buy orders that found shares when they arrived.
+
+| Period | Sessions | Trades | Filled | Win | Average loss | Net per trade |
+|---|---|---|---|---|---|---|
+| 12-15 to 12-18 | 7 | 362 | 87 % | 65 % | −0.74 | +0.31 |
+| 12-19 to 12-23 | 12 | 469 | 60 % | 64 % | −1.04 | +0.35 |
+| 12-23 to 12-25 (pause on) | 4 | 65 | 36 % | 54 % | −1.85 | −0.40 |
+
+Results fell across most entry prices, both market lengths, all edge sizes and most hours, so a different mix of trades does
+not explain it. Resampling whole earlier sessions gave a 4-session best-case total this low in 0 of 20,000 draws (only 19
+source sessions; worst-case total: 15 %). The falling fill rate fits quotes being taken or pulled before our order
+arrives, leaving worse trades, but the cause is not proven: the last period is small and falls on a holiday.
+
 ### Pause after a reversal exit (`reversal_pause_s`, tested and enabled for `pure_latency` 2026-12-23)
 
 Rule: no new entries for 15 min after a `signal_reversal` exit. Found by dropping trades from the
