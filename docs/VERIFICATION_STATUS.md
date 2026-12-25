@@ -175,7 +175,11 @@ pause, each replayed with the pause off and on and graded against real trades (U
 | 2026-12-24 (2nd) | 54 → 38 | −15.10 → −9.51 | −14.89 → −11.78 | −39.33 → −26.27 |
 | Total | 118 → 87 | +9.40 → +17.95 | −6.58 → −0.94 | −43.95 → −20.86 |
 
-The pause reduced losses in both sessions where it changed trades. It did not make the realistic or worst case
+Added 2026-12-25 (run 51805122966), stopped by the daily-loss limit with the pause: trades 22 → 12, best −15.28 → −15.07,
+realistic −11.88 → −12.20, worst −25.78 → −19.76. The four losing sessions 12-23/24 to 12-25 total best −31.18 → −25.38,
+realistic −27.97 → −25.18, worst −73.15 → −54.07, so they lose with the old settings too.
+
+In the table above, the pause reduced losses in both sessions where it changed trades. It did not make the realistic or worst case
 profitable. In 2026-12-24 (2nd) without the pause, the 3 % daily-loss limit stopped trading at 15:25 UTC.
 
 ## Mock-only (deterministic tests, no network)
