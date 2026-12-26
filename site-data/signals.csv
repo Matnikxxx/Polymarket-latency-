@@ -75,6 +75,9 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1798290639.7684464,pure_latency,btc-updown-5m-1798290600,1,bybit,6.33,3,price_above_max,0.9316363103929827,0.92,0.92,-0.010228194384534015,260.2315535545349,
 1798290641.7975633,pure_latency,btc-updown-15m-1798290000,-1,bybit,-7.42,3,edge_below_costs_margin,0.005707356665066499,0.005,0.00684,-0.007967304054933502,258.20243668556213,
 1798290641.7975633,pure_latency,btc-updown-5m-1798290600,-1,bybit,-7.42,3,edge_below_costs_margin,0.12721359227638152,0.19,0.19,-0.09103292243444451,258.20243668556213,
+1798291981.94749,pure_latency,btc-updown-15m-1798291800,1,binance,6.56,2,price_above_max,0.895968120054373,0.91,0.91,-0.03778734234065733,718.0525100231171,
+1798291981.94749,pure_latency,btc-updown-5m-1798291800,1,binance,6.56,2,no_book,,,,,,
+1798291982.0426214,pure_latency,btc-updown-15m-1798291800,1,binance,6.53,3,edge_below_costs_margin,0.9191458195777134,0.9,0.9,-0.0040700195188130275,717.9573786258698,
 1798282279.5436003,latency_momentum,btc-updown-5m-1798282200,1,coinbase,11.91,2,no_prediction(reference/threshold missing),,,,,,0.693
 1798282279.5436003,latency_momentum,btc-updown-15m-1798281900,1,coinbase,11.91,2,no_prediction(reference/threshold missing),,,,,,0.693
 1798282281.3718126,latency_momentum,btc-updown-5m-1798282200,-1,okx,-6.39,2,filter:momentum_too_weak,,,,,,-0.159
@@ -157,3 +160,8 @@ ts,strategy,slug,direction,leader,leader_ret_bps,confirmations,outcome,fair,ask,
 1798290639.7684464,latency_momentum,btc-updown-5m-1798290600,1,bybit,6.33,3,price_above_max,0.9837885330323426,0.92,0.92,0.044311100267021855,260.2315535545349,0.717
 1798290641.7975633,latency_momentum,btc-updown-15m-1798290000,-1,bybit,-7.42,3,filter:reversal_detected,,,,,,-0.272
 1798290641.7975633,latency_momentum,btc-updown-5m-1798290600,-1,bybit,-7.42,3,filter:reversal_detected,,,,,,-0.272
+1798291981.94749,latency_momentum,btc-updown-15m-1798291800,1,binance,6.56,2,filter:momentum_too_weak,,,,,,0.076
+1798291981.94749,latency_momentum,btc-updown-5m-1798291800,1,binance,6.56,2,filter:momentum_too_weak,,,,,,0.076
+1798291982.030222,latency_momentum,btc-updown-15m-1798291800,1,binance,6.53,3,price_above_max,0.9191405636596367,0.91,0.91,-0.02367049573511745,717.9697780609131,0.347
+1798291982.030222,latency_momentum,btc-updown-5m-1798291800,1,binance,6.53,3,no_book,,,,,,0.347
+1798291982.0426214,latency_momentum,btc-updown-15m-1798291800,1,binance,6.53,3,edge_below_costs_margin,0.9191458195777134,0.9,0.9,-0.0040700195188130275,717.9573786258698,0.347
