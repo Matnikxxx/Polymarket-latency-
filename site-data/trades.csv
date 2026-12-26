@@ -1,1 +1,2 @@
-empty
+strategy,slug,outcome,duration,entry_ts,exit_ts,hold_s,shares,entry_price,exit_price,fees,pnl,return_pct,exit_reason,entry_reason,entry_fair,entry_edge,direction,latency_pnl,momentum_pnl,hour_utc,vol_regime,leader,confirmations,tau_entry,momentum_score,order_id,liquidity
+pure_latency,btc-updown-5m-1798284900,Up,5m,1798285081.3762832,1798285082.3512297,0.9749464988708496,23.54,0.56,0.6,0.5724928,0.36910719999999814,2.7999999999999856,profit_target,pure_latency:move binance +7.2bps,0.6290263071974553,0.03003869659490588,1,0.36910719999999814,0.0,11,mid,binance,5,118.92371678352356,,4,taker
