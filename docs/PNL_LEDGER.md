@@ -38,6 +38,7 @@ real orders. Cases per session:
 | 2026-12-25 live paper (340 min, pause on, stopped 09:16 UTC) | 11 | −15.37 | −13.92 | −19.60 | 794.78 / 630.30 / 368.82 |
 | 2026-12-25/26 live paper (340 min, pause on, quiet, check 1 of 5) | 10 | −0.24 | +0.79 | −4.34 | 794.54 / 631.09 / 364.48 |
 | 2026-12-26 live paper (340 min, pause on, quiet, check 2 of 5) | 7 | −1.15 | −0.27 | −4.55 | 793.39 / 630.82 / 359.93 |
+| 2026-12-26 (2nd) live paper (340 min, pause on, quiet, check 3 of 5) | 10 | −4.87 | −4.60 | −9.23 | 788.52 / 626.22 / 350.70 |
 
 Note 2026-12-15: entries confirmed by a real trade (21) lost 3.00 USD, win 38 %; unconfirmed
 entries (31) made +18.66 USD, win 90 %. The paper wins come mostly from prices nobody traded at.
@@ -112,3 +113,7 @@ entries confirmed, both legs confirmed 7 trades +0.79 USD. Quiet market (4.1 M p
 Note 2026-12-26: check 2 of 5. 7 of 12 buy orders filled (58 %), all 7 entries confirmed, both legs confirmed 6 trades
 −0.27 USD. One edge-gone exit (−4.01 USD) outweighed five wins (+3.73 USD). Quietest pause session (3.4 M price ticks);
 no reversal exits. Checks so far (2): realistic +0.52 USD, 16 of 41 orders filled (39 %).
+
+Note 2026-12-26 (2nd): check 3 of 5. 9 of 13 buy orders filled (69 %); both legs confirmed 7 trades −4.60 USD, win 43 %.
+Quietest pause session (2.9 M price ticks); the pause triggered twice. Checks so far (3): realistic −4.08 USD, 25 of 54
+orders filled (46 %).
