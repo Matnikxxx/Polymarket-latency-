@@ -146,6 +146,11 @@ not explain it. Resampling whole earlier sessions gave a 4-session best-case tot
 source sessions; worst-case total: 15 %). The falling fill rate fits quotes being taken or pulled before our order
 arrives, leaving worse trades, but the cause is not proven: the last period is small and falls on a holiday.
 
+Possible outside cause (added 2026-12-28, from search summaries; docs.polymarket.com is not reachable from here): Polymarket
+launched a new matching engine (NEX) on 2026-12-14 and announced a cut of the crypto taker delay from 150 ms to 100 ms for
+2026-12-18, 15:00-16:00 UTC. Our simulated fill rate was 89 % before 12-18, 89 % in the session right after that window, 60 %
+from 12-19 to 12-23 and 41 % since. The timing is close but not exact, and profit held until 12-23, so this is a lead, not proof.
+
 ### Pause after a reversal exit (`reversal_pause_s`, tested and enabled for `pure_latency` 2026-12-23)
 
 Rule: no new entries for 15 min after a `signal_reversal` exit. Found by dropping trades from the
