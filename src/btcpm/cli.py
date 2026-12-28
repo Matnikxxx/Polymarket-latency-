@@ -159,6 +159,15 @@ def cmd_fill_check(settings, args) -> dict:
     return out
 
 
+def cmd_slow_study(settings, args) -> None:
+    import asyncio
+
+    from .research.slow_study import collect
+    out = asyncio.run(collect(args.month))
+    atomic_write_json(settings.data_path / "research" / "slow" / f"{args.month}.json", out)
+    print(args.month, "markets", len(out["markets"]), "failed", out["failed"])
+
+
 def cmd_hold_study(settings, args) -> dict:
     from .backtesting.event_replay import list_sessions, replay_recording
     from .research.hold_study import observe, summarize
@@ -250,6 +259,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--reversal-pause-s", type=float, default=None, help="with --replay: override the pause setting")
     p.add_argument("--order-latency-ms", type=float, default=None, help="with --replay: override the order delay")
     p.add_argument("--out", default=None, help="file under data/research/")
+    p = sub.add_parser("slow-study")
+    p.add_argument("--month", required=True, help="YYYY-MM of the scheduled end")
     p = sub.add_parser("hold-study")
     p.add_argument("--pick", type=int, default=0, help="the Nth newest recorded session (0 = newest)")
     p.add_argument("--out", default=None, help="file under data/research/")
@@ -288,6 +299,8 @@ def main(argv: list[str] | None = None) -> int:
             print(c)
     elif args.cmd == "fill-check":
         cmd_fill_check(settings, args)
+    elif args.cmd == "slow-study":
+        cmd_slow_study(settings, args)
     elif args.cmd == "hold-study":
         cmd_hold_study(settings, args)
     elif args.cmd == "stress":

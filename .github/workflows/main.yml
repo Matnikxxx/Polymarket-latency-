@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "START / STOP / PAPER_TRADING / RESEARCH / BACKTEST / DATA_COLLECTION / STRESS_TEST / FILL_CHECK / PAUSE_TEST / HOLD_TEST / SPEED_TEST"
+        description: "START / STOP / PAPER_TRADING / RESEARCH / BACKTEST / DATA_COLLECTION / STRESS_TEST / FILL_CHECK / PAUSE_TEST / HOLD_TEST / SPEED_TEST / SLOW_TEST"
         type: choice
-        options: [START, STOP, PAPER_TRADING, RESEARCH, BACKTEST, DATA_COLLECTION, STRESS_TEST, FILL_CHECK, PAUSE_TEST, HOLD_TEST, SPEED_TEST]
+        options: [START, STOP, PAPER_TRADING, RESEARCH, BACKTEST, DATA_COLLECTION, STRESS_TEST, FILL_CHECK, PAUSE_TEST, HOLD_TEST, SPEED_TEST, SLOW_TEST]
         default: START
       duration_minutes: {description: "Session length (1-340 min; START/PAPER_TRADING)", type: number, default: 60}
       strategies: {description: "Strategies", type: string, default: "pure_latency,latency_momentum"}
@@ -142,6 +142,30 @@ jobs:
         if: always()
         run: mkdir -p data/state && bash scripts/persist_state.sh "speed test ${{ matrix.latency }}ms session ${{ matrix.session }}"
 
+  slow:
+    # slow-market study from public history: one job per month of scheduled end, max 8 at once to go easy on the public API
+    if: inputs.action == 'SLOW_TEST'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency: {group: "btcpm-slow-${{ matrix.month }}", cancel-in-progress: true}
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: {month: ["2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"]}
+    env: {BTCPM_DATA_DIR: data, PYTHONUNBUFFERED: "1"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: Install
+        run: pip install -e .
+      - name: Collect markets and price history
+        env: {MONTH: "${{ matrix.month }}"}
+        run: btcpm slow-study --month "$MONTH"
+      - name: Persist result to paper-state branch
+        run: mkdir -p data/state && bash scripts/persist_state.sh "slow test ${{ matrix.month }}"
+
   hold:
     # buy-and-hold study, one job per recorded session: parallel, each well inside the 6 h job limit
     if: inputs.action == 'HOLD_TEST'
@@ -173,7 +197,7 @@ jobs:
         run: mkdir -p data/state && bash scripts/persist_state.sh "hold test session ${{ matrix.session }}"
 
   session:
-    if: inputs.action != 'STOP' && inputs.action != 'STRESS_TEST' && inputs.action != 'PAUSE_TEST' && inputs.action != 'HOLD_TEST' && inputs.action != 'SPEED_TEST'
+    if: inputs.action != 'STOP' && inputs.action != 'STRESS_TEST' && inputs.action != 'PAUSE_TEST' && inputs.action != 'HOLD_TEST' && inputs.action != 'SPEED_TEST' && inputs.action != 'SLOW_TEST'
     runs-on: ubuntu-latest
     timeout-minutes: 355            # GitHub-hosted job limit is 360 min: leave time to persist
     concurrency:

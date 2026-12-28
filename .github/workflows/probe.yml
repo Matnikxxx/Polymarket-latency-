@@ -14,7 +14,7 @@ jobs:
           def get(base, **p):
               for i in range(5):
                   try:
-                      r=u.Request(base+"?"+q.urlencode(p),headers={"User-Agent":"research-client"}); return json.load(u.urlopen(r,timeout=30))
+                      r=u.Request(base+"?"+q.urlencode(p),headers={"User-Agent":"research-client","Accept":"*/*"}); return json.load(u.urlopen(r,timeout=30))
                   except Exception as e:
                       err=e; time.sleep(2**i)
               raise err
