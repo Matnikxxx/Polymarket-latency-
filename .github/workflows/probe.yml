@@ -11,13 +11,14 @@ jobs:
           cat > scan.py <<'PY'
           import json, time, urllib.request as u, urllib.parse as q
           from collections import defaultdict
+          import httpx
+          C=httpx.Client(timeout=30)
           def get(base, **p):
-              for i in range(5):
-                  try:
-                      r=u.Request(base+"?"+q.urlencode(p),headers={"User-Agent":"research-client","Accept":"*/*"}); return json.load(u.urlopen(r,timeout=30))
-                  except Exception as e:
-                      err=e; time.sleep(2**i)
-              raise err
+              for i in range(4):
+                  r=C.get(base,params=p)
+                  if r.status_code==200: return r.json()
+                  print(r.status_code,str(r.url)[:160],r.text[:300]); time.sleep(2**i)
+              raise SystemExit("stopped")
           G="https://gamma-api.polymarket.com/events/keyset"; ev=[]; cur=None
           for _ in range(80):
               p=dict(limit=100,closed="false"); 
@@ -49,4 +50,4 @@ jobs:
           for m in sorted(b,key=f,reverse=True)[:15]: print(f(m),m["question"][:60],"min",m["rewards_min_size"],"spread",m["rewards_max_spread"],"comp",m.get("market_competitiveness"),"vol24",m.get("volume_24hr"),[t.get("price") for t in m.get("tokens",[])])
           for m in sorted([m for m in b if m["rewards_min_size"]<=50],key=lambda m:float(m.get("market_competitiveness") or 9e9)/f(m))[:15]: print("easy",f(m),m["question"][:60],"min",m["rewards_min_size"],"comp",m.get("market_competitiveness"),"vol24",m.get("volume_24hr"),"spr",m.get("spread"))
           PY
-          python3 scan.py
+          pip install -q httpx --break-system-packages; python3 -u scan.py
