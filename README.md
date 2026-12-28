@@ -32,6 +32,7 @@ Live paper sessions of `pure_latency` stopped after 27 sessions. The edge did no
 "Realistic" counts only trades that real Polymarket trades confirm; "worst" prices every fill 1 cent worse. The worst case
 lost money even in the good period. The cause of the change is not proven. See the
 [P&L ledger](docs/PNL_LEDGER.md) and [verification status](docs/VERIFICATION_STATUS.md).
+Saved for a retest as [1st polymarket latency](docs/saved_ideas/1st-polymarket-latency/README.md).
 
 ## What runs where
 

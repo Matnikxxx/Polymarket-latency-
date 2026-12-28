@@ -1,0 +1,110 @@
+mode: paper            # the only supported mode. Live trading is not implemented.
+data_dir: data
+log_level: INFO
+
+polymarket:
+  gamma_url: https://gamma-api.polymarket.com
+  clob_url: https://clob.polymarket.com
+  market_ws_url: wss://ws-subscriptions-clob.polymarket.com/ws/market
+  rtds_ws_url: wss://ws-live-data.polymarket.com
+  durations: [5m, 15m, 1h]           # BTC Up/Down market families to discover
+  discovery_interval_s: 20
+  lookahead_windows: 1               # also pre-load the next window's market
+  # Taker fee: fee = shares * rate * (p * (1 - p)) ** exponent  (docs.polymarket.com/trading/fees)
+  fees:
+    5m: {rate: 0.05, exponent: 1.0}
+    15m: {rate: 0.05, exponent: 1.0}
+    1h: {rate: 0.07, exponent: 1.0}  # conservative: verify per market via /fee-rate
+  tick_size: 0.01
+  min_order_shares: 5
+
+chainlink:
+  rtds_symbol: btc/usd
+  # Settlement averaging window (seconds) used by the predictor when market rules
+  # describe a time-weighted price. Parsed from the market description when possible.
+  default_twap_seconds: {5m: 0, 15m: 0, 1h: 0}
+  onchain_check: false               # optional Ethereum aggregator cross-check
+  # Polymarket moved the RTDS price topics (incl. Chainlink BTC/USD) to PolyBolt
+  # (wss://ws-live-v2.polymarket.com/ws), which requires CLOB API credentials. Those are
+  # trading-account keys, so this paper-only system does not use them. Without the
+  # stream, the Chainlink-vs-exchange basis is anchored on each market's official
+  # price-to-beat (reference labelled "reconstructed").
+  rtds_enabled: false
+  # PolyBolt live Chainlink stream. Enabled only if env POLYBOLT_WALLET_KEY is set (GitHub
+  # Secret holding the private key of a dedicated, UNFUNDED wallet). The key is used once
+  # to derive CLOB API credentials that authenticate the read-only price socket.
+  # Nothing here places, signs or cancels orders. Symbols are tried in order on bad_filter.
+  polybolt_enabled: true
+  polybolt_ws_url: wss://ws-live-v2.polymarket.com/ws
+  polybolt_symbols: [btc/usd, btcusd, BTC/USD]
+  polybolt_provider: chainlink
+  anchor_basis_from_price_to_beat: true
+  max_anchor_age_s: 960
+
+engine:
+  eval_interval_ms: 100
+  vol_halflife_s: 120
+  vol_floor_bps_per_sqrt_s: 0.5
+  basis_halflife_s: 60
+  record_events: true
+
+paper:
+  order_latency_ms: 300              # simulated submit->match delay
+  slippage_buffer: 0.005             # extra per-share cost assumed in edge calc
+  limit_order_ttl_s: 10
+
+backtest:
+  approx_half_spread: 0.01           # approximate mode only (no historical book)
+  approx_max_fill_shares: 50
+  approx_extra_slippage: 0.005
+
+strategies:
+  pure_latency:
+    enabled: true
+    capital_fraction: 0.5
+    move_lookback_s: 2.0
+    move_threshold_bps: 6.0
+    confirm_threshold_bps: 3.0
+    min_confirmations: 2
+    min_time_to_expiry_s: 30
+    max_time_to_expiry_s: 900
+    entry_prob_min: 0.0
+    exit_reprice_buffer: 0.01        # exit when bid >= fair - buffer
+    profit_target: 0.04              # per-share
+    stop_loss: 0.10                  # per-share
+    reversal_bps: 4.0
+    max_hold_s: 60
+    expiry_exit_s: 20
+    max_entry_price: 0.90            # skip expensive outcomes: upside <= 0.10/share
+    min_net_edge: 0.03               # required edge after fees, exit spread, slippage
+    stop_grace_s: 5                  # first seconds: only a 2x stop fires (ignore noise)
+    late_entry_s: 60                 # inside last 60 s enter only with live Chainlink stream
+    max_book_lag_s: 1.0              # skip entries when our book trails Polymarket's server time
+    reversal_pause_s: 900            # no new entries for 15 min after a signal_reversal exit (0 = off)
+  latency_momentum:
+    enabled: true
+    capital_fraction: 0.5
+    move_lookback_s: 2.0
+    move_threshold_bps: 6.0
+    confirm_threshold_bps: 3.0
+    min_confirmations: 2
+    min_time_to_expiry_s: 45
+    max_time_to_expiry_s: 900
+    entry_prob_min: 0.0
+    momentum_min_score: 0.25
+    drift_shrink: 0.3                # fraction of momentum drift trusted in fair value
+    hold_score: 0.2                  # keep holding after repricing if score >= this
+    exit_score: 0.0                  # momentum deterioration exit
+    reversal_bps: 5.0
+    profit_target: 0.10
+    stop_loss: 0.10
+    trailing_stop: 0.03
+    partial_exit_fraction: 0.5       # fraction sold at latency capture
+    max_hold_s: 180
+    expiry_exit_s: 15
+    hold_to_settlement_prob: 0.97    # hold through expiry only if fair prob >= this
+    max_entry_price: 0.90            # skip expensive outcomes: upside <= 0.10/share
+    min_net_edge: 0.03               # required edge after fees, exit spread, slippage
+    stop_grace_s: 5                  # first seconds: only a 2x stop fires (ignore noise)
+    late_entry_s: 60                 # inside last 60 s enter only with live Chainlink stream
+    max_book_lag_s: 1.0              # skip entries when our book trails Polymarket's server time
