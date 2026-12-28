@@ -9,9 +9,13 @@ jobs:
       - name: Public docs and sample responses
         run: |
           g(){ echo "=== $1"; curl -sS -m 30 -w '\n[http %{http_code}]\n' "$1" | head -c "${2:-6000}"; echo; }
-          g https://docs.polymarket.com/api-reference/markets/get-a-tokens-price-history.md 14000
-          g https://docs.polymarket.com/llms.txt 30000 | grep -iE "keyset|list-markets|list-events|fees|price-history|rewards|===|http "
-          g https://docs.polymarket.com/api-reference/markets/list-markets-keyset-pagination.md 14000
-          g https://docs.polymarket.com/trading/fees.md 9000
-          g https://docs.polymarket.com/changelog/predictions.md 14000
-          g "https://gamma-api.polymarket.com/markets/keyset?limit=2&closed=true&order=volumeNum&ascending=false&end_date_min=2026-10-01T00:00:00Z&end_date_max=2026-12-01T00:00:00Z" 14000
+          g "https://docs.polymarket.com/concepts/positions-tokens.md" 9000
+          g "https://docs.polymarket.com/programs/liquidity-rewards.md" 9000
+          g "https://data-api.polymarket.com/v2/openapi.json" 400000 | tail -n +2 | head -n 1 | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); p=d['paths']['/v2/prices-history']['get']; print(json.dumps(p['parameters'])[:5000]); print(json.dumps({k:v for k,v in d['components']['schemas'].items() if 'rice' in k})[:4000])"
+          T=109876868437950584369987384406356259939519193117253465815665152916226511121427
+          g "https://data-api.polymarket.com/v2/prices-history?token_id=$T&interval=max&bucket_seconds=10800" 700
+          U="https://gamma-api.polymarket.com/markets/keyset?limit=100&closed=true&include_tag=true&volume_num_min=10000&end_date_min=2026-11-10T00:00:00Z&end_date_max=2026-11-11T00:00:00Z"
+          curl -sS -m 30 "$U" | python3 -c "
+          import sys,json
+          d=json.load(sys.stdin); M=d['markets']; print(len(M), bool(d.get('next_cursor')))
+          for m in M[:60]: print(m['question'][:60],'|',m.get('startDate','')[:10],m.get('endDate','')[:16],str(m.get('closedTime'))[:16],'|',round(m.get('volumeNum') or 0),m['outcomes'],m['outcomePrices'],'|',m.get('feesEnabled'),json.dumps(m.get('feeSchedule')),[t.get('slug') for t in (m.get('tags') or [])][:5], m.get('gameStartTime'), len(m.get('events') or []))"
