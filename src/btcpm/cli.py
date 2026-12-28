@@ -159,6 +159,23 @@ def cmd_fill_check(settings, args) -> dict:
     return out
 
 
+def cmd_maker_study(settings, args) -> None:
+    import asyncio
+    import gzip
+    import json
+    import time
+
+    from .research.maker_study import collect, grade
+    rec = asyncio.run(collect(args.minutes))
+    out = settings.data_path / "research" / "maker"
+    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(rec["start"]))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{stamp}.raw.json.gz").write_bytes(gzip.compress(json.dumps(rec).encode()))
+    res = grade(rec)
+    atomic_write_json(out / f"{stamp}.json", res)
+    print({k: round(v, 2) for k, v in res["0.5"].items() if k != "markets"}, "markets", len(res["0.5"]["markets"]))
+
+
 def cmd_slow_study(settings, args) -> None:
     import asyncio
 
@@ -259,6 +276,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--reversal-pause-s", type=float, default=None, help="with --replay: override the pause setting")
     p.add_argument("--order-latency-ms", type=float, default=None, help="with --replay: override the order delay")
     p.add_argument("--out", default=None, help="file under data/research/")
+    p = sub.add_parser("maker-study")
+    p.add_argument("--minutes", type=int, default=340)
     p = sub.add_parser("slow-study")
     p.add_argument("--month", required=True, help="YYYY-MM of the scheduled end")
     p = sub.add_parser("hold-study")
@@ -299,6 +318,8 @@ def main(argv: list[str] | None = None) -> int:
             print(c)
     elif args.cmd == "fill-check":
         cmd_fill_check(settings, args)
+    elif args.cmd == "maker-study":
+        cmd_maker_study(settings, args)
     elif args.cmd == "slow-study":
         cmd_slow_study(settings, args)
     elif args.cmd == "hold-study":
