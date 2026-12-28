@@ -156,6 +156,20 @@ def cmd_fill_check(settings, args) -> dict:
     return out
 
 
+def cmd_hold_study(settings, args) -> dict:
+    from .backtesting.event_replay import list_sessions, replay_recording
+    from .research.hold_study import observe, summarize
+    sessions = list_sessions(settings.data_path / "recordings")[::-1][args.pick:args.pick + 1]   # 0 = newest
+    if not sessions:
+        print("no recorded session at this position")
+        return {}
+    rows = observe(settings, replay_recording(sessions))
+    out = {"generated_at": time.time(), "session": sessions[0].name, "summary": summarize(rows), "rows": rows}
+    atomic_write_json(settings.data_path / "research" / (args.out or "hold_study.json"), out)
+    print(json.dumps(out["summary"], indent=1))
+    return out
+
+
 def cmd_research(settings, args) -> dict:
     from .backtesting.portfolio_simulator import run_backtest
     from .research.experiment_manager import ExperimentRegistry
@@ -232,6 +246,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--pick", type=int, default=None, help="only the Nth newest session (0 = newest)")
     p.add_argument("--reversal-pause-s", type=float, default=None, help="with --replay: override the pause setting")
     p.add_argument("--out", default=None, help="file under data/research/")
+    p = sub.add_parser("hold-study")
+    p.add_argument("--pick", type=int, default=0, help="the Nth newest recorded session (0 = newest)")
+    p.add_argument("--out", default=None, help="file under data/research/")
     p = sub.add_parser("report")
     p.add_argument("--out", default="site/data")
     args = ap.parse_args(argv)
@@ -267,6 +284,8 @@ def main(argv: list[str] | None = None) -> int:
             print(c)
     elif args.cmd == "fill-check":
         cmd_fill_check(settings, args)
+    elif args.cmd == "hold-study":
+        cmd_hold_study(settings, args)
     elif args.cmd == "stress":
         cmd_stress(settings, args)
     elif args.cmd == "backtest":

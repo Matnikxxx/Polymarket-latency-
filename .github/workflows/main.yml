@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "START / STOP / PAPER_TRADING / RESEARCH / BACKTEST / DATA_COLLECTION / STRESS_TEST / FILL_CHECK / PAUSE_TEST"
+        description: "START / STOP / PAPER_TRADING / RESEARCH / BACKTEST / DATA_COLLECTION / STRESS_TEST / FILL_CHECK / PAUSE_TEST / HOLD_TEST"
         type: choice
-        options: [START, STOP, PAPER_TRADING, RESEARCH, BACKTEST, DATA_COLLECTION, STRESS_TEST, FILL_CHECK, PAUSE_TEST]
+        options: [START, STOP, PAPER_TRADING, RESEARCH, BACKTEST, DATA_COLLECTION, STRESS_TEST, FILL_CHECK, PAUSE_TEST, HOLD_TEST]
         default: START
       duration_minutes: {description: "Session length (1-340 min; START/PAPER_TRADING)", type: number, default: 60}
       strategies: {description: "Strategies", type: string, default: "pure_latency,latency_momentum"}
@@ -112,8 +112,38 @@ jobs:
         if: always()
         run: mkdir -p data/state && bash scripts/persist_state.sh "pause test ${{ matrix.pause }}s session ${{ matrix.session }}"
 
+  hold:
+    # buy-and-hold study, one job per recorded session: parallel, each well inside the 6 h job limit
+    if: inputs.action == 'HOLD_TEST'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    concurrency: {group: "btcpm-hold-${{ matrix.session }}", cancel-in-progress: true}
+    strategy:
+      fail-fast: false
+      matrix: {session: [0, 1, 2, 3, 4, 5, 6, 7]}   # sessions beyond the cache exit cleanly
+    env: {BTCPM_DATA_DIR: data, PYTHONUNBUFFERED: "1"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: Install
+        run: pip install -e .
+      - name: Restore recordings cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data/recordings
+          key: btcpm-rec-${{ github.run_id }}
+          restore-keys: btcpm-rec-
+      - name: Observe model, prices and outcomes
+        env: {K: "${{ matrix.session }}"}
+        run: btcpm hold-study --pick "$K" --out "hold/k${K}.json"
+      - name: Persist result to paper-state branch
+        if: always()
+        run: mkdir -p data/state && bash scripts/persist_state.sh "hold test session ${{ matrix.session }}"
+
   session:
-    if: inputs.action != 'STOP' && inputs.action != 'STRESS_TEST' && inputs.action != 'PAUSE_TEST'
+    if: inputs.action != 'STOP' && inputs.action != 'STRESS_TEST' && inputs.action != 'PAUSE_TEST' && inputs.action != 'HOLD_TEST'
     runs-on: ubuntu-latest
     timeout-minutes: 355            # GitHub-hosted job limit is 360 min: leave time to persist
     concurrency:
