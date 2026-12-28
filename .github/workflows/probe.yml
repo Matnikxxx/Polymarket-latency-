@@ -6,16 +6,47 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Public docs and sample responses
+      - name: Live scan of public prices and rewards
         run: |
-          g(){ echo "=== $1"; curl -sS -m 30 -w '\n[http %{http_code}]\n' "$1" | head -c "${2:-6000}"; echo; }
-          g "https://docs.polymarket.com/concepts/positions-tokens.md" 9000
-          g "https://docs.polymarket.com/programs/liquidity-rewards.md" 9000
-          g "https://data-api.polymarket.com/v2/openapi.json" 400000 | tail -n +2 | head -n 1 | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); p=d['paths']['/v2/prices-history']['get']; print(json.dumps(p['parameters'])[:5000]); print(json.dumps({k:v for k,v in d['components']['schemas'].items() if 'rice' in k})[:4000])"
-          T=109876868437950584369987384406356259939519193117253465815665152916226511121427
-          g "https://data-api.polymarket.com/v2/prices-history?token_id=$T&interval=max&bucket_seconds=10800" 700
-          U="https://gamma-api.polymarket.com/markets/keyset?limit=100&closed=true&include_tag=true&volume_num_min=10000&end_date_min=2026-11-10T00:00:00Z&end_date_max=2026-11-11T00:00:00Z"
-          curl -sS -m 30 "$U" | python3 -c "
-          import sys,json
-          d=json.load(sys.stdin); M=d['markets']; print(len(M), bool(d.get('next_cursor')))
-          for m in M[:60]: print(m['question'][:60],'|',m.get('startDate','')[:10],m.get('endDate','')[:16],str(m.get('closedTime'))[:16],'|',round(m.get('volumeNum') or 0),m['outcomes'],m['outcomePrices'],'|',m.get('feesEnabled'),json.dumps(m.get('feeSchedule')),[t.get('slug') for t in (m.get('tags') or [])][:5], m.get('gameStartTime'), len(m.get('events') or []))"
+          cat > scan.py <<'PY'
+          import json, time, urllib.request as u, urllib.parse as q
+          from collections import defaultdict
+          def get(base, **p):
+              for i in range(5):
+                  try:
+                      r=u.Request(base+"?"+q.urlencode(p),headers={"User-Agent":"research-client"}); return json.load(u.urlopen(r,timeout=30))
+                  except Exception as e:
+                      err=e; time.sleep(2**i)
+              raise err
+          G="https://gamma-api.polymarket.com/events/keyset"; ev=[]; cur=None
+          for _ in range(80):
+              p=dict(limit=100,closed="false"); 
+              if cur: p["after_cursor"]=cur
+              d=get(G,**p); ev+=d["events"]; cur=d.get("next_cursor")
+              if not cur: break
+          print("open events",len(ev),"complete",not cur)
+          n=0; hits=[]
+          for e in ev:
+              M=[m for m in e.get("markets",[]) if m.get("active") and not m.get("closed") and m.get("acceptingOrders")]
+              if not e.get("negRisk") or len(M)<3: continue
+              n+=1; A=[float(m.get("bestAsk") or 1) for m in M]; B=[float(m.get("bestBid") or 0) for m in M]
+              fee=lambda P:sum(float((m.get("feeSchedule") or {}).get("rate",0))*x*(1-x) for m,x in zip(M,P))
+              allm=len(e.get("markets",[]))==len(M)
+              hits.append((sum(B)-1-fee(B),1-sum(A)-fee(A),e["title"][:60],len(M),allm,e.get("negRiskAugmented"),e.get("endDate","")[:10],round(float(e.get("liquidity") or 0))))
+          print("multi-outcome events",n)
+          print("SELL-ALL (buy every No) edge/set after fee >0:",sum(h[0]>0 for h in hits)); [print(h) for h in sorted(hits,reverse=True)[:12]]
+          print("BUY-ALL Yes edge/set after fee >0:",sum(h[1]>0 for h in hits)); [print(h) for h in sorted(hits,key=lambda h:-h[1])[:12]]
+          R="https://clob.polymarket.com/rewards/markets/multi"; rm=[]; cur=None
+          for _ in range(40):
+              p=dict(page_size=500,order_by="rate_per_day",position="DESC")
+              if cur: p["next_cursor"]=cur
+              d=get(R,**p); rm+=d["data"]; cur=d.get("next_cursor")
+              if not cur or cur=="LTE=" : break
+          f=lambda m:sum(float(c.get("rate_per_day") or 0) for c in m.get("rewards_config") or [])
+          print("reward markets",len(rm),"USD/day total",round(sum(map(f,rm))))
+          b=[m for m in rm if f(m)>0]; s=sorted(f(m) for m in b); print("paying",len(b),"median/day",s[len(s)//2] if s else None)
+          import collections; print(collections.Counter(m.get("rewards_min_size") for m in b).most_common(6),collections.Counter(m.get("rewards_max_spread") for m in b).most_common(5))
+          for m in sorted(b,key=f,reverse=True)[:15]: print(f(m),m["question"][:60],"min",m["rewards_min_size"],"spread",m["rewards_max_spread"],"comp",m.get("market_competitiveness"),"vol24",m.get("volume_24hr"),[t.get("price") for t in m.get("tokens",[])])
+          for m in sorted([m for m in b if m["rewards_min_size"]<=50],key=lambda m:float(m.get("market_competitiveness") or 9e9)/f(m))[:15]: print("easy",f(m),m["question"][:60],"min",m["rewards_min_size"],"comp",m.get("market_competitiveness"),"vol24",m.get("volume_24hr"),"spr",m.get("spread"))
+          PY
+          python3 scan.py
