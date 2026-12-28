@@ -210,3 +210,18 @@ result. Until Polymarket price history is available again, the only valid backte
 
 `RESEARCH` (walk-forward) needs many more recorded hours to be meaningful. Run
 `PAPER_TRADING` sessions over several days first.
+
+### Buy and hold to settlement (`HOLD_TEST`, run 52376620797, 2026-12-28): rejected
+
+Five recorded sessions (12-25 to 12-28), 443 markets, 1,787 observations at fixed times before expiry. Rule fixed before
+any result: buy 25 shares when model probability − ask − entry fee ≥ 0.03, once per market, hold to settlement.
+
+| Measure | Result |
+|---|---|
+| Brier score (lower is better) | model 0.170, Polymarket mid 0.143; difference +0.027 (95 % CI +0.016 to +0.039, 33 hourly blocks) |
+| Bets | 304; average price 0.50, model probability 0.61, actual win rate 0.50 |
+| Best / realistic / worst | −93.77 / −60.56 / −168.63 USD (best-case 95 % CI −403 to +222) |
+
+"Realistic" counts entries with a real trade at or below our price within 5 s. Polymarket's price predicts the result better
+than our model, and what the model calls an edge is mostly its own error. Limits: holiday period only, and the model has no live
+official Chainlink price (PolyBolt sent none in any session), so it works from an estimate.

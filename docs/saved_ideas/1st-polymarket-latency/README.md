@@ -22,4 +22,4 @@ changes letting faster traders take the quotes first. The fill rate began to fal
 2. Run 5 paper sessions of 340 minutes on normal weekdays, 1 % risk, no rule changes.
 3. Continue only if the 5 together are positive in the realistic case. Otherwise the edge is gone. Track the fill rate
    (89 % in the good period before 12-18, 41 % at the end) as a diagnostic, not as a pass condition.
-4. The `POLYBOLT_WALLET_KEY` secret is needed again if it was deleted.
+4. The `POLYBOLT_WALLET_KEY` secret is not needed: PolyBolt never sent a Chainlink price in any session.
