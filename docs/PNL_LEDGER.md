@@ -123,3 +123,6 @@ Note 2026-12-28: check 4 of 5, a Monday. The 3 % daily-loss limit stopped tradin
 15 of 16 entries confirmed, both legs confirmed 14 trades −15.99 USD, win 21 %. 14 of 25 buy orders filled (56 %).
 Checks so far (4): realistic −20.07 USD, 39 of 79 orders filled (49 %). All pause sessions (8, 108 trades): best −47.32,
 realistic −46.96, worst −93.93 USD.
+
+**Final (2026-12-28):** stopped after check 4 of 5. Check 5 needed more than +20.07 USD realistic to pass; 2 of 27 live
+sessions reached that. Final balances: best 773.45, realistic 610.23, worst 329.12 (from a notional 500).

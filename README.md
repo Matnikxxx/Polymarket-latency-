@@ -20,6 +20,19 @@ only from out-of-sample walk-forward results. See
 [docs/STRATEGY_PURE_LATENCY.md](docs/STRATEGY_PURE_LATENCY.md) and
 [docs/STRATEGY_LATENCY_MOMENTUM.md](docs/STRATEGY_LATENCY_MOMENTUM.md).
 
+## Result (stopped 2026-12-28)
+
+Live paper sessions of `pure_latency` stopped after 27 sessions. The edge did not hold up:
+
+| Net paper result, USD | Best | Realistic | Worst |
+|---|---|---|---|
+| 19 sessions, 2026-12-15 to 12-23 | +276.84 | +144.93 | −79.67 |
+| Last 8 sessions, 2026-12-23 to 12-28 | −47.33 | −46.96 | −93.92 |
+
+"Realistic" counts only trades that real Polymarket trades confirm; "worst" prices every fill 1 cent worse. The worst case
+lost money even in the good period. The cause of the change is not proven. See the
+[P&L ledger](docs/PNL_LEDGER.md) and [verification status](docs/VERIFICATION_STATUS.md).
+
 ## What runs where
 
 | Part | Where | Cost |
