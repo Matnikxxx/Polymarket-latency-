@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from btcpm.research.slow_study import _ts, bets, favourite, longshot_no, mondays, parse_market, snapshots, summarize
+from btcpm.research.slow_study import _ts, bets, fade_yes, favourite, longshot_no, mondays, parse_market, snapshots, summarize
 
 T = _ts("2026-11-02T12:00:00Z")  # a Monday
 RAW = {"id": "1", "question": "q", "outcomes": '["Yes", "No"]', "outcomePrices": '["0", "1"]', "closed": True,
@@ -39,5 +39,5 @@ def test_bets_and_costs():
     lost = bets([{**m, "yes": 1.0}], longshot_no)[0]
     assert lost["best"] < -10 + 1e-9
     assert bets([{**m, "yes": None}], longshot_no) == []
-    assert favourite(0.9) == "Yes" and favourite(0.5) is None
+    assert favourite(0.9) == "Yes" and favourite(0.5) is None and fade_yes(0.9) == "No"
     assert summarize([b, lost])["events"] == 1

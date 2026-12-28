@@ -3,6 +3,8 @@
 Universe: Yes/No markets listed at least 7 days before their scheduled end, sports games excluded.
 Decisions happen only on Mondays 12:00 UTC, so the time of the result never picks the entry time.
 Rules were fixed before any result was seen: longshot_no (primary), favourite (secondary).
+The first run kept only markets with a final volume of at least 50,000 USD. Upsets attract volume, so that filter favours
+surprises; the second run samples a quarter of all events from 1,000 USD and adds fade_yes, chosen from the first run.
 """
 from __future__ import annotations
 
@@ -16,7 +18,7 @@ import numpy as np
 from ..exchanges.base import RestError, get_json
 
 GAMMA, DATA = ["https://gamma-api.polymarket.com"], ["https://data-api.polymarket.com"]
-MIN_VOLUME, HORIZON_D, STALE_S, STAKE = 50_000, 60, 2 * 86400, 10.0
+MIN_VOLUME, SAMPLE, HORIZON_D, STALE_S, STAKE = 1_000, 4, 60, 2 * 86400, 10.0
 CATEGORIES = ("geopolitics", "sports", "crypto", "politics", "economy", "finance", "tech", "weather", "mentions",
               "pop-culture", "culture")
 
@@ -80,7 +82,7 @@ async def collect(month: str) -> dict:
                     r = await get_json(client, GAMMA, "/markets/keyset", q)
                 for raw in r["markets"]:
                     m = parse_market(raw)
-                    if m and m["end"] - m["start"] >= 7 * 86400:
+                    if m and int(m["event"]) % SAMPLE == 0 and m["end"] - m["start"] >= 7 * 86400:
                         found[m["id"]] = m
                 if not r.get("next_cursor"):
                     return
@@ -115,6 +117,10 @@ def longshot_no(p_yes: float) -> str | None:
 
 def favourite(p_yes: float) -> str | None:
     return "Yes" if 0.80 <= p_yes <= 0.95 else "No" if 0.05 <= p_yes <= 0.20 else None
+
+
+def fade_yes(p_yes: float) -> str | None:
+    return "No" if 0.80 <= p_yes <= 0.95 else None
 
 
 def bets(markets: list[dict], rule) -> list[dict]:
