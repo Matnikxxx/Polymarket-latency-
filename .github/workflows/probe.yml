@@ -35,8 +35,7 @@ jobs:
               allm=len(e.get("markets",[]))==len(M)
               hits.append((sum(B)-1-fee(B),1-sum(A)-fee(A),e["title"][:60],len(M),allm,e.get("negRiskAugmented"),e.get("endDate","")[:10],round(float(e.get("liquidity") or 0))))
           print("multi-outcome events",n)
-          print("SELL-ALL (buy every No) edge/set after fee >0:",sum(h[0]>0 for h in hits)); [print(h) for h in sorted(hits,reverse=True)[:12]]
-          print("BUY-ALL Yes edge/set after fee >0:",sum(h[1]>0 for h in hits)); [print(h) for h in sorted(hits,key=lambda h:-h[1])[:12]]
+          full=[h for h in hits if h[1]>0 and h[4] and not h[5]]; print("BUY-ALL, fixed full list only:",len(full)); [print(h) for h in sorted(full,key=lambda h:-h[1])[:10]]
           R="https://clob.polymarket.com/rewards/markets/multi"; rm=[]; cur=None
           for _ in range(40):
               p=dict(page_size=500,order_by="rate_per_day",position="DESC")
@@ -47,7 +46,14 @@ jobs:
           print("reward markets",len(rm),"USD/day total",round(sum(map(f,rm))))
           b=[m for m in rm if f(m)>0]; s=sorted(f(m) for m in b); print("paying",len(b),"median/day",s[len(s)//2] if s else None)
           import collections; print(collections.Counter(m.get("rewards_min_size") for m in b).most_common(6),collections.Counter(m.get("rewards_max_spread") for m in b).most_common(5))
-          for m in sorted(b,key=f,reverse=True)[:15]: print(f(m),m["question"][:60],"min",m["rewards_min_size"],"spread",m["rewards_max_spread"],"comp",m.get("market_competitiveness"),"vol24",m.get("volume_24hr"),[t.get("price") for t in m.get("tokens",[])])
-          for m in sorted([m for m in b if m["rewards_min_size"]<=50],key=lambda m:float(m.get("market_competitiveness") or 9e9)/f(m))[:15]: print("easy",f(m),m["question"][:60],"min",m["rewards_min_size"],"comp",m.get("market_competitiveness"),"vol24",m.get("volume_24hr"),"spr",m.get("spread"))
+          def side(m):
+              t=m["tokens"][0]["token_id"]; B=get("https://clob.polymarket.com/book",token_id=t); bids=[(float(x["price"]),float(x["size"])) for x in B["bids"]]; asks=[(float(x["price"]),float(x["size"])) for x in B["asks"]]
+              if not bids or not asks: return None
+              bb=max(x[0] for x in bids); ba=min(x[0] for x in asks); mid=(bb+ba)/2; v=m["rewards_max_spread"]/100
+              q=lambda L:sum(((v-abs(p-mid))/v)**2*z for p,z in L if abs(p-mid)<v and z>=m["rewards_min_size"])
+              return dict(bid=bb,ask=ba,score_bid=round(q(bids)),score_ask=round(q(asks)),usd_in_band=round(sum(p*z for p,z in bids if mid-p<v)+sum((1-p)*z for p,z in asks if p-mid<v)))
+          print("COMPETITION")
+          pick=sorted([m for m in b if m["rewards_min_size"]<=50 and f(m)>=20],key=lambda m:float(m.get("market_competitiveness") or 9e9)/f(m))[:45:3]+sorted(b,key=f,reverse=True)[:120:8]
+          for m in pick: print(f(m),m["question"][:55],"min",m["rewards_min_size"],"vol24",round(float(m.get("volume_24hr") or 0)),[(c.get("start_date"),c.get("end_date"),c.get("rate_per_day")) for c in m["rewards_config"]][:2],m.get("end_date"),side(m))
           PY
           pip install -q httpx --break-system-packages; python3 -u scan.py
