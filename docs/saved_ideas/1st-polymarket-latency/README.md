@@ -23,3 +23,5 @@ changes letting faster traders take the quotes first. The fill rate began to fal
 3. Continue only if the 5 together are positive in the realistic case. Otherwise the edge is gone. Track the fill rate
    (89 % in the good period before 12-18, 41 % at the end) as a diagnostic, not as a pass condition.
 4. The `POLYBOLT_WALLET_KEY` secret is not needed: PolyBolt never sent a Chainlink price in any session.
+5. Replay the new recordings with `SPEED_TEST`. On the losing sessions 12-25 to 12-28, a 100 ms order delay turned the
+   realistic result from −32.27 to +3.90 USD: speed matters, but that is only break-even.

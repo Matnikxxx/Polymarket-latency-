@@ -225,3 +225,17 @@ any result: buy 25 shares when model probability − ask − entry fee ≥ 0.03,
 "Realistic" counts entries with a real trade at or below our price within 5 s. Polymarket's price predicts the result better
 than our model, and what the model calls an edge is mostly its own error. Limits: holiday period only, and the model has no live
 official Chainlink price (PolyBolt sent none in any session), so it works from an estimate.
+
+### Shorter order delay for `pure_latency` (`SPEED_TEST`, run 52378245508, 2026-12-28)
+
+Replay of the five recorded sessions 12-25 to 12-28 with the live rules, graded against real trades (USD):
+
+| Order delay | Trades | Best | Realistic | Worst |
+|---|---|---|---|---|
+| 300 ms (as live) | 55 | −36.40 | −32.27 | −59.47 |
+| 100 ms | 113 | +10.28 | +3.90 | −32.87 |
+| 0 ms (unreachable) | 203 | +23.92 | −1.96 | −43.00 |
+
+Faster orders removed most of the loss, but the realistic case is only about break-even. Polymarket reportedly holds crypto
+taker orders for about 100 ms, so 100 ms in total is close to the best possible. Limits: five holiday sessions; market data
+arrives as late as it did on the GitHub runner, so the benefit of receiving prices sooner is not measured.
