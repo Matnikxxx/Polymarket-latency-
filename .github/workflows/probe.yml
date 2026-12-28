@@ -1,0 +1,17 @@
+name: Probe (temporary, read-only)
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Public docs and sample responses
+        run: |
+          g(){ echo "=== $1"; curl -sS -m 30 -w '\n[http %{http_code}]\n' "$1" | head -c "${2:-6000}"; echo; }
+          g https://docs.polymarket.com/api-reference/markets/get-a-tokens-price-history.md 14000
+          g https://docs.polymarket.com/llms.txt 30000 | grep -iE "keyset|list-markets|list-events|fees|price-history|rewards|===|http "
+          g https://docs.polymarket.com/api-reference/markets/list-markets-keyset-pagination.md 14000
+          g https://docs.polymarket.com/trading/fees.md 9000
+          g https://docs.polymarket.com/changelog/predictions.md 14000
+          g "https://gamma-api.polymarket.com/markets/keyset?limit=2&closed=true&order=volumeNum&ascending=false&end_date_min=2026-10-01T00:00:00Z&end_date_max=2026-12-01T00:00:00Z" 14000
