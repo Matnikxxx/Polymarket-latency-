@@ -1,0 +1,206 @@
+{
+ "generated_at": 1798490013.353321,
+ "strategy": "pure_latency",
+ "source": "replay",
+ "reversal_pause_s": 900.0,
+ "order_latency_ms": 100.0,
+ "sessions": [
+  "20261226T105059Z-d6f538"
+ ],
+ "net_profit": 3.7189523999999974,
+ "trades_matched": 7,
+ "trades_total": 7,
+ "book_events_scanned": 24748982,
+ "book_lag_s_all": {
+  "n": 495755,
+  "median": 0.041933298110961914,
+  "p90": 0.043466806411743164,
+  "p99": 0.08575057029724184
+ },
+ "book_lag_s_at_entry": {
+  "n": 7,
+  "median": 0.04181528091430664,
+  "p90": 0.04977378845214844,
+  "p99": 0.05943952560424804
+ },
+ "entry_confirmed_2s_pct": 85.71428571428571,
+ "entry_confirmed_5s_pct": 85.71428571428571,
+ "exit_confirmed_2s_pct": 71.42857142857143,
+ "exit_confirmed_5s_pct": 71.42857142857143,
+ "pnl_by_entry_confirmed_5s": {
+  "unconfirmed": {
+   "trades": 1,
+   "pnl": 1.1911965000000015,
+   "win_rate": 1.0
+  },
+  "confirmed": {
+   "trades": 6,
+   "pnl": 2.5277558999999963,
+   "win_rate": 0.6666666666666666
+  }
+ },
+ "pnl_by_exit_confirmed_5s": {
+  "unconfirmed": {
+   "trades": 2,
+   "pnl": 0.3118215000000014,
+   "win_rate": 0.5
+  },
+  "confirmed": {
+   "trades": 5,
+   "pnl": 3.407130899999996,
+   "win_rate": 0.8
+  }
+ },
+ "pnl_both_legs_confirmed_5s": {
+  "trades": 5,
+  "pnl": 3.407130899999996,
+  "win_rate": 0.8
+ },
+ "pnl_not_both_confirmed_5s": {
+  "trades": 2,
+  "pnl": 0.3118215000000014
+ },
+ "pnl_1c_worse_per_fill": 0.33735239999999767,
+ "trades": [
+  {
+   "slug": "btc-updown-5m-1798284900",
+   "entry_ts": 1798285081.1762831,
+   "exit_ts": 1798285082.1512296,
+   "pnl_1c_worse": 0.13617889999999855,
+   "pnl": 0.6069788999999985,
+   "exit_reason": "profit_target",
+   "entry_price": 0.56,
+   "exit_price": 0.61,
+   "shares": 23.54,
+   "entry_book_lag_s": 0.041150569915771484,
+   "entry_ok_2s": true,
+   "entry_vol_2s": 148.128574,
+   "exit_ok_2s": true,
+   "entry_ok_5s": true,
+   "entry_vol_5s": 148.128574,
+   "exit_ok_5s": true
+  },
+  {
+   "slug": "btc-updown-15m-1798286400",
+   "entry_ts": 1798287187.056,
+   "exit_ts": 1798287188.2321582,
+   "pnl_1c_worse": -4.734210900000001,
+   "pnl": -4.244810900000001,
+   "exit_reason": "edge_gone",
+   "entry_price": 0.91,
+   "exit_price": 0.75,
+   "shares": 24.47,
+   "entry_book_lag_s": 0.04111194610595703,
+   "entry_ok_2s": true,
+   "entry_vol_2s": 124.29979800000001,
+   "exit_ok_2s": true,
+   "entry_ok_5s": true,
+   "entry_vol_5s": 385.313223,
+   "exit_ok_5s": true
+  },
+  {
+   "slug": "btc-updown-15m-1798290000",
+   "entry_ts": 1798290082.048753,
+   "exit_ts": 1798290084.6444397,
+   "pnl_1c_worse": 0.7101965000000015,
+   "pnl": 1.1911965000000015,
+   "exit_reason": "profit_target",
+   "entry_price": 0.85,
+   "exit_price": 0.91,
+   "shares": 24.05,
+   "entry_book_lag_s": 0.04231619834899902,
+   "entry_ok_2s": false,
+   "entry_vol_2s": 0.0,
+   "exit_ok_2s": false,
+   "entry_ok_5s": false,
+   "entry_vol_5s": 0.0,
+   "exit_ok_5s": false
+  },
+  {
+   "slug": "btc-updown-5m-1798293300",
+   "entry_ts": 1798293318.1042838,
+   "exit_ts": 1798293323.9859426,
+   "pnl_1c_worse": 0.2370000000000001,
+   "pnl": 0.7370000000000001,
+   "exit_reason": "profit_target",
+   "entry_price": 0.1,
+   "exit_price": 0.14,
+   "shares": 25.0,
+   "entry_book_lag_s": 0.042613983154296875,
+   "entry_ok_2s": true,
+   "entry_vol_2s": 24.0,
+   "exit_ok_2s": true,
+   "entry_ok_5s": true,
+   "entry_vol_5s": 24.0,
+   "exit_ok_5s": true
+  },
+  {
+   "slug": "btc-updown-5m-1798293600",
+   "entry_ts": 1798293713.968584,
+   "exit_ts": 1798293739.4967208,
+   "pnl_1c_worse": -1.379375,
+   "pnl": -0.8793750000000001,
+   "exit_reason": "edge_gone",
+   "entry_price": 0.07,
+   "exit_price": 0.04,
+   "shares": 25.0,
+   "entry_book_lag_s": 0.04181528091430664,
+   "entry_ok_2s": true,
+   "entry_vol_2s": 299.573335,
+   "exit_ok_2s": false,
+   "entry_ok_5s": true,
+   "entry_vol_5s": 418.573335,
+   "exit_ok_5s": false
+  },
+  {
+   "slug": "btc-updown-5m-1798293900",
+   "entry_ts": 1798293940.2531435,
+   "exit_ts": 1798293951.8202841,
+   "pnl_1c_worse": 0.4497603999999987,
+   "pnl": 0.9209603999999987,
+   "exit_reason": "profit_target",
+   "entry_price": 0.67,
+   "exit_price": 0.73,
+   "shares": 23.56,
+   "entry_book_lag_s": 0.04181385040283203,
+   "entry_ok_2s": true,
+   "entry_vol_2s": 100.48647700000001,
+   "exit_ok_2s": true,
+   "entry_ok_5s": true,
+   "entry_vol_5s": 221.008929,
+   "exit_ok_5s": true
+  },
+  {
+   "slug": "btc-updown-5m-1798301700",
+   "entry_ts": 1798301788.268246,
+   "exit_ts": 1798301788.4422774,
+   "pnl_1c_worse": 4.9178025,
+   "pnl": 5.3870024999999995,
+   "exit_reason": "profit_target",
+   "entry_price": 0.55,
+   "exit_price": 0.8,
+   "shares": 23.46,
+   "entry_book_lag_s": 0.06051349639892578,
+   "entry_ok_2s": true,
+   "entry_vol_2s": 509.939999,
+   "exit_ok_2s": true,
+   "entry_ok_5s": true,
+   "entry_vol_5s": 509.939999,
+   "exit_ok_5s": true
+  }
+ ],
+ "by_exit_reason": {
+  "edge_gone": {
+   "trades": 2,
+   "entry_ok_5s_pct": 100.0,
+   "exit_ok_5s_pct": 50.0,
+   "pnl": -5.124185900000001
+  },
+  "profit_target": {
+   "trades": 5,
+   "entry_ok_5s_pct": 80.0,
+   "exit_ok_5s_pct": 80.0,
+   "pnl": 8.843138299999998
+  }
+ }
+}
