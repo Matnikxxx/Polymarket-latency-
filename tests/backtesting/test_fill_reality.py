@@ -40,6 +40,10 @@ def test_fill_check_cli_grades_replayed_trades(tmp_path, monkeypatch):
     main(["fill-check", "--last", "1", "--replay"])
     out = json.loads((tmp_path / "research" / "fill_check_replay.json").read_text())
     assert out["source"] == "replay" and out["trades_matched"] == out["trades_total"] > 0
+    main(["fill-check", "--last", "1", "--replay", "--order-latency-ms", "0"])
+    fast = json.loads((tmp_path / "research" / "fill_check_replay.json").read_text())
+    assert (out["order_latency_ms"], fast["order_latency_ms"]) == (300, 0)
+    assert abs(out["trades"][0]["entry_ts"] - fast["trades"][0]["entry_ts"] - 0.3) < 0.1
 
 
 def test_reversal_pause_blocks_entries_only_after_a_reversal_exit():

@@ -137,6 +137,8 @@ def cmd_fill_check(settings, args) -> dict:
             return {}
     if args.reversal_pause_s is not None:
         settings.strategies[args.strategy].reversal_pause_s = args.reversal_pause_s
+    if args.order_latency_ms is not None:
+        settings.paper.order_latency_ms = args.order_latency_ms
     if args.replay:      # grade trades the CURRENT config makes on the recordings
         from .backtesting.event_replay import replay_recording
         from .backtesting.portfolio_simulator import run_backtest
@@ -149,6 +151,7 @@ def cmd_fill_check(settings, args) -> dict:
         trades = json.loads((settings.data_path / "state" / f"{args.strategy}.json").read_text())["account"]["trades"]
     out = {"generated_at": time.time(), "strategy": args.strategy, "source": "replay" if args.replay else "live",
            "reversal_pause_s": settings.strategies[args.strategy].reversal_pause_s,
+           "order_latency_ms": settings.paper.order_latency_ms,
            "sessions": [d.name for d in sessions], "net_profit": sum(t["pnl"] for t in trades),
            **analyze(trades, sessions)}
     atomic_write_json(settings.data_path / "research" / (args.out or ("fill_check_replay.json" if args.replay else "fill_check.json")), out)
@@ -245,6 +248,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--replay", action="store_true", help="grade trades of a replay with the current config")
     p.add_argument("--pick", type=int, default=None, help="only the Nth newest session (0 = newest)")
     p.add_argument("--reversal-pause-s", type=float, default=None, help="with --replay: override the pause setting")
+    p.add_argument("--order-latency-ms", type=float, default=None, help="with --replay: override the order delay")
     p.add_argument("--out", default=None, help="file under data/research/")
     p = sub.add_parser("hold-study")
     p.add_argument("--pick", type=int, default=0, help="the Nth newest recorded session (0 = newest)")
