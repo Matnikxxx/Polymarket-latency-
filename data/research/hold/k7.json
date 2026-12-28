@@ -1,0 +1,59 @@
+{
+ "generated_at": 1798488881.0990844,
+ "session": "20261213T222816Z-1d1616",
+ "summary": {
+  "observations": 0
+ },
+ "rows": [
+  {
+   "slug": "btc-updown-5m-1797201000",
+   "duration": "5m",
+   "end_ts": 1797201300.0,
+   "tau": 180,
+   "p_up": 0.7870624092231904,
+   "up_mid": 0.985,
+   "threshold": "official",
+   "sigma": 0.00023382695224422422,
+   "lag": 0.06030392646789551,
+   "up_ask": 0.99,
+   "up_ask_fee": 0.0004950000000000005,
+   "down_ask": 0.02,
+   "down_ask_fee": 0.00098,
+   "up_fill": 25.0,
+   "up_px": 0.99,
+   "up_low_trade": 0.97,
+   "up_fee": 0.0004950000000000005,
+   "down_fill": 25.0,
+   "down_px": 0.02,
+   "down_low_trade": null,
+   "down_fee": 0.00098,
+   "fill_ts": 1797201120.3,
+   "outcome": null
+  },
+  {
+   "slug": "btc-updown-15m-1797201000",
+   "duration": "15m",
+   "end_ts": 1797201900.0,
+   "tau": 780,
+   "p_up": 0.6391292880370819,
+   "up_mid": 0.815,
+   "threshold": "official",
+   "sigma": 0.00023382695224422422,
+   "lag": 0.05960440635681152,
+   "up_ask": 0.82,
+   "up_ask_fee": 0.007380000000000002,
+   "down_ask": 0.19,
+   "down_ask_fee": 0.0076950000000000005,
+   "up_fill": 25.0,
+   "up_px": 0.82,
+   "up_low_trade": null,
+   "up_fee": 0.007380000000000002,
+   "down_fill": 25.0,
+   "down_px": 0.19,
+   "down_low_trade": 0.19,
+   "down_fee": 0.0076950000000000005,
+   "fill_ts": 1797201120.3,
+   "outcome": null
+  }
+ ]
+}
