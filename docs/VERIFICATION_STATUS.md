@@ -239,3 +239,27 @@ Replay of the five recorded sessions 12-25 to 12-28 with the live rules, graded 
 Faster orders removed most of the loss, but the realistic case is only about break-even. Polymarket reportedly holds crypto
 taker orders for about 100 ms, so 100 ms in total is close to the best possible. Limits: five holiday sessions; market data
 arrives as late as it did on the GitHub runner, so the benefit of receiving prices sooner is not measured.
+
+### Slow markets, buy and hold (`SLOW_TEST`, 2026-12-28): rejected at real trading costs
+
+Yes/No markets listed at least 7 days, sports games excluded, scheduled end 2025-01 to 2026-12, decisions on Mondays only,
+one 10 USD bet per market. Primary rule, fixed in advance: buy No when Yes costs 0.05-0.20.
+
+| Run | Bets | Result (USD) |
+|---|---|---|
+| 1 (52387282905), final volume >= 50,000 | 7,768 | realistic -2,625: biased, because upsets attract volume |
+| 2 (52388378350), a quarter of events, final volume >= 1,000 | 7,553 | best +1,433, realistic +1,147 (95 % CI +576 to +1,723), worst +316 |
+| 2 with buying cost measured on live books | 7,553 | **-740 (95 % CI -1,241 to -231)** |
+
+"Realistic" assumed a cost of 1 cent. On 406 open markets that match the rule, filling 10 USD cost 3.2 cents on average
+(median 2.1) above the history price; break-even is just under 2 cents. Betting only where the cost was low did not help (-0.3 %).
+The secondary rule (favourites) earned +1,024 at 1 cent and has the same cost problem. `fade_yes` lost -3,355.
+Limits: run 2 was designed after seeing run 1; live costs were measured on one evening; final volume is not known in advance.
+
+### Other ideas, one live scan on 2026-12-28
+
+- Buying every outcome of an event below 1 USD: 2,011 multi-outcome events (scan stopped at 8,000 events). Four fixed-list
+  events showed an edge after fees, at most 0.5 cents per set and mostly months from settlement. Other hits had incomplete
+  outcome lists, so they are not arbitrage. Buying every No: none.
+- Liquidity rewards: about 82,000 USD per day configured across 7,623 paying markets (first 20,000 listed), median 3 USD per day,
+  usual minimum 20 shares. Some books had almost no competing orders. Earnings are **not tested**: fills against us are the risk.
