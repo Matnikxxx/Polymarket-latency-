@@ -9,21 +9,25 @@ jobs:
       - run: |
           pip install -q httpx --break-system-packages
           cat > p.py <<'PY'
-          import httpx,json,re,collections
-          C=httpx.Client(timeout=30)
-          t=C.get("https://docs.polymarket.com/_llms/en/api-reference/predictions.txt").text
-          print("DOCS"); [print(l[:260]) for l in t.splitlines() if re.search("reward|rebate|earning|activity",l,re.I)]
-          o=C.get("https://data-api.polymarket.com/v2/openapi.json").json(); print("PATHS",list(o["paths"]))
-          a=o["paths"]["/v2/activity"]["get"]; print(json.dumps(a["parameters"])[:5000]); print(json.dumps({k:v for k,v in o["components"]["schemas"].items() if "ctivity" in k})[:5000])
+          import httpx,json,time
+          C=httpx.Client(timeout=30); D="https://data-api.polymarket.com"
+          print("OUT"); o=C.get(D+"/v2/openapi.json").json()
+          for p in ("/v2/user-pnl","/v2/user-stats","/v2/value"): 
+              g=o["paths"][p]["get"]; print(p,g["description"][:2500],json.dumps([(x["name"],x["description"][:500]) for x in g["parameters"]]))
+          for k in o["components"]["schemas"]:
+              if any(z in k for z in ("Pnl","UserStat")): print(k,json.dumps(o["components"]["schemas"][k])[:1800])
+          t=C.get("https://docs.polymarket.com/api-reference/data-api/overview.md").text
+          import re; [print("OV",l[:500]) for l in t.splitlines() if re.search("pnl|profit|reward",l,re.I)]
           R=C.get("https://clob.polymarket.com/rewards/markets/multi",params=dict(page_size=100,order_by="rate_per_day",position="DESC")).json()["data"]
-          conds=[m["condition_id"] for m in R if m["rewards_min_size"]<=50][:20]
-          d=C.get("https://data-api.polymarket.com/v2/trades",params=dict(condition=",".join(conds),taker_only="false",limit=1000)).json()["data"]
-          w=[x for x,_ in collections.Counter(x["proxy_wallet"] for x in d).most_common(25)]; print("trades",len(d),"wallets",len(set(x["proxy_wallet"] for x in d)))
-          for i,u in enumerate(w):
-              for ty in ("REWARD","MAKER_REBATE"):
-                  r=C.get("https://data-api.polymarket.com/v2/activity",params=dict(user=u,type=ty,limit=5)); j=r.json()
-                  if r.status_code!=200: print(ty,r.status_code,r.text[:300]); continue
-                  if j.get("data"): print(i,ty,[(x.get("timestamp"),x.get("usdc_size") or x.get("size") or x.get("amount"),x.get("condition_id")) for x in j["data"]]); 
-                  if j.get("data") and i<3: print({k:v for k,v in j["data"][0].items() if k not in("proxy_wallet","name","pseudonym","bio","profile_image")})
+          m=[x for x in R if x["rewards_min_size"]<=50 and x["created_at"]<"2026-12-01"][0]
+          d=C.get(D+"/v2/trades",params=dict(condition=m["condition_id"],taker_only="false",limit=200)).json()["data"]
+          n=0
+          for u in dict.fromkeys(x["proxy_wallet"] for x in d):
+              j=C.get(D+"/v2/activity",params=dict(user=u,type="REWARD",limit=3)).json()["data"]
+              if not j: continue
+              for q in (dict(user=u),dict(user=u,interval="1m"),dict(user=u,interval="max",fidelity="1d")):
+                  r=C.get(D+"/v2/user-pnl",params=q); print({k:v for k,v in q.items() if k!="user"},r.status_code,r.text[:500])
+              n+=1
+              if n==2: break
           PY
           python3 p.py
