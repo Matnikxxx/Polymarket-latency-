@@ -292,3 +292,20 @@ markets changed each time. The early profit and the crowding both repeated. With
 switch +61, +35, +14, +4.5, -3; stay +45, +29, +15, +9, +4. Switching therefore helps only while competition is light.
 Break-even reward share: switch 13.5 % of the estimate, stay 8.1 %. 574 real trades; no market vanished.
 Still unproven: that Polymarket would pay the estimate, how rivals react to our own orders, and losses from sudden news.
+
+#### Do real reward earners make money? (public data, 2026-12-29)
+
+Reward payments are public (`/v2/activity?type=REWARD`, `/v2/user-pnl`) and really are paid daily. Cohort: 6,611 wallets that
+traded in 500 reward markets from 11-30 to 12-06; the 1,260 that earned at least 14 USD in rewards from 11-23 to 12-06 were followed
+afterwards, from 12-07 to the 12-29 00:00 UTC point (22 days). All-in = trading, open positions, rewards, rebates and yield.
+
+| Group (chosen before the test period) | Wallets | Made money | Median all-in | Median rewards | Median trading |
+|---|---|---|---|---|---|
+| All | 1,260 | 54 % | +17 | 59 | -53 |
+| Mainly farmers, 1-5 USD/day | 211 | 49 % | 0 | 25 | -18 |
+| Mainly farmers, 5-20 USD/day | 127 | 40 % | -3 | 89 | -90 |
+| Mainly farmers, 20+ USD/day | 212 | 65 % | +241 | 1,028 | -687 |
+
+"Mainly farmers" means rewards of at least 1 % of traded volume. Together the 550 farmers lost 56 % of their rewards through
+trading; our two paper sessions lost only 14 to 15 %, so the simulation is probably too optimistic. Limits: capital per wallet is
+unknown, wallets may trade for other reasons too, and the markets came from the list that still paid rewards on 12-29.
