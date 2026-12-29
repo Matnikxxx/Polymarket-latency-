@@ -4,30 +4,58 @@ permissions: {contents: read}
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 30
     steps:
       - run: |
           pip install -q httpx --break-system-packages
           cat > p.py <<'PY'
-          import httpx,json,time
-          C=httpx.Client(timeout=30); D="https://data-api.polymarket.com"
-          print("OUT"); o=C.get(D+"/v2/openapi.json").json()
-          for p in ("/v2/user-pnl","/v2/user-stats","/v2/value"): 
-              g=o["paths"][p]["get"]; print(p,g["description"][:2500],json.dumps([(x["name"],x["description"][:500]) for x in g["parameters"]]))
-          for k in o["components"]["schemas"]:
-              if any(z in k for z in ("Pnl","UserStat")): print(k,json.dumps(o["components"]["schemas"][k])[:1800])
-          t=C.get("https://docs.polymarket.com/api-reference/data-api/overview.md").text
-          import re; [print("OV",l[:500]) for l in t.splitlines() if re.search("pnl|profit|reward",l,re.I)]
-          R=C.get("https://clob.polymarket.com/rewards/markets/multi",params=dict(page_size=100,order_by="rate_per_day",position="DESC")).json()["data"]
-          m=[x for x in R if x["rewards_min_size"]<=50 and x["created_at"]<"2026-12-01"][0]
-          d=C.get(D+"/v2/trades",params=dict(condition=m["condition_id"],taker_only="false",limit=200)).json()["data"]
-          n=0
-          for u in dict.fromkeys(x["proxy_wallet"] for x in d):
-              j=C.get(D+"/v2/activity",params=dict(user=u,type="REWARD",limit=3)).json()["data"]
-              if not j: continue
-              for q in (dict(user=u),dict(user=u,interval="1m"),dict(user=u,interval="max",fidelity="1d")):
-                  r=C.get(D+"/v2/user-pnl",params=q); print({k:v for k,v in q.items() if k!="user"},r.status_code,r.text[:500])
-              n+=1
-              if n==2: break
+          import httpx,json,time,asyncio
+          from datetime import datetime,timezone
+          D="https://data-api.polymarket.com"; day=lambda m,d:datetime(2026,m,d,tzinfo=timezone.utc).timestamp()
+          A,B0,E=day(11,23),day(12,7),day(12,29); W0,W1=day(11,30),day(12,7)
+          async def main():
+              sem=asyncio.Semaphore(8); wal=set(); st={"reach":0,"short":0,"err":0}
+              async with httpx.AsyncClient(timeout=30) as C:
+                  async def get(u,**p):
+                      for i in range(6):
+                          try:
+                              async with sem: r=await C.get(u,params=p)
+                              if r.status_code==200: return r.json()
+                              if r.status_code not in(429,500,502,503,504): return None
+                              w=float(r.headers.get("Retry-After",2**i))
+                          except httpx.HTTPError: w=2**i
+                          await asyncio.sleep(min(w,20))
+                      st["err"]+=1
+                  R=[];cur=None
+                  for _ in range(16):
+                      p=dict(page_size=500,order_by="rate_per_day",position="DESC")
+                      if cur: p["next_cursor"]=cur
+                      d=await get("https://clob.polymarket.com/rewards/markets/multi",**p); R+=d["data"]; cur=d.get("next_cursor")
+                      if cur in(None,"","LTE="): break
+                  M=[m for m in R if m["created_at"]<"2026-11-30" and 0<m["rewards_min_size"]<=200 and float(m.get("volume_24hr") or 0)<50000][:500]
+                  print("OUT markets",len(M),"of",len(R))
+                  async def scan(m):
+                      p=dict(condition=m["condition_id"],taker_only="false",limit=1000)
+                      for _ in range(12):
+                          d=await get(D+"/v2/trades",**p)
+                          if not d or not d["data"]: break
+                          wal.update(x["proxy_wallet"] for x in d["data"] if W0<=x["timestamp"]<W1)
+                          if d["data"][-1]["timestamp"]<W0 or not d["pagination"].get("next_cursor"): st["reach"]+=1; return
+                          p["cursor"]=d["pagination"]["next_cursor"]
+                      st["short"]+=1
+                  await asyncio.gather(*(scan(m) for m in M)); print("wallets seen in window",len(wal),st,flush=True)
+                  K=("reward_income","economic_pnl","position_pnl","realized_pnl","unrealized_pnl","maker_rebate","yield_income","volume_usdc","trade_count"); rows=[]; n=[0,0]
+                  async def one(u):
+                      d=await get(D+"/v2/user-pnl",user=u,interval="max",fidelity="1d"); P=((d or {}).get("data") or {}).get("points") or []
+                      at=lambda t:next((x for x in reversed(P) if x["timestamp"]<=t),None); a,b,e=at(A),at(B0),at(E); n[0]+=1
+                      if not b or not e: return
+                      z={k:0 for k in K}; a=a or z
+                      if (b["reward_income"] or 0)-(a["reward_income"] or 0)<14: return
+                      v=await get(D+"/v2/value",user=u)
+                      f=lambda x,y:{k:(None if x.get(k) is None or y.get(k) is None else round(x[k]-y[k],2)) for k in K}
+                      wk=[at(B0+i*86400) for i in range(23)]
+                      rows.append(dict(pre=f(b,a),post=f(e,b),last=e["timestamp"],value=((v or {}).get("data") or {}).get("value"),eco=[None if x is None or x["economic_pnl"] is None else round(x["economic_pnl"]-b["economic_pnl"],1) if b["economic_pnl"] is not None else None for x in wk]))
+                  await asyncio.gather(*(one(u) for u in wal)); print("checked",n[0],st); print("ROWS"+json.dumps(rows))
+          asyncio.run(main())
           PY
           python3 p.py
