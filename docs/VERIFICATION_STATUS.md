@@ -263,3 +263,19 @@ Limits: run 2 was designed after seeing run 1; live costs were measured on one e
   outcome lists, so they are not arbitrage. Buying every No: none.
 - Liquidity rewards: about 82,000 USD per day configured across 7,623 paying markets (first 20,000 listed), median 3 USD per day,
   usual minimum 20 shares. Some books had almost no competing orders. Earnings are **not tested**: fills against us are the risk.
+
+### Posting prices for liquidity rewards (`MAKER_TEST`, run 52394373797, 2026-12-28 21:59 to 2026-12-29 03:39 UTC)
+
+Paper only: 20 markets, minimum-size quotes at half the reward band, refreshed every minute, filled only by real public trades.
+No reward was really paid; the reward is an estimate from Polymarket's published formula.
+
+| Case | USD in 5.65 h |
+|---|---|
+| Best | +107.90 |
+| Realistic | +101.87 (rewards 119.16, trading -17.29) |
+| Worst | +37.41 |
+
+The simulation cannot attract rivals, but real rivals arrived anyway: our average reward share per hour was
+82, 70, 61, 35, 20 and 14 %, and minutes without any rival fell from 79 % to 2 %. The rewards must stay above 14.5 % of the
+estimate to cover the trading loss. With 1, 4, 6 and 9 extra identical rivals per market the result is +44, +10, +3 and -2 USD.
+Only 61 real trades happened, two pools dropped to zero, and peak capital was about 607 USD. One evening is not evidence of profit.
