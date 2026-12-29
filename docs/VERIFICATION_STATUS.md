@@ -279,3 +279,16 @@ The simulation cannot attract rivals, but real rivals arrived anyway: our averag
 82, 70, 61, 35, 20 and 14 %, and minutes without any rival fell from 79 % to 2 %. The rewards must stay above 14.5 % of the
 estimate to cover the trading loss. With 1, 4, 6 and 9 extra identical rivals per market the result is +44, +10, +3 and -2 USD.
 Only 61 real trades happened, two pools dropped to zero, and peak capital was about 607 USD. One evening is not evidence of profit.
+
+#### Session 2, hourly re-picking (run 52480563035, 2026-12-29 08:21 to 14:00 UTC)
+
+| Version (USD in 5.65 h) | Best | Realistic | Worst | Rewards (estimate) | Trading | Peak capital |
+|---|---|---|---|---|---|---|
+| Switch: re-pick 20 markets every hour (primary) | +171.37 | +136.66 | +48.51 | 158.05 | -21.39 | 660 |
+| Stay: keep the first 20 | +103.71 | +94.64 | +37.60 | 102.93 | -8.29 | 801 |
+
+Average reward share by hour: switch 82, 62, 64, 52, 53, 54 %; stay 82, 50, 37, 37, 15, 8 %. All six picks happened; 7 to 16 of 20
+markets changed each time. The early profit and the crowding both repeated. With 1, 2, 4, 6 and 9 extra identical rivals per market:
+switch +61, +35, +14, +4.5, -3; stay +45, +29, +15, +9, +4. Switching therefore helps only while competition is light.
+Break-even reward share: switch 13.5 % of the estimate, stay 8.1 %. 574 real trades; no market vanished.
+Still unproven: that Polymarket would pay the estimate, how rivals react to our own orders, and losses from sudden news.
