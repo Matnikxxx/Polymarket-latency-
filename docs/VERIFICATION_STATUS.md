@@ -309,3 +309,20 @@ afterwards, from 12-07 to the 12-29 00:00 UTC point (22 days). All-in = trading,
 "Mainly farmers" means rewards of at least 1 % of traded volume. Together the 550 farmers lost 56 % of their rewards through
 trading; our two paper sessions lost only 14 to 15 %, so the simulation is probably too optimistic. Limits: capital per wallet is
 unknown, wallets may trade for other reasons too, and the markets came from the list that still paid rewards on 12-29.
+
+#### Session 3 (run 52567910532, 2026-12-29 16:51 to 22:30 UTC)
+
+Switch (primary): best +157.86, simulated +130.07, worst +38.35 USD; rewards 171.31 (estimate), trading -41.24, peak capital 555.
+Stay: +44.72 / +34.40 / +5.56. Reward share by hour, switch: 50, 44, 59, 62, 51, 67 %; stay: 50, 23, 25, 29, 28, 30 %.
+Extra identical rivals 1, 2, 4, 6, 9: switch +48.5, +20.7, -2.3, -12.4, -20.3. The trading loss was 24 % of the estimated rewards
+(sessions 1 and 2: 15 % and 14 %).
+
+Running total (session 1 stay, sessions 2 and 3 switch). The last two columns are estimates: they replace the simulated trading loss
+by 56 % and 130 % of rewards, the losses of all real reward farmers and of those earning 5-20 USD per day.
+
+| Session | Good (simulated) | More realistic | Bad |
+|---|---|---|---|
+| 1 | +101.87 | +52.43 | -35.75 |
+| 2 | +136.66 | +69.54 | -47.42 |
+| 3 | +130.07 | +75.38 | -51.39 |
+| Total | +368.60 | +197.35 | -134.56 |
