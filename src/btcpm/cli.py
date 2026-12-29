@@ -173,7 +173,8 @@ def cmd_maker_study(settings, args) -> None:
     (out / f"{stamp}.raw.json.gz").write_bytes(gzip.compress(json.dumps(rec).encode()))
     res = grade(rec)
     atomic_write_json(out / f"{stamp}.json", res)
-    print({k: round(v, 2) for k, v in res["0.5"].items() if k != "markets"}, "markets", len(res["0.5"]["markets"]))
+    for name in ("switch", "stay"):
+        print(name, {k: round(v, 2) for k, v in res[name].items() if k != "markets"}, "spells", len(res[name]["markets"]))
 
 
 def cmd_slow_study(settings, args) -> None:

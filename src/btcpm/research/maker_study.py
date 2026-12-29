@@ -5,6 +5,8 @@ simulate() then replays pretend quotes against those real trades:
   * market choice, quote distance (half the reward band) and size (the market's minimum) were fixed before any result;
   * a quote rests for one minute; a trade fills it only after the visible size ahead of it, or when it traded through it;
   * rewards follow docs.polymarket.com/programs/liquidity-rewards, assuming the strongest competition the book allows.
+Two versions run on the same data: "switch" re-picks the markets every hour, selling leftover shares in those it leaves
+(primary since the second session); "stay" keeps the first picks.
 Cases: best marks leftover shares at mid; realistic sells them into the book and pays the fee; worst also halves rewards and
 makes each fill 1 cent worse. Our quotes cannot move other traders here, which a real order could.
 """
@@ -136,12 +138,12 @@ async def reward_markets(client: httpx.AsyncClient) -> list[dict]:
         q["next_cursor"] = d["next_cursor"]
 
 
-async def choose(client: httpx.AsyncClient, sem: asyncio.Semaphore) -> list[dict]:
+async def choose(client: httpx.AsyncClient, sem: asyncio.Semaphore, rewards: list[dict]) -> list[dict]:
     """Highest expected reward for a minimum-size quote; one market per event."""
     soon = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 2 * 86400))
     pool = [{"cond": m["condition_id"], "question": m["question"], "event": str(m["event_id"]), "token": m["tokens"][0]["token_id"],
              "min_size": float(m["rewards_min_size"]), "spread": float(m["rewards_max_spread"]) / 100, "rate": rate(m)}
-            for m in await reward_markets(client)
+            for m in rewards
             if 0 < m["rewards_min_size"] <= MAX_MIN_SIZE and m["rewards_max_spread"] > 0 and str(m.get("end_date") or "") >= soon
             and 0.10 <= float(m["tokens"][0]["price"]) <= 0.90]
 
@@ -166,9 +168,24 @@ async def choose(client: httpx.AsyncClient, sem: asyncio.Semaphore) -> list[dict
 async def collect(minutes: int) -> dict:
     sem = asyncio.Semaphore(8)
     async with httpx.AsyncClient() as client:
-        ms = await choose(client, sem)
-        start = time.time()
-        books: dict[str, list] = {m["cond"]: [] for m in ms}
+        ms: dict[str, dict] = {}                           # every market ever picked; all are recorded to the end
+        books: dict[str, list] = {}
+        picks: list[dict] = []
+
+        async def pick() -> None:
+            try:
+                rewards = await reward_markets(client)
+                chosen = await choose(client, asyncio.Semaphore(4), rewards)
+            except RestError as e:
+                print("re-pick failed, keeping the old markets:", e, flush=True)
+                return
+            now = {m["condition_id"]: rate(m) for m in rewards}
+            for m in chosen:
+                ms.setdefault(m["cond"], m)
+                books.setdefault(m["cond"], [])
+            for m in ms.values():                          # pools can change, e.g. at midnight UTC
+                m["rate"] = now.get(m["cond"], 0.0)
+            picks.append({"t": time.time(), "conds": [m["cond"] for m in chosen]})
 
         async def snap(m: dict) -> None:
             async with sem:
@@ -178,16 +195,17 @@ async def collect(minutes: int) -> dict:
                 b["bids"] = near(b["bids"], max((p for p, _ in b["bids"]), default=0))
                 b["asks"] = near(b["asks"], min((p for p, _ in b["asks"]), default=1))
                 books[m["cond"]].append({**b, "rate": m["rate"]})
+        await pick()
+        if not picks:
+            raise RestError("could not pick any market")
+        start, repick = picks[0]["t"], None
         for i in range(minutes):
             await asyncio.sleep(max(0.0, start + i * STEP_S - time.time()))
-            if i and i % 60 == 0:                          # pools can change, e.g. at midnight UTC
-                try:
-                    now = {m["condition_id"]: rate(m) for m in await reward_markets(client)}
-                    for m in ms:
-                        m["rate"] = now.get(m["cond"], 0.0)
-                except RestError as e:
-                    print("reward refresh failed, keeping old rates:", e, flush=True)
-            await asyncio.gather(*(snap(m) for m in ms))
+            if i and i % 60 == 0:
+                repick = asyncio.create_task(pick())       # in the background: the minute snapshots go on
+            await asyncio.gather(*(snap(m) for m in list(ms.values())))
+        if repick:
+            await repick
         end = time.time()
         await asyncio.sleep(60)                            # let the trade feed catch up
         trades: dict[str, list] = {}
@@ -204,14 +222,32 @@ async def collect(minutes: int) -> dict:
                     break
                 q["cursor"] = cur
             trades[m["cond"]] = rows
-        await asyncio.gather(*(load(m) for m in ms))
-    return {"start": start, "end": end, "markets": ms, "books": books, "trades": trades}
+        await asyncio.gather(*(load(m) for m in ms.values()))
+    return {"start": start, "end": end, "markets": list(ms.values()), "picks": picks, "books": books, "trades": trades}
+
+
+def spells(picks: list[dict], end: float) -> list[tuple[str, float, float]]:
+    """(market, from, to) for each unbroken stretch in which a market stayed picked."""
+    out, live = [], {}
+    for p in picks:
+        for c in [c for c in live if c not in p["conds"]]:
+            out.append((c, live.pop(c), p["t"]))
+        for c in p["conds"]:
+            live.setdefault(c, p["t"])
+    return out + [(c, t, end) for c, t in live.items()]
 
 
 def grade(rec: dict) -> dict:
-    """Primary result at DIST; the other distances are context only."""
-    out = {"start": rec["start"], "hours": (rec["end"] - rec["start"]) / 3600}
-    for d in (0.25, DIST, 0.75):
-        rows = [simulate(m, rec["books"][m["cond"]], rec["trades"][m["cond"]], rec["end"], d) for m in rec["markets"] if rec["books"][m["cond"]]]
-        out[str(d)] = {k: sum(r[k] for r in rows) for k in ("best", "realistic", "worst", "reward", "trading", "fills", "capital")} | {"markets": rows}
+    ms, end = {m["cond"]: m for m in rec["markets"]}, rec["end"]
+    picks = rec.get("picks") or [{"t": rec["start"], "conds": list(ms)}]
+    out = {"start": rec["start"], "hours": (end - rec["start"]) / 3600}
+    for name, ps in (("switch", picks), ("stay", picks[:1])):
+        rows = []
+        for c, t0, t1 in spells(ps, end):
+            books = [b for b in rec["books"][c] if t0 <= b["t"] < t1]
+            if books:
+                rows.append({"from": t0, "to": t1, **simulate(ms[c], books, [t for t in rec["trades"][c] if t0 <= t["t"] <= t1], t1)})
+        out[name] = {k: sum(r[k] for r in rows) for k in ("best", "realistic", "worst", "reward", "trading", "fills")}
+        out[name]["capital"] = max((sum(r["capital"] for r in rows if r["from"] <= p["t"] < r["to"]) for p in ps), default=0.0)
+        out[name]["markets"] = rows
     return out
