@@ -326,3 +326,16 @@ by 56 % and 130 % of rewards, the losses of all real reward farmers and of those
 | 2 | +136.66 | +69.54 | -47.42 |
 | 3 | +130.07 | +75.38 | -51.39 |
 | Total | +368.60 | +197.35 | -134.56 |
+
+#### Session 4, check session 1 of 5 (run 52631233599, 2026-12-29 22:52 to 2026-12-30 04:31 UTC)
+
+Rules unchanged. Drop the idea if, over the five check sessions, trading losses exceed half of the rewards in total, or two or more
+sessions lose money in the simulation.
+
+Switch (primary): best +187.28, simulated +169.77, worst +81.64 USD; rewards 164.80 (estimate), trading +4.97, peak capital 560.
+Stay: +70.00 / +34.48 / -20.16, trading -65.61, which is 66 % of its rewards. Reward share by hour, switch: 65, 63, 66, 70, 69, 69 %;
+stay: 65, 53, 42, 25, 37, 44 %. Extra identical rivals 1, 2, 4, 6, 9: switch +90, +63, +41, +31, +24. The two best trades of the switch
+version (+15.35 together) explain its positive trading result.
+
+More realistic +72.51, bad -49.44. Running total of four sessions: good +538.37, more realistic +269.86, bad -184.00;
+trading loss 12 % of 613.32 estimated rewards.
