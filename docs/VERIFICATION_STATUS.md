@@ -339,3 +339,5 @@ version (+15.35 together) explain its positive trading result.
 
 More realistic +72.51, bad -49.44. Running total of four sessions: good +538.37, more realistic +269.86, bad -184.00;
 trading loss 12 % of 613.32 estimated rewards.
+
+Reporting balance (user's choice, 2026-12-30): starts at 1,000 USD. After session 4: good 1,538.37, more realistic 1,269.86, bad 816.00.
