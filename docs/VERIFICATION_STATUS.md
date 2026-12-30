@@ -341,3 +341,13 @@ More realistic +72.51, bad -49.44. Running total of four sessions: good +538.37,
 trading loss 12 % of 613.32 estimated rewards.
 
 Reporting balance (user's choice, 2026-12-30): starts at 1,000 USD. After session 4: good 1,538.37, more realistic 1,269.86, bad 816.00.
+
+#### Session 5, check session 2 of 5 (run 52730350076, 2026-12-30 10:25 to 16:05 UTC)
+
+Switch (primary): best +96.40, simulated +85.57, worst +26.47 USD; rewards 103.67 (estimate, lowest of the switch sessions), trading
+-18.09 (17 % of rewards), peak capital 567. Stay: +53.53 / +46.01 / +16.75, trading +0.54, so the smaller trading loss of switching in
+session 4 did not repeat. Reward share by hour, switch: 57, 56, 63, 71, 24, 63 %; stay: 57, 30, 27, 20, 15, 13 %.
+Extra identical rivals 1, 2, 4, 6, 9: switch +37, +20, +6, 0, -5.
+
+More realistic +45.61, bad -31.10. Balances after five sessions from 1,000: good 1,623.94, more realistic 1,315.47, bad 784.90.
+Check sessions 4 and 5 together: trading loss 13.12 of 268.47 rewards (5 %), no losing session.
