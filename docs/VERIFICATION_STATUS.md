@@ -351,3 +351,15 @@ Extra identical rivals 1, 2, 4, 6, 9: switch +37, +20, +6, 0, -5.
 
 More realistic +45.61, bad -31.10. Balances after five sessions from 1,000: good 1,623.94, more realistic 1,315.47, bad 784.90.
 Check sessions 4 and 5 together: trading loss 13.12 of 268.47 rewards (5 %), no losing session.
+
+#### Session 6, extra (run 52799656806, 2026-12-30 17:13 to 22:52 UTC)
+
+Declared before the start as an extra session: it counts in the balance, not toward the five check sessions.
+
+Switch (primary): best +138.45, simulated +105.48, worst +15.80 USD; rewards 155.53 (estimate), trading -50.06 (32 % of rewards, the
+highest so far), peak capital 777 (also the highest). Stay: +78.73 / +69.09 / +17.99, trading -21.34. Reward share by hour, switch:
+63, 68, 65, 63, 58, 57 %; stay: 63, 57, 44, 40, 32, 34 %. Extra identical rivals 1, 2, 4, 6, 9: switch +31, +6, -15, -24, -31.
+The two US-afternoon sessions (3 and 6) had the largest trading losses: 24 % and 32 %, against -3 % to 17 % in the other four.
+
+More realistic +68.43, bad -46.66. Balances after six sessions from 1,000: good 1,729.42, more realistic 1,383.90, bad 738.24;
+trading loss 143.10 of 872.52 estimated rewards (16 %).
