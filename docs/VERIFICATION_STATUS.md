@@ -363,3 +363,15 @@ The two US-afternoon sessions (3 and 6) had the largest trading losses: 24 % and
 
 More realistic +68.43, bad -46.66. Balances after six sessions from 1,000: good 1,729.42, more realistic 1,383.90, bad 738.24;
 trading loss 143.10 of 872.52 estimated rewards (16 %).
+
+#### Session 7, extra (run 52863985392, 2026-12-30 23:42 to 2026-12-31 05:21 UTC)
+
+Declared before the start as an extra session: it counts in the balance, not toward the five check sessions.
+
+Switch (primary): best +90.14, simulated +60.45, worst -4.77 USD (first negative worst case); rewards 98.34 (estimate, the lowest so
+far), trading -37.89 (39 % of rewards, the highest so far), peak capital 800. One earthquake market caused -23.47 of the trading loss
+in two hours, with 105 shares held. Stay: +66.08 / +44.86 / +1.72, trading -10.80, peak capital 954. Reward share by hour, switch:
+62, 40, 49, 58, 50, 52 %; stay: 62, 41, 44, 46, 40, 35 %. Extra identical rivals 1, 2, 4, 6, 9: switch +16, 0, -13, -19, -24.
+
+More realistic +43.27, bad -29.50. Balances after seven sessions from 1,000: good 1,789.87, more realistic 1,427.17, bad 708.74;
+trading loss 180.99 of 970.86 estimated rewards (19 %). Trading loss by session: 15, 14, 24, -3, 17, 32, 39 % of rewards.
